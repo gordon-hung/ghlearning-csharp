@@ -10,6 +10,7 @@ Encapsulation means "lock the data away and expose only safe ways to operate on 
 - Properties (`{ get; private set; }`) that control who can read and who can change
 - Constructors that give an object the data it needs from the moment it is created
 - Checking for unreasonable values inside a method or property
+- Naming conventions: which names use PascalCase, which use camelCase, and why private fields start with `_`
 
 ### Concepts
 
@@ -22,6 +23,19 @@ Encapsulation means "lock the data away and expose only safe ways to operate on 
 
 Recall the `Dog` from the previous chapter: anyone could write `dog1.Age = -5;`. Encapsulation is how you fix that.
 
+**Naming conventions:** the C# community follows a shared set of capitalization habits, so a name tells you what it is:
+
+| What | Convention | Example |
+| --- | --- | --- |
+| Classes, structs, enums, methods, properties | PascalCase: every word capitalized | `BankAccount`, `Deposit`, `Balance` |
+| Interfaces | `I` followed by PascalCase | `IShape` ([Chapter 10](../10-inheritance-and-interfaces/README.md)) |
+| Parameters, local variables | camelCase: first word lowercase | `owner`, `initialBalance` |
+| `private` fields | `_` followed by camelCase | `_transactionCount` |
+| Constants | PascalCase | `Pi` ([Chapter 2](../02-variables-and-types/README.md)) |
+| Asynchronous methods | end with `Async` | `BoilWaterAsync` ([Chapter 13](../13-async-await/README.md)) |
+
+These are conventions, and the compiler doesn't check them; the rules for names themselves (such as not starting with a digit) are in Chapter 2. In the example, `_transactionCount` is a private field that the outside reads through the read-only property `TransactionCount`; it only goes up when a deposit or withdrawal succeeds.
+
 ### Example code
 
 ```csharp
@@ -30,6 +44,7 @@ account.Deposit(500);
 account.Withdraw(2000);   // 餘額不足，會被擋下
 account.Withdraw(300);
 Console.WriteLine($"{account.Owner} 的餘額：{account.Balance}");
+Console.WriteLine($"成功的交易：{account.TransactionCount} 筆");
 // account.Balance = 999999;  // 這行打開會編譯錯誤：外面不能直接改餘額
 
 class BankAccount
@@ -37,6 +52,11 @@ class BankAccount
     // 屬性：外面可以讀，只有類別自己能改
     public string Owner { get; }
     public decimal Balance { get; private set; }
+
+    // 私有欄位：只給類別自己用，命名慣例是 _ 開頭的 camelCase
+    private int _transactionCount;
+
+    public int TransactionCount => _transactionCount;
 
     // 建構函式：new 的時候就把必要資料準備好
     public BankAccount(string owner, decimal initialBalance)
@@ -53,6 +73,7 @@ class BankAccount
             return;
         }
         Balance += amount;
+        _transactionCount++;
         Console.WriteLine($"存入 {amount}，餘額 {Balance}");
     }
 
@@ -64,12 +85,13 @@ class BankAccount
             return;
         }
         Balance -= amount;
+        _transactionCount++;
         Console.WriteLine($"提領 {amount}，餘額 {Balance}");
     }
 }
 ```
 
-The last line of output is "小明 的餘額：1200" (小明's balance: 1200). Uncomment the commented-out line and the compiler stops it with error CS0272 (the set accessor of the property is inaccessible): "the compiler guards the door for you".
+The last two lines of output are "小明 的餘額：1200" (小明's balance: 1200) and "成功的交易：2 筆" (successful transactions: 2; the blocked withdrawal doesn't count). Uncomment the commented-out line and the compiler stops it with error CS0272 (the set accessor of the property is inaccessible): "the compiler guards the door for you".
 
 ### C# version notes
 
@@ -123,6 +145,7 @@ class BankAccount(string owner, decimal initialBalance)
 - **A constructor with a return type**: `public void BankAccount(...)` becomes an ordinary method, not a constructor. Constructors have no return type.
 - **Confusing a parameter with a property of the same name**: in `Owner = owner;` the uppercase left side is the property and the lowercase right side is the parameter. Get the case wrong and you assign something to itself.
 - **Thinking encapsulation means "hide it so nobody can see"**: the point is "it can only be changed in safe ways"; the data can still be read.
+- **Thinking naming conventions are compiler rules**: a class named `bankAccount` still compiles, but readers will take it for a variable. Follow the conventions and anyone can tell at a glance whether a name is a type, a property or a local variable.
 
 ### Sources and further reading
 
@@ -130,6 +153,8 @@ class BankAccount(string owner, decimal initialBalance)
 - [Microsoft Learn: Access modifiers](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
 - [Microsoft Learn: Properties](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties)
 - [Microsoft Learn: Constructors](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors)
+- [Microsoft Learn: Identifier names: rules and conventions](https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names)
+- [Microsoft Learn: Naming guidelines](https://learn.microsoft.com/dotnet/standard/design-guidelines/naming-guidelines)
 
 All links were opened and checked on 2026-12-20.
 

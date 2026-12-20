@@ -9,6 +9,7 @@
 - 五種基本型別：`string`、`int`、`double`、`bool`、`char`
 - 用字串插值 `$"...{變數}..."` 把變數印出來
 - `var` 與 `const` 的用途
+- 取名字的規則（編譯器會檢查）與慣例（大家習慣的寫法）
 
 ### 觀念講解
 
@@ -23,6 +24,12 @@
 | `char` | 單一字元，用單引號 | `'O'` |
 
 `=` 在程式裡不是「等於」，而是「把右邊的值放進左邊的盒子」。所以 `age = age + 1` 是合法的：先算右邊，再放回去。
+
+**取名字的規則與慣例：** 變數、方法、類別的名字叫識別碼。
+
+- **規則**（不遵守就編譯失敗）：開頭要是字母或底線 `_`，不能用數字開頭；也不能直接用 `class`、`int` 這類關鍵字。真的要用關鍵字當名字，前面加 `@`，例如 `@event`。
+- **慣例**（編譯器不管，但大家都這樣寫）：區域變數用 camelCase，第一個字小寫、之後每個單字的字首大寫，例如 `bloodType`、`isStudent`；常數用 PascalCase，例如 `Pi`。類別、方法、屬性等其他名字的慣例見 [第 9 章](../09-encapsulation/README.zh-TW.md)。
+- **`var` 的慣例**：右邊一看就知道型別時才用 `var`，例如 `var city = "台北";`；看不出來時就寫出型別。
 
 ### 範例程式
 
@@ -74,6 +81,7 @@ Console.WriteLine($"姓名：{name}，年齡：{age}");                        /
 - **型別不合**：`int age = "20";` 會出錯。錯誤訊息會寫「無法將 string 轉換為 int」，讀錯誤訊息就能找到原因。
 - **`char` 用了雙引號**：`'O'` 是字元，`"O"` 是字串，兩者不同。
 - **變數名稱沒有意義**：用有意義的英文（`age` 而不是 `a`），第一個字小寫。這個習慣越早養成越好。
+- **名字用數字開頭或撞到關鍵字**：`int 2nd = 1;`、`int class = 1;` 都會編譯失敗（CS1001：必須是識別項）。
 
 ### 資料來源與延伸閱讀
 
@@ -82,6 +90,8 @@ Console.WriteLine($"姓名：{name}，年齡：{age}");                        /
 - [Microsoft Learn：宣告陳述式（區域變數、常數與 var）](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/declarations)
 - [Microsoft Learn：const 關鍵字](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/keywords/const)
 - [Microsoft Learn：$ 字串插值](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/tokens/interpolated)
+- [Microsoft Learn：識別碼名稱：規則和慣例](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/coding-style/identifier-names)
+- [Microsoft Learn：.NET 程式碼撰寫慣例](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

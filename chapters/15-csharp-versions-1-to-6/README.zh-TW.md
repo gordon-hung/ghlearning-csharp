@@ -12,6 +12,7 @@ C# 從 2002 年的 1.0 版一路長成今天的樣子。這一章看前六個主
 - C# 4.0：具名引數、選擇性參數、`dynamic`
 - C# 5.0：`async`／`await`、呼叫端資訊屬性
 - C# 6.0：字串插值、`nameof`、`?.`、運算式主體成員、例外篩選等語法簡化
+- C# 怎麼決定加什麼功能：官方的語言策略與公開的設計流程
 
 ### 觀念講解
 
@@ -23,6 +24,7 @@ C# 從 2002 年的 1.0 版一路長成今天的樣子。這一章看前六個主
 
 - **結構 `struct`**：和類別很像，但是「值」，適合小而輕的資料，例如座標點。值型別和參考型別的差別見 [第 8 章](../08-classes-and-objects/README.zh-TW.md)。
 - **列舉 `enum`、抽象類別 `abstract`、`sealed`**：也都是第一版就有，見 [第 4 章](../04-conditionals/README.zh-TW.md)（列舉）和 [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md)（抽象類別與 `sealed`）。
+- **`try`／`catch`／`finally` 與 `using` 陳述式**：例外處理和「用完自動釋放資源」也是第一版就有，見 [第 12 章](../12-exception-handling/README.zh-TW.md)。
 - **委派與事件**：委派是「可以存起來、之後再呼叫的方法」；事件建立在委派之上，用來發出「某件事發生了」的通知。
 
 C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列舉器實作了 `IDisposable`，會自動呼叫 `Dispose`。
@@ -92,6 +94,15 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | 索引初始設定式 | `new Dictionary<string, int> { ["蘋果"] = 10 }` | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
 | 靜態匯入 | `using static System.Math;` 後直接寫 `Sqrt(16)` | |
 | 其他 | `catch`／`finally` 裡可以 `await` | [第 13 章](../13-async-await/README.zh-TW.md) |
+
+#### C# 怎麼決定加什麼功能（語言策略）
+
+看完這麼多版本，自然會想問：新功能是怎麼選出來的？Microsoft 公開了 C# 的語言策略，重點有四個：
+
+- **積極而廣泛地創新，但保持語言原本的精神**：新功能要讓大多數現有的 C# 開發者覺得合理。
+- **優先做對所有或大多數開發者都有幫助的改進**：C# 用在網站、雲端、桌面等各種地方，影響面最大的功能優先。
+- **高度重視回溯相容性**：世上已經有大量 C# 程式碼，任何可能讓舊程式碼壞掉的改變都要謹慎評估。這就是為什麼舊寫法幾乎都還能用，新舊寫法常常並存。
+- **公開設計、最後由團隊決定**：語言設計在 GitHub 的 dotnet/csharplang 公開進行，任何人都能提案，語言設計團隊參考社群意見後做最後決定。
 
 ### 範例程式
 
@@ -294,11 +305,14 @@ static class Logger
 - **到處用 `dynamic`**：`dynamic` 會讓編譯器停止檢查型別，打錯屬性名稱要到執行時才當掉。能用一般型別就用一般型別。
 - **把 `var` 當成「沒有型別」**：`var` 只是讓編譯器推斷，型別在編譯時就決定了，之後不能換成別的型別。
 - **用 `?.` 卻忘了後面可能是 null**：`nothing?.Title.Length` 的結果是 `int?`，要搭配 `?? 0` 才能當一般整數用。
+- **以為升級到新版本就要改寫舊程式**：因為重視回溯相容，舊寫法幾乎都還能編譯。新寫法通常是「更省事的選項」，不是「必須改」。
 
 ### 資料來源與延伸閱讀
 
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
 - [dotnet/csharplang（GitHub）：Language Version History（英文）](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+- [Microsoft Learn：語言策略](https://learn.microsoft.com/zh-tw/dotnet/csharp/tour-of-csharp/strategy)
+- [dotnet/csharplang（GitHub）：C# 語言設計儲存庫（英文）](https://github.com/dotnet/csharplang)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

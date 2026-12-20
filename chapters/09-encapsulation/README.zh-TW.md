@@ -10,6 +10,7 @@
 - 用屬性（`{ get; private set; }`）控制誰能讀、誰能改
 - 建構函式讓物件一建立就有必要的資料
 - 在方法或屬性裡檢查不合理的值
+- 命名慣例：哪些名字用 PascalCase、哪些用 camelCase、私有欄位為什麼以 `_` 開頭
 
 ### 觀念講解
 
@@ -22,6 +23,19 @@
 
 先回想上一章的 `Dog`：任何人都能寫 `dog1.Age = -5;`。封裝就是解決這個問題的方法。
 
+**命名慣例：** C# 社群有一套大家都遵守的大小寫習慣，看名字就知道它是什麼：
+
+| 對象 | 慣例 | 例子 |
+| --- | --- | --- |
+| 類別、結構、列舉、方法、屬性 | PascalCase：每個單字字首大寫 | `BankAccount`、`Deposit`、`Balance` |
+| 介面 | `I` 開頭再接 PascalCase | `IShape`（[第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md)） |
+| 參數、區域變數 | camelCase：第一個字小寫 | `owner`、`initialBalance` |
+| `private` 欄位 | `_` 開頭再接 camelCase | `_transactionCount` |
+| 常數 | PascalCase | `Pi`（[第 2 章](../02-variables-and-types/README.zh-TW.md)） |
+| 非同步方法 | 結尾加 `Async` | `BoilWaterAsync`（[第 13 章](../13-async-await/README.zh-TW.md)） |
+
+這些是慣例，編譯器不會檢查；名字本身的規則（例如不能用數字開頭）見第 2 章。範例裡的 `_transactionCount` 是私有欄位，外面透過唯讀屬性 `TransactionCount` 讀取，只有存款、提款成功時才會加一。
+
 ### 範例程式
 
 ```csharp
@@ -30,6 +44,7 @@ account.Deposit(500);
 account.Withdraw(2000);   // 餘額不足，會被擋下
 account.Withdraw(300);
 Console.WriteLine($"{account.Owner} 的餘額：{account.Balance}");
+Console.WriteLine($"成功的交易：{account.TransactionCount} 筆");
 // account.Balance = 999999;  // 這行打開會編譯錯誤：外面不能直接改餘額
 
 class BankAccount
@@ -37,6 +52,11 @@ class BankAccount
     // 屬性：外面可以讀，只有類別自己能改
     public string Owner { get; }
     public decimal Balance { get; private set; }
+
+    // 私有欄位：只給類別自己用，命名慣例是 _ 開頭的 camelCase
+    private int _transactionCount;
+
+    public int TransactionCount => _transactionCount;
 
     // 建構函式：new 的時候就把必要資料準備好
     public BankAccount(string owner, decimal initialBalance)
@@ -53,6 +73,7 @@ class BankAccount
             return;
         }
         Balance += amount;
+        _transactionCount++;
         Console.WriteLine($"存入 {amount}，餘額 {Balance}");
     }
 
@@ -64,12 +85,13 @@ class BankAccount
             return;
         }
         Balance -= amount;
+        _transactionCount++;
         Console.WriteLine($"提領 {amount}，餘額 {Balance}");
     }
 }
 ```
 
-輸出最後一行是「小明 的餘額：1200」。把註解那行打開，會看到編譯器擋下來的錯誤 CS0272（屬性的 set 存取子無法存取），這就是「編譯器幫你守門」。
+輸出最後兩行是「小明 的餘額：1200」和「成功的交易：2 筆」（被擋下的那次提領不算）。把註解那行打開，會看到編譯器擋下來的錯誤 CS0272（屬性的 set 存取子無法存取），這就是「編譯器幫你守門」。
 
 ### C# 版本小知識
 
@@ -123,6 +145,7 @@ class BankAccount(string owner, decimal initialBalance)
 - **建構函式寫了回傳型別**：`public void BankAccount(...)` 會變成普通方法，不是建構函式。建構函式沒有回傳型別。
 - **參數和屬性同名搞混**：`Owner = owner;` 左邊大寫是屬性、右邊小寫是參數。大小寫一錯就變成自己指定給自己。
 - **以為封裝是「藏起來不給看」**：重點是「只能用安全的方式改」，資料仍然可以讀。
+- **以為命名慣例是編譯器的規定**：類別寫成 `bankAccount` 也能編譯，但讀的人會以為它是變數。照著慣例寫，別人一眼就分得出名字是型別、屬性還是區域變數。
 
 ### 資料來源與延伸閱讀
 
@@ -130,6 +153,8 @@ class BankAccount(string owner, decimal initialBalance)
 - [Microsoft Learn：存取修飾詞](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
 - [Microsoft Learn：屬性](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/properties)
 - [Microsoft Learn：建構函式](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/constructors)
+- [Microsoft Learn：識別碼名稱：規則和慣例](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/coding-style/identifier-names)
+- [Microsoft Learn：命名指導方針](https://learn.microsoft.com/zh-tw/dotnet/standard/design-guidelines/naming-guidelines)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

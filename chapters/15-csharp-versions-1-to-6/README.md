@@ -12,6 +12,7 @@ C# has grown from version 1.0 in 2002 into what it is today. This chapter covers
 - C# 4.0: named arguments, optional parameters, `dynamic`
 - C# 5.0: `async`/`await`, caller info attributes
 - C# 6.0: syntax shortcuts such as string interpolation, `nameof`, `?.`, expression-bodied members and exception filters
+- How C# decides what to add: the official language strategy and the open design process
 
 ### Concepts
 
@@ -23,6 +24,7 @@ The goal was "a simple, modern, general-purpose object-oriented language", and b
 
 - **`struct`**: much like a class, but a "value"; good for small, lightweight data such as a coordinate point. The difference between value types and reference types is in [Chapter 8](../08-classes-and-objects/README.md).
 - **Enums, `abstract` classes and `sealed`**: also there from the first version; see [Chapter 4](../04-conditionals/README.md) (enums) and [Chapter 10](../10-inheritance-and-interfaces/README.md) (abstract classes and `sealed`).
+- **`try`/`catch`/`finally` and the `using` statement**: exception handling and "release the resource automatically when done" were also there from the first version; see [Chapter 12](../12-exception-handling/README.md).
 - **Delegates and events**: a delegate is "a method you can store and call later"; events build on delegates to announce "something happened".
 
 C# 1.2 (April 2003) was a small update: when a `foreach` loop finishes, it calls `Dispose` on the enumerator if it implements `IDisposable`.
@@ -92,6 +94,15 @@ This version added many small features with a shared direction: "write less boil
 | Index initializers | `new Dictionary<string, int> { ["蘋果"] = 10 }` | [Chapter 11](../11-dictionary-and-linq/README.md) |
 | Static imports | after `using static System.Math;` you can write `Sqrt(16)` | |
 | Others | `await` inside `catch`/`finally` | [Chapter 13](../13-async-await/README.md) |
+
+#### How C# decides what to add (language strategy)
+
+After this many versions, a natural question is how new features get chosen. Microsoft publishes the C# language strategy, which comes down to four points:
+
+- **Innovate eagerly and broadly, while staying within the spirit of the language**: new features should make sense to most existing C# developers.
+- **Prefer improvements that benefit all or most developers**: C# is used for web, cloud, desktop and more, so the features with the widest impact come first.
+- **A high commitment to backwards compatibility**: there is a huge amount of C# code in use, so any change that might break it is weighed carefully. That is why old syntax almost always still works and old and new styles often live side by side.
+- **Design in the open, with the team making the final call**: language design happens in the open in the dotnet/csharplang repository on GitHub; anyone can propose a feature, and the Language Design Team decides after weighing community input.
 
 ### Example code
 
@@ -294,11 +305,14 @@ Some outputs worth a look:
 - **Using `dynamic` everywhere**: `dynamic` turns off the compiler's type checks, so a misspelled property name only crashes at run time. Use ordinary types whenever you can.
 - **Treating `var` as "no type"**: `var` only lets the compiler infer the type; the type is fixed at compile time and can't change later.
 - **Using `?.` and forgetting the result may be null**: `nothing?.Title.Length` is an `int?`; pair it with `?? 0` to use it as an ordinary integer.
+- **Thinking a new version means rewriting old code**: thanks to backwards compatibility, old syntax almost always still compiles. New syntax is usually an easier option, not a requirement.
 
 ### Sources and further reading
 
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 - [dotnet/csharplang on GitHub: Language Version History](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+- [Microsoft Learn: Language strategy](https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/strategy)
+- [dotnet/csharplang on GitHub: the C# language design repository](https://github.com/dotnet/csharplang)
 
 All links were opened and checked on 2026-12-20.
 

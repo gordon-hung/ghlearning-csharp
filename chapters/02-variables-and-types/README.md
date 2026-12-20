@@ -9,6 +9,7 @@ A variable is a "labeled box", and its type decides what the box may hold.
 - Five basic types: `string`, `int`, `double`, `bool` and `char`
 - Printing variables with string interpolation `$"...{variable}..."`
 - What `var` and `const` are for
+- Naming rules (checked by the compiler) and conventions (how people usually write names)
 
 ### Concepts
 
@@ -23,6 +24,12 @@ A variable is a "labeled box", and its type decides what the box may hold.
 | `char` | a single character, in single quotes | `'O'` |
 
 In a program `=` does not mean "equals"; it means "put the value on the right into the box on the left". That is why `age = age + 1` is valid: work out the right side first, then put it back.
+
+**Naming rules and conventions:** the names of variables, methods and classes are called identifiers.
+
+- **Rules** (break them and the code doesn't compile): a name starts with a letter or an underscore `_`, never a digit, and can't be a keyword such as `class` or `int`. If you really need a keyword as a name, prefix it with `@`, as in `@event`.
+- **Conventions** (the compiler doesn't care, but everyone follows them): local variables use camelCase, with a lowercase first word and each later word capitalized, such as `bloodType` and `isStudent`; constants use PascalCase, such as `Pi`. Conventions for classes, methods, properties and other names are in [Chapter 9](../09-encapsulation/README.md).
+- **The `var` convention**: use `var` only when the type is obvious from the right side, as in `var city = "台北";`; otherwise write the type out.
 
 ### Example code
 
@@ -74,6 +81,7 @@ Numeric literals are covered in [Chapter 16](../16-csharp-versions-7-to-10/READM
 - **Type mismatch**: `int age = "20";` fails. The error message says "cannot convert string to int"; reading it tells you what went wrong.
 - **Double quotes for a `char`**: `'O'` is a character, `"O"` is a string; they are different.
 - **Meaningless variable names**: use meaningful English words (`age`, not `a`), starting with a lowercase letter. The earlier this habit forms, the better.
+- **Names that start with a digit or clash with a keyword**: `int 2nd = 1;` and `int class = 1;` don't compile (CS1001: identifier expected).
 
 ### Sources and further reading
 
@@ -82,6 +90,8 @@ Numeric literals are covered in [Chapter 16](../16-csharp-versions-7-to-10/READM
 - [Microsoft Learn: Declaration statements (local variables, constants and var)](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations)
 - [Microsoft Learn: The const keyword](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/const)
 - [Microsoft Learn: String interpolation with $](https://learn.microsoft.com/dotnet/csharp/language-reference/tokens/interpolated)
+- [Microsoft Learn: Identifier names: rules and conventions](https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names)
+- [Microsoft Learn: .NET coding conventions](https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 
 All links were opened and checked on 2026-12-20.
 
