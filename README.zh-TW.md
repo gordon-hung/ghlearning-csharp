@@ -39,6 +39,13 @@ Gordon Hung Learning CSharp 101
 | 1 | [Dictionary 與 ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
 | 2 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](advanced/02-locking-in-dotnet/README.zh-TW.md) |
 
+進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。每篇在 `benchmarks/` 有自己的量測專案，產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+
+| 篇 | 量測專案 | 報告 |
+| --- | --- | --- |
+| 1 | [Dictionary 與 ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.zh-TW.md) | [單執行緒](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
+| 2 | [lock、Lock 與 SemaphoreSlim](benchmarks/02-locking-benchmarks/README.zh-TW.md) | [沒有競爭](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[有競爭](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+
 ## 建議閱讀順序
 
 1. **先能跑，再談概念（第 1 章）**：剛開始最大的門檻是「環境裝不起來」。第 1 章只做一件事：讓螢幕印出自己寫的字。
@@ -99,7 +106,13 @@ dotnet run --project chapters/05-loops
 
 進階篇的範例放在 `advanced/` 底下，例如 `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`。
 
-一次建置全部 19 個範例，也就是 17 章加上進階篇 2 篇（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+效能量測放在 `benchmarks/` 底下，一定要用 Release 組態執行（全部跑完需要幾分鐘）：
+
+```
+dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
+```
+
+一次建置全部 21 個專案，也就是 17 章、進階篇 2 篇，以及進階篇的 2 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -116,17 +129,21 @@ ghlearning-csharp101/
 ├── AGENTS.md                  給 AI 程式助理的協作說明
 ├── ghlearning-csharp101.slnx  方案檔，包含所有範例專案
 ├── global.json                指定 .NET 10 SDK
-└── chapters/
-    ├── 01-environment/
-    │   ├── README.md          筆記（英文）
-    │   ├── README.zh-TW.md    筆記（繁體中文）
-    │   ├── Program.cs         範例程式
-    │   └── 01-environment.csproj
-    ├── 02-variables-and-types/
-    └── …（共 17 章，結構相同）
-└── advanced/
-    ├── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
-    └── 02-locking-in-dotnet/
+├── chapters/
+│   ├── 01-environment/
+│   │   ├── README.md          筆記（英文）
+│   │   ├── README.zh-TW.md    筆記（繁體中文）
+│   │   ├── Program.cs         範例程式
+│   │   └── 01-environment.csproj
+│   ├── 02-variables-and-types/
+│   └── …（共 17 章，結構相同）
+├── advanced/
+│   ├── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
+│   └── 02-locking-in-dotnet/
+└── benchmarks/
+    ├── 01-dictionary-benchmarks/   進階篇第 1 篇的 BenchmarkDotNet 專案
+    │   └── results/                BenchmarkDotNet 量測報告（Markdown）
+    └── 02-locking-benchmarks/
 ```
 
 ## 資料來源
@@ -136,4 +153,4 @@ ghlearning-csharp101/
 - [Microsoft Learn：在 Windows 安裝 .NET](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
 
-所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。第 17 章的 C# 15 片段需要 .NET 11 SDK，沒有放進範例專案，另外用 .NET SDK 11.0.101 編譯執行確認。
+所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。第 17 章的 C# 15 片段需要 .NET 11 SDK，沒有放進範例專案，另外用 .NET SDK 11.0.101 編譯執行確認。效能報告用 BenchmarkDotNet 0.15.8 在 .NET 10.0.16 上產生，完整環境見各份報告。

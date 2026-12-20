@@ -8,7 +8,7 @@
 
 ### 重點摘要
 
-- `Dictionary<TKey, TValue>`：單執行緒最快、沒有鎖；多執行緒只讀是安全的，只要有人寫就可能壞掉
+- `Dictionary<TKey, TValue>`：沒有鎖，單執行緒寫入最快；多執行緒只讀是安全的，只要有人寫就可能壞掉
 - `ConcurrentDictionary<TKey, TValue>`：讀取不上鎖、寫入用分段鎖；提供 `TryAdd`、`TryRemove`、`TryUpdate`、`GetOrAdd`、`AddOrUpdate` 等原子操作
 - 「先檢查再動作」的競態，以及 `GetOrAdd` 的 factory 可能執行多次、要用 `Lazy<T>` 處理的情況
 - 列舉、`Count`、`Keys`、`Values`、`ToArray` 的行為與成本
@@ -18,9 +18,9 @@
 
 **比喻：** `Dictionary` 是一本只有一個人在寫的筆記本，寫得最快；兩個人同時搶著寫同一頁，字就會疊在一起，甚至把頁面撕破。`ConcurrentDictionary` 是銀行的多個櫃台：查詢不用排隊（讀取不上鎖），辦理存提款時每個櫃台各自排隊（分段鎖），不同櫃台可以同時辦。
 
-#### Dictionary：單執行緒最快，多執行緒要小心
+#### Dictionary：單執行緒寫入最快，多執行緒要小心
 
-- **沒有任何鎖**，所以單執行緒下是最快的選擇。
+- **沒有任何鎖**，所以單執行緒下寫入最快；查詢則和 `ConcurrentDictionary` 差不多（見下方「用 BenchmarkDotNet 量測的結果」）。
 - **多執行緒「只讀」是安全的**：只要沒有任何執行緒在修改，多條執行緒同時查詢沒有問題。
 - **只要有一條執行緒在寫，就可能壞掉**：新增元素時可能要搬家（擴充內部陣列），別的執行緒剛好在讀或寫，就會看到改到一半的內部結構。結果可能是：
   - 丟出例外：`IndexOutOfRangeException`，或 `InvalidOperationException`（.NET 偵測到內部狀態已經損壞）
@@ -43,7 +43,7 @@
 | `AddOrUpdate(key, addValue, updateFactory)` | 沒有就加入，有就用目前的值算出新值 |
 
 - **列舉不會丟例外，但不是快照**：`foreach` 的同時別人（甚至自己）在新增、刪除都不會出錯，但走訪過程中可能看到、也可能看不到這些變化。需要固定不變的一份資料，就用 `ToArray()`。
-- **`Count`、`Keys`、`Values`、`ToArray` 很貴**：它們要得到一致的結果，必須一次鎖住所有分段，等於讓所有寫入暫停。在迴圈或熱門路徑上反覆呼叫，會拖慢整個程式。
+- **`Count`、`Keys`、`Values`、`ToArray` 很貴**：它們要得到一致的結果，必須一次鎖住所有分段，等於讓所有寫入暫停。在迴圈或熱門路徑上反覆呼叫，會拖慢整個程式。量測結果：讀一次 `Count` 約 216 ns，`IsEmpty` 只要約 1.5 ns。
 
 #### 「先檢查再動作」的競態
 
@@ -68,6 +68,20 @@ string value = lazy.GetOrAdd("config", _ => new Lazy<string>(CreateExpensive)).V
 ```
 
 建立 `Lazy<T>` 物件本身很便宜，就算多建了幾個也只有一個會被存進字典；真正昂貴的 `CreateExpensive` 要等呼叫 `.Value` 才執行，而 `Lazy<T>` 預設保證只執行一次。`AddOrUpdate` 的 update factory 也一樣在鎖外執行，可能被重試。
+
+#### 用 BenchmarkDotNet 量測的結果
+
+下面的數字出自 [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態量測的報告：[單執行緒報告](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入報告](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md)。量測用的機器與 .NET 版本記錄在報告開頭；換一台機器絕對時間會不同，重點看倍數。
+
+| 操作 | `Dictionary` | `ConcurrentDictionary` | 說明 |
+| --- | --- | --- | --- |
+| 新增 1,000 筆 | 7.18 μs，配置 73,168 B | 38.29 μs（5.33 倍），配置 149,096 B | 寫入要上鎖，每筆資料也多配置記憶體 |
+| 查詢 1,000 次（`TryGetValue`） | 1.70 μs | 1.29 μs（0.76 倍） | 讀取不上鎖，查詢並不比較慢；`FrozenDictionary` 只要 0.54 μs（0.32 倍） |
+| 讀一次 `Count` | 約 0 ns（只是讀一個欄位，量不出時間） | 216 ns | 要鎖住所有分段；`IsEmpty` 只要 1.5 ns |
+| `ToArray` | 0.79 μs | 1.25 μs（1.58 倍） | 同樣要鎖住所有分段 |
+| 4 條執行緒同時累加（每次） | 47.6 ns（`Dictionary` + `lock`） | 39.2 ns（`AddOrUpdate`，0.83 倍） | 多條執行緒寫入時，分段鎖比一把大鎖更有效率 |
+
+所以 `Dictionary` 在單執行緒的優勢主要在寫入：快 5 倍多、配置的記憶體少一半。單純查詢時兩者差不多，這份報告裡 `ConcurrentDictionary` 甚至略快；建好後只讀的資料，`FrozenDictionary` 又快了 3 倍。
 
 #### 怎麼選
 
@@ -346,11 +360,11 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 
 某次執行的結果（時間和數字每次都會不同，多執行緒的錯誤本來就不是每次都一樣）：
 
-- **第 1 段**：單執行緒新增並讀取 100 萬筆，`Dictionary` 約 20 ms，`ConcurrentDictionary` 約 220 ms。
+- **第 1 段**：單執行緒新增並讀取 100 萬筆，`ConcurrentDictionary` 明顯比較慢。這一段用 `Stopwatch` 在 Debug 組態下計時，只能看出大概的方向；正式的比較見上方「用 BenchmarkDotNet 量測的結果」。
 - **第 2 段**：沒加鎖的 `Dictionary` 丟出 `IndexOutOfRangeException` 或 `InvalidOperationException`。`Dictionary + lock` 和 `AddOrUpdate` 都得到正確的 800000。用 `ConcurrentDictionary` 但「讀了再寫」只得到約 65 萬，大約 15% 的加法不見了。
 - **第 4 段**：`ContainsKey` 再指定，建立了 8 次，各執行緒拿到 6～8 種不同的物件。`GetOrAdd(factory)` 也建立了 8 次，但大家拿到同一個物件。改存 `Lazy<T>` 後只建立 1 次。
 - **第 5 段**：`Dictionary` 一邊列舉一邊新增丟出 `InvalidOperationException`；`ConcurrentDictionary` 沒有例外，列舉中看到了列舉開始後才加入的資料。
-- **第 6 段**：呼叫 `Count` 10 萬次，`Dictionary` 不到 1 ms，`ConcurrentDictionary` 約 900 ms。
+- **第 6 段**：呼叫 `Count` 10 萬次，`ConcurrentDictionary` 比 `Dictionary` 慢上好幾個數量級。這一段同樣只是 `Stopwatch` 的粗略示意，每次呼叫的成本見 BenchmarkDotNet 報告。
 - **第 8 段**：沒有跨 key 的鎖時，讀取執行緒看到「總額不是 1000」數百萬次；轉帳和讀取都放進同一把鎖後是 0 次。
 
 ### 常見錯誤
@@ -373,7 +387,7 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 - [Microsoft Learn：FrozenDictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [進階篇 第 2 篇：.NET 的鎖：lock、Lock 與 SemaphoreSlim](../02-locking-in-dotnet/README.zh-TW.md)
 
-以上連結皆於 2026-12-20 實際開啟確認。「範例程式」裡的時間和次數是實際執行範例得到的結果，不是出自上面的資料來源。
+以上連結皆於 2026-12-20 實際開啟確認。這篇的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/01-dictionary-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
 
 ### 執行範例
 

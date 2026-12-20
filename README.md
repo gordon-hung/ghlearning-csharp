@@ -39,6 +39,13 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 | 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
 | 2 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](advanced/02-locking-in-dotnet/README.md) |
 
+The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic has its own benchmark project under `benchmarks/`, and the generated reports (with the machine and .NET version) are kept in the repository:
+
+| # | Benchmarks | Reports |
+| --- | --- | --- |
+| 1 | [Dictionary vs ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.md) | [single thread](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
+| 2 | [lock vs Lock vs SemaphoreSlim](benchmarks/02-locking-benchmarks/README.md) | [uncontended](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+
 ## Suggested reading order
 
 1. **Get something running first (Chapter 1)**: the biggest early hurdle is getting the environment installed. Chapter 1 does just one thing: print your own words on the screen.
@@ -99,7 +106,13 @@ dotnet run --project chapters/05-loops
 
 Advanced examples live under `advanced/`, for example `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`.
 
-Build all 19 examples at once, the 17 chapters plus the 2 Advanced topics (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Benchmarks live under `benchmarks/` and must run in the Release configuration (a full run takes several minutes):
+
+```
+dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
+```
+
+Build all 21 projects at once: the 17 chapters, the 2 Advanced topics and their 2 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -116,17 +129,21 @@ ghlearning-csharp101/
 ├── AGENTS.md                  notes for AI coding agents
 ├── ghlearning-csharp101.slnx  solution containing every example project
 ├── global.json                pins the .NET 10 SDK
-└── chapters/
-    ├── 01-environment/
-    │   ├── README.md          note (English)
-    │   ├── README.zh-TW.md    note (Traditional Chinese)
-    │   ├── Program.cs         example code
-    │   └── 01-environment.csproj
-    ├── 02-variables-and-types/
-    └── … (17 chapters, same layout)
-└── advanced/
-    ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
-    └── 02-locking-in-dotnet/
+├── chapters/
+│   ├── 01-environment/
+│   │   ├── README.md          note (English)
+│   │   ├── README.zh-TW.md    note (Traditional Chinese)
+│   │   ├── Program.cs         example code
+│   │   └── 01-environment.csproj
+│   ├── 02-variables-and-types/
+│   └── … (17 chapters, same layout)
+├── advanced/
+│   ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
+│   └── 02-locking-in-dotnet/
+└── benchmarks/
+    ├── 01-dictionary-benchmarks/   BenchmarkDotNet project for Advanced 1
+    │   └── results/                BenchmarkDotNet reports (Markdown)
+    └── 02-locking-benchmarks/
 ```
 
 ## Sources
@@ -136,4 +153,4 @@ ghlearning-csharp101/
 - [Microsoft Learn: Install .NET on Windows](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 
-Every example has been built and run with .NET SDK 10.0.405. The C# 15 snippets in Chapter 17 need the .NET 11 SDK; they are not part of the example projects and were checked separately with .NET SDK 11.0.101.
+Every example has been built and run with .NET SDK 10.0.405. The C# 15 snippets in Chapter 17 need the .NET 11 SDK; they are not part of the example projects and were checked separately with .NET SDK 11.0.101. The benchmark reports were produced with BenchmarkDotNet 0.15.8 on .NET 10.0.16; see each report for the full environment.

@@ -60,7 +60,7 @@ using (newGate.EnterScope())                  // lock (newGate) 展開後就是�
 }
 ```
 
-- **Lighter than `Monitor`**: `Monitor` can lock any object, so it keeps the lock state in the object header and an extra sync block; `Lock` is a dedicated type that keeps its state in itself. How much faster it is depends on the situation: measured in a Release build on the machine used for this note, `Lock` was about 10% faster without contention, and not necessarily faster under heavy contention. The bigger benefit is the next point.
+- **Lighter than `Monitor`**: `Monitor` can lock any object, so it keeps the lock state in the object header and an extra sync block; `Lock` is a dedicated type that keeps its state in itself. How much faster it is depends on the situation: in the BenchmarkDotNet measurements below, `Lock` is about 8% faster without contention, and slower with 4 threads contending heavily. The bigger benefit is the next point.
 - **Clear intent**: a field typed `Lock` is obviously only a lock, and nobody will accidentally use it for anything else.
 - **Thread-affine and reentrant, like `Monitor`**: another thread calling `Exit` also gets a `SynchronizationLockException`; `IsHeldByCurrentThread` tells you whether the current thread holds it.
 - **Still no `await`**: `await` inside `lock (newGate)` is also CS1996; writing `using (newGate.EnterScope())` by hand and awaiting inside doesn't work either, because `Lock.Scope` is a `ref struct` that can't live across an `await` (CS4007).
@@ -106,6 +106,19 @@ What you lock on should be visible only to you. Outside code can get hold of the
 - **`lock ("some string")`**: string literals are interned, so two unrelated pieces of code that use the same literal get the very same object.
 
 Use a private, read-only, dedicated field instead: `private readonly Lock _gate = new();` on .NET 9 and later, `private readonly object _gate = new();` on earlier versions.
+
+#### Measured with BenchmarkDotNet
+
+The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/02-locking-benchmarks`](../../benchmarks/02-locking-benchmarks/README.md) in the Release configuration: [uncontended](../../benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md) and [4 threads contending](../../benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md). Each cell is the average time to enter and leave the critical section once, with the ratio to `lock (object)` in parentheses; the machine and .NET version are recorded at the top of each report.
+
+| | `lock (object)` | `lock (Lock)` | `SemaphoreSlim.Wait` | `await SemaphoreSlim.WaitAsync()` |
+| --- | --- | --- | --- | --- |
+| Uncontended | 14.65 ns | 13.42 ns (0.92×) | 32.25 ns (2.20×) | 38.32 ns (2.62×), 72 B allocated per call |
+| 4 threads contending | 41.08 ns | 68.03 ns (1.66×) | 57.45 ns (1.40×) | 399.57 ns (9.75×), 88 B allocated per call |
+
+- Without contention `Lock` is about 8% faster than `lock (object)`, but with 4 threads contending heavily on this machine it was about 66% slower. "Lighter" doesn't mean faster in every situation.
+- `SemaphoreSlim` costs about twice as much as `lock`; `WaitAsync` is especially expensive under contention, and what you get for it is the ability to `await` and not tying up a thread while waiting.
+- These differences are all in nanoseconds. As soon as the critical section does any real work, the cost of the lock itself stops mattering; choose based on whether the critical section contains `await`, not on this table.
 
 #### How to choose
 
@@ -473,7 +486,7 @@ Results from one run (numbers change every run):
 - [Microsoft Learn: Overview of synchronization primitives](https://learn.microsoft.com/dotnet/standard/threading/overview-of-synchronization-primitives)
 - [Chapter 17: the new Lock type in C# 13](../../chapters/17-csharp-versions-11-to-15/README.md)
 
-All links were opened and checked on 2026-12-20. No official benchmark comparing `Lock` and `Monitor` was found to cite. The speed comparison in this note comes from the author's own measurements on one machine and is only a rough reference.
+All links were opened and checked on 2026-12-20. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/02-locking-benchmarks/README.md), which record the machine they were measured on.
 
 ### Run the example
 

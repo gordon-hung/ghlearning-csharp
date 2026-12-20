@@ -8,7 +8,7 @@ Background: [Chapter 11 Dictionary and LINQ](../../chapters/11-dictionary-and-li
 
 ### At a glance
 
-- `Dictionary<TKey, TValue>`: fastest on a single thread, no locks; safe for concurrent reads only, and can break as soon as anyone writes
+- `Dictionary<TKey, TValue>`: no locks, fastest for writes on a single thread; safe for concurrent reads only, and can break as soon as anyone writes
 - `ConcurrentDictionary<TKey, TValue>`: lock-free reads, writes protected by striped locks; atomic operations such as `TryAdd`, `TryRemove`, `TryUpdate`, `GetOrAdd` and `AddOrUpdate`
 - The check-then-act race, and why a `GetOrAdd` factory can run more than once and when to store a `Lazy<T>`
 - How enumeration, `Count`, `Keys`, `Values` and `ToArray` behave, and what they cost
@@ -18,9 +18,9 @@ Background: [Chapter 11 Dictionary and LINQ](../../chapters/11-dictionary-and-li
 
 **Analogy:** a `Dictionary` is a notebook with a single writer, which is as fast as it gets; if two people scribble on the same page at once, the words overlap and the page may even tear. A `ConcurrentDictionary` is a bank with several counters: looking things up needs no queue (reads take no lock), and deposits and withdrawals queue per counter (striped locks), so different counters can serve customers at the same time.
 
-#### Dictionary: fastest on one thread, careful with many
+#### Dictionary: fastest writes on one thread, careful with many
 
-- **It has no locks at all**, which is why it is the fastest choice on a single thread.
+- **It has no locks at all**, which is why it is the fastest for writes on a single thread; lookups are about as fast as with `ConcurrentDictionary` (see "Measured with BenchmarkDotNet" below).
 - **Concurrent reads are safe**: as long as no thread modifies it, many threads can look things up at once.
 - **A single writer is enough to break it**: adding an item can trigger a resize of the internal arrays, and another thread reading or writing at that moment sees a half-updated internal structure. Possible results:
   - An exception: `IndexOutOfRangeException`, or `InvalidOperationException` (.NET detected that the internal state is corrupted)
@@ -43,7 +43,7 @@ Background: [Chapter 11 Dictionary and LINQ](../../chapters/11-dictionary-and-li
 | `AddOrUpdate(key, addValue, updateFactory)` | Adds if missing, otherwise computes a new value from the current one |
 
 - **Enumeration never throws, but it is not a snapshot**: adding or removing items during a `foreach` (from another thread, or even your own) causes no error, but the loop may or may not see those changes. When you need a fixed copy, use `ToArray()`.
-- **`Count`, `Keys`, `Values` and `ToArray` are expensive**: to return a consistent answer they must take every stripe lock at once, which pauses all writers. Calling them repeatedly in a loop or a hot path slows the whole program down.
+- **`Count`, `Keys`, `Values` and `ToArray` are expensive**: to return a consistent answer they must take every stripe lock at once, which pauses all writers. Calling them repeatedly in a loop or a hot path slows the whole program down. Measured: reading `Count` once takes about 216 ns, `IsEmpty` only about 1.5 ns.
 
 #### The check-then-act race
 
@@ -68,6 +68,20 @@ string value = lazy.GetOrAdd("config", _ => new Lazy<string>(CreateExpensive)).V
 ```
 
 Creating a `Lazy<T>` object is cheap, and even if a few extra ones are created only one is stored in the dictionary. The expensive `CreateExpensive` only runs when `.Value` is read, and `Lazy<T>` guarantees by default that it runs once. The update factory of `AddOrUpdate` also runs outside the lock and may be retried.
+
+#### Measured with BenchmarkDotNet
+
+The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.md) in the Release configuration: the [single-thread report](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md) and the [concurrent-write report](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md). The machine and .NET version are recorded at the top of each report; absolute times change from machine to machine, so focus on the ratios.
+
+| Operation | `Dictionary` | `ConcurrentDictionary` | Notes |
+| --- | --- | --- | --- |
+| Add 1,000 items | 7.18 μs, 73,168 B allocated | 38.29 μs (5.33×), 149,096 B allocated | writes take a lock, and each item allocates more memory |
+| 1,000 lookups (`TryGetValue`) | 1.70 μs | 1.29 μs (0.76×) | reads take no lock, so lookups are not slower; `FrozenDictionary` needs only 0.54 μs (0.32×) |
+| Read `Count` once | about 0 ns (just a field read, too fast to measure) | 216 ns | takes every stripe lock; `IsEmpty` needs only 1.5 ns |
+| `ToArray` | 0.79 μs | 1.25 μs (1.58×) | also takes every stripe lock |
+| 4 threads incrementing at once (per increment) | 47.6 ns (`Dictionary` + `lock`) | 39.2 ns (`AddOrUpdate`, 0.83×) | with several writers, striped locks beat one big lock |
+
+So on a single thread, `Dictionary` wins mainly on writes: more than 5 times faster, with half the allocations. For plain lookups the two are about even, and in this report `ConcurrentDictionary` was even slightly faster; for data that is only read once built, `FrozenDictionary` is another 3 times faster.
 
 #### How to choose
 
@@ -346,11 +360,11 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 
 Results from one run (timings and numbers change every run; multithreading bugs simply don't fail the same way twice):
 
-- **Part 1**: adding and reading 1 million items on one thread takes about 20 ms with `Dictionary` and about 220 ms with `ConcurrentDictionary`.
+- **Part 1**: adding and reading 1 million items on one thread is clearly slower with `ConcurrentDictionary`. This part times itself with `Stopwatch` in the Debug configuration, which only shows the rough direction; for a proper comparison see "Measured with BenchmarkDotNet" above.
 - **Part 2**: the unlocked `Dictionary` throws `IndexOutOfRangeException` or `InvalidOperationException`. `Dictionary + lock` and `AddOrUpdate` both reach the correct 800000. A `ConcurrentDictionary` updated with "read, then write" ends up around 650,000, so roughly 15% of the increments are lost.
 - **Part 4**: `ContainsKey` followed by assignment creates the object 8 times, and the threads end up with 6 to 8 different objects. `GetOrAdd(factory)` also creates it 8 times, but every thread gets the same object. Storing a `Lazy<T>` creates it only once.
 - **Part 5**: adding to a `Dictionary` while enumerating it throws `InvalidOperationException`; the `ConcurrentDictionary` throws nothing, and the loop sees items that were added after it started.
-- **Part 6**: calling `Count` 100,000 times takes under 1 ms on `Dictionary` and about 900 ms on `ConcurrentDictionary`.
+- **Part 6**: calling `Count` 100,000 times is orders of magnitude slower on `ConcurrentDictionary` than on `Dictionary`. This is also only a rough `Stopwatch` illustration; the cost per call is in the BenchmarkDotNet report.
 - **Part 8**: without a lock spanning both keys, the reader sees a total other than 1000 millions of times; with transfers and reads inside the same lock, it sees it 0 times.
 
 ### Common mistakes
@@ -373,7 +387,7 @@ Results from one run (timings and numbers change every run; multithreading bugs 
 - [Microsoft Learn: FrozenDictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [Advanced 2: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](../02-locking-in-dotnet/README.md)
 
-All links were opened and checked on 2026-12-20. The timings and counts in "Example code" are measurements from running the example, not figures from the sources above.
+All links were opened and checked on 2026-12-20. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/01-dictionary-benchmarks/README.md), which record the machine they were measured on.
 
 ### Run the example
 

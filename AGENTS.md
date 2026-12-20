@@ -4,7 +4,7 @@
 
 ## 專案是什麼
 
-「C# 零基礎學習筆記」：17 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。第 1–14 章是基礎觀念與綜合範例，第 15–17 章依 Microsoft Learn〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進。另有「進階篇」（`advanced/`）收錄基礎之外的主題，例如執行緒安全的集合與鎖的選擇。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
+「C# 零基礎學習筆記」：17 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。第 1–14 章是基礎觀念與綜合範例，第 15–17 章依 Microsoft Learn〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進。另有「進階篇」（`advanced/`）收錄基礎之外的主題，例如執行緒安全的集合與鎖的選擇；進階篇的效能數據由 `benchmarks/` 裡的 BenchmarkDotNet 專案量測。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
 
 ## 目錄結構
 
@@ -20,9 +20,13 @@ chapters/NN-topic/         每章一個資料夾
   Program.cs               範例程式（top-level statements）
   NN-topic.csproj          主控台專案，net10.0
 advanced/NN-topic/         進階篇，每篇一個資料夾，檔案結構與 chapters/ 相同
+benchmarks/NN-xxx-benchmarks/  進階篇第 NN 篇的 BenchmarkDotNet 專案
+  README.md / README.zh-TW.md  量測項目與執行方式
+  Program.cs               量測程式
+  results/                 BenchmarkDotNet 產生的 *-report-github.md
 ```
 
-方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 與 `advanced/NN-topic/NN-topic.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
+方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 、`advanced/NN-topic/NN-topic.csproj` 與 `benchmarks/NN-xxx-benchmarks/NN-xxx-benchmarks.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
 
 ## 筆記寫法
 
@@ -37,7 +41,8 @@ advanced/NN-topic/         進階篇，每篇一個資料夾，檔案結構與 c
 ## 範例程式慣例
 
 - **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `07-arrays-and-lists/07-arrays-and-lists.csproj`。
-- **框架**：`net10.0`（.NET 10 LTS），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。
+- **框架**：`net10.0`（.NET 10 LTS），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。唯一的例外是 `benchmarks/` 的專案，多一個 `BenchmarkDotNet` 的 `PackageReference`。
+- **效能數據**：筆記裡的效能比較一律引用 `benchmarks/` 的 BenchmarkDotNet 報告，不寫手動用 `Stopwatch` 量的數字。量測專案放在 `benchmarks/` 而不是 `advanced/NN-topic/` 底下，以免被範例專案的 `.csproj` 一起編譯。改了量測程式要用 `dotnet run -c Release` 重跑，把 `BenchmarkDotNet.Artifacts/results/*-report-github.md`（已被 Git 忽略）複製到 `results/`，再同步更新筆記裡引用的數字。
 - **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
 - **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處。
 - **筆記裡的其他程式片段**（例如「C# 版本小知識」裡的片段）也必須能編譯：優先取自某一章的 `Program.cs`，否則另外建暫存專案編譯確認後再寫進筆記。
@@ -56,6 +61,12 @@ dotnet build ghlearning-csharp101.slnx
 ```
 dotnet run --project chapters/NN-topic
 dotnet run --project advanced/NN-topic
+```
+
+量測專案要用 Release 組態執行（Debug 組態 BenchmarkDotNet 會拒絕執行），全部跑完要幾分鐘：
+
+```
+dotnet run -c Release --project benchmarks/NN-xxx-benchmarks
 ```
 
 進階篇的多執行緒範例每次執行的數字和例外都可能不同，筆記裡要寫明輸出會隨執行與機器而變。
