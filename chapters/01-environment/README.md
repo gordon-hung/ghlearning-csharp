@@ -53,6 +53,30 @@ Three points: `Console.WriteLine` means "print one line on the screen"; text mus
 
 **Extra tip:** starting with .NET 10 you can skip the project entirely: save the code as `hello.cs` and run `dotnet run hello.cs`. Handy for trying small snippets quickly.
 
+### C# version notes
+
+- **The language version follows .NET**: every .NET version has a default C# version. .NET 10 defaults to C# 14 (used by every example in these notes), and .NET 11 to C# 15. The project file doesn't need a `<LangVersion>` setting.
+- **A one-line program works thanks to C# 9 "top-level statements"**. Before C# 9, the same Hello World looked like this:
+
+  ```csharp
+  using System;
+
+  namespace HelloWorld
+  {
+      class Program
+      {
+          static void Main(string[] args)
+          {
+              Console.WriteLine("Hello, World!");
+          }
+      }
+  }
+  ```
+
+  Older material online often uses this form. Both do the same thing; the compiler wraps top-level statements in a `Main` for you.
+- **No `using System;` needed**: the project enables `ImplicitUsings`, which relies on C# 10 `global using`, so common namespaces are imported automatically.
+- For the full version-by-version overview, see [Chapter 15](../15-csharp-versions-1-to-6/README.md), [Chapter 16](../16-csharp-versions-7-to-10/README.md) and [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Full-width punctuation**: full-width quotes `“ ”` and the full-width semicolon `；` cause compile errors. Switch your input method back to English before typing symbols.

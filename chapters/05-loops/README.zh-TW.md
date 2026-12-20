@@ -52,6 +52,29 @@ Console.WriteLine();
 
 輸出依序是「1 加到 10 = 55」、「撐了 4 天」和「1 3 5 7」。為什麼是 4 天不是 3 天？因為第 4 天只剩 10 元也照花，變成負數才停。
 
+### C# 版本小知識
+
+- **`for`、`while`、`foreach`（C# 1.0）**：最早就有。
+- **迭代器 `yield return`（C# 2.0）**：自己寫一個能被 `foreach` 走訪的序列，一次給一個值。見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)。
+- **`await foreach`（C# 8）**：走訪「每個值都要等一下才拿得到」的非同步串流。見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
+- **標籤 `break`／`continue`（C# 15）**：巢狀迴圈裡，`break` 只會離開最內層。C# 15 起可以替外層迴圈取名字，直接跳出外層：
+
+  ```csharp
+  outer: for (int i = 1; i <= 9; i++)
+  {
+      for (int j = 1; j <= 9; j++)
+      {
+          if (i * j > 20)
+          {
+              Console.WriteLine($"第一個大於 20 的乘積：{i} x {j} = {i * j}");
+              break outer;
+          }
+      }
+  }
+  ```
+
+  這段需要 .NET 11 SDK（C# 15）才能編譯，這份筆記的範例專案使用 .NET 10，所以沒有放進範例程式。說明見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **無窮迴圈**：`while` 裡忘了改變條件（例如忘了 `money -= 30`），程式會一直跑。按 `Ctrl + C` 可以強制停止。

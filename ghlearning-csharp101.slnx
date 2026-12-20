@@ -13,4 +13,7 @@
   <Project Path="chapters/12-exception-handling/12-exception-handling.csproj" />
   <Project Path="chapters/13-async-await/13-async-await.csproj" />
   <Project Path="chapters/14-final-project-ledger/14-final-project-ledger.csproj" />
+  <Project Path="chapters/15-csharp-versions-1-to-6/15-csharp-versions-1-to-6.csproj" />
+  <Project Path="chapters/16-csharp-versions-7-to-10/16-csharp-versions-7-to-10.csproj" />
+  <Project Path="chapters/17-csharp-versions-11-to-15/17-csharp-versions-11-to-15.csproj" />
 </Solution>

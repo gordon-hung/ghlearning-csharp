@@ -51,6 +51,27 @@ for (int i = 0; i < fruits.Count; i++)
 }
 ```
 
+### C# 版本小知識
+
+| 寫法 | 加入版本 | 說明 |
+| --- | --- | --- |
+| `List<T>` 等泛型集合 | C# 2.0 | C# 1 只有不分型別的 `ArrayList` |
+| 集合初始設定式 `new List<string> { "蘋果" }` | C# 3.0 | 建立時順便放元素 |
+| 索引 `^1`、範圍 `0..5` | C# 8 | `week[^1]` 是最後一個，`week[0..5]` 取前五個 |
+| 集合運算式 `[85, 92]`、展開 `..` | C# 12 | 範例程式用的就是這個寫法 |
+| `params` 集合 | C# 13 | `params` 不再限定陣列，也能用 `List<int>` 等 |
+| 集合運算式引數 `with(...)` | C# 15 | 在 `[...]` 裡指定容量、比較子 |
+
+展開 `..` 可以把幾個集合接在一起：
+
+```csharp
+int[] first = [1, 2];
+int[] second = [3, 4];
+List<int> all = [.. first, .. second, 5];
+```
+
+索引與範圍見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)，集合運算式、`params` 集合與 C# 15 的集合運算式引數見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **索引超出範圍**：4 個元素的陣列用 `scores[4]` 會丟出 `IndexOutOfRangeException`（List 則是 `ArgumentOutOfRangeException`）。記住「最後一格是長度減一」。

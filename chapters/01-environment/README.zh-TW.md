@@ -53,6 +53,30 @@ Console.WriteLine("我是小明，今天開始學 C#！");
 
 **補充小技巧：** .NET 10 起可以不建專案，直接把程式存成 `hello.cs`，再執行 `dotnet run hello.cs`。適合快速試小片段。
 
+### C# 版本小知識
+
+- **語言版本跟著 .NET 走**：每個 .NET 版本都有預設的 C# 版本。.NET 10 預設是 C# 14（這份筆記的範例都用它），.NET 11 是 C# 15。專案檔不必另外寫 `<LangVersion>`。
+- **只寫一行就能跑，是 C# 9 的「頂層陳述式」**。C# 9 以前，同樣的 Hello World 要寫成這樣：
+
+  ```csharp
+  using System;
+
+  namespace HelloWorld
+  {
+      class Program
+      {
+          static void Main(string[] args)
+          {
+              Console.WriteLine("Hello, World!");
+          }
+      }
+  }
+  ```
+
+  網路上的舊資料常看到這種寫法，兩者效果相同，編譯器會自動幫頂層陳述式包上 `Main`。
+- **不用寫 `using System;`**：專案檔開啟了 `ImplicitUsings`，背後是 C# 10 的 `global using`，常用的命名空間已經自動匯入。
+- 各版本的完整整理見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)、[第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)、[第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **用了中文全形符號**：全形引號 `“ ”`、全形分號 `；` 會造成編譯錯誤。打符號前先把輸入法切回英文。

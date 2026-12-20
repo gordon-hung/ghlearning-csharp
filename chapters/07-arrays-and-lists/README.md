@@ -51,6 +51,27 @@ for (int i = 0; i < fruits.Count; i++)
 }
 ```
 
+### C# version notes
+
+| Syntax | Added in | Notes |
+| --- | --- | --- |
+| Generic collections such as `List<T>` | C# 2.0 | C# 1 only had the untyped `ArrayList` |
+| Collection initializers `new List<string> { "蘋果" }` | C# 3.0 | add elements while creating |
+| Indices `^1`, ranges `0..5` | C# 8 | `week[^1]` is the last element, `week[0..5]` the first five |
+| Collection expressions `[85, 92]`, spread `..` | C# 12 | the syntax used in the example code |
+| `params` collections | C# 13 | `params` is no longer limited to arrays; `List<int>` and others work |
+| Collection expression arguments `with(...)` | C# 15 | set the capacity or a comparer inside `[...]` |
+
+The spread `..` joins several collections together:
+
+```csharp
+int[] first = [1, 2];
+int[] second = [3, 4];
+List<int> all = [.. first, .. second, 5];
+```
+
+Indices and ranges are in [Chapter 16](../16-csharp-versions-7-to-10/README.md); collection expressions, `params` collections and the C# 15 collection expression arguments are in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Index out of range**: using `scores[4]` on a 4-element array throws `IndexOutOfRangeException` (for a List it's `ArgumentOutOfRangeException`). Remember: "the last slot is length minus one".

@@ -57,6 +57,21 @@ double GetDiscountPrice(double original, double discount = 0.9)
 
 輸出最後一行是「一般價 900，VIP 價 800」。
 
+### C# 版本小知識
+
+- **參數預設值與具名引數（C# 4.0）**：範例程式的 `discount = 0.9` 就是選擇性參數。具名引數可以寫出參數名稱，順序也能換，正好避開「參數順序搞錯」的問題：
+
+  ```csharp
+  Console.WriteLine($"具名引數：{GetDiscountPrice(discount: 0.8, original: 1000)}");
+  ```
+
+- **運算式主體 `=>`（C# 6.0 起）**：只有一行的方法可以寫成 `int Square(int x) => x * x;`。
+- **區域函式（C# 7.0）**：寫在主程式下方的方法，正式名稱就是區域函式，C# 7 才加入。
+- **元組回傳多個值（C# 7.0）**：`(int Min, int Max) MinMax(int[] values)` 一次交回兩個值。
+- **Lambda 參數預設值（C# 12）**：`var greet = (string who = "朋友") => $"嗨，{who}";`。
+
+範例見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)、[第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)、[第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **有回傳型別卻沒 `return`**：編譯器會說「並非所有程式碼路徑都會傳回值」。檢查 `if` 的每條路是否都有 `return`。

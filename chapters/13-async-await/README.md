@@ -67,6 +67,22 @@ async Task<string> GetWeatherAsync(string city)
 
 Measured result: doing them one after another takes about 5 seconds; doing them at the same time takes about 3 seconds. In the second part "吐司好了" (toast is ready) prints before "水開了" (water has boiled): asynchrony you can actually see.
 
+### C# version notes
+
+- **`async`/`await` (C# 5.0)**: almost all of C# 5 went into this, making asynchrony part of the language.
+- **`async Main` (C# 7.1)**: the program entry point `Main` can be `async`.
+- **Top-level `await` (C# 9)**: the example code can write `await BoilWaterAsync();` at the top level because C# 9 top-level statements generate an `async` entry point automatically.
+- **Async streams with `await foreach` (C# 8)**: a sequence whose values each take a moment to arrive is an `IAsyncEnumerable<T>`, walked through with `await foreach`.
+
+```csharp
+await foreach (int tick in TicksAsync(3))
+{
+    Console.Write($"tick{tick} ");
+}
+```
+
+See the full example in [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+
 ### Common mistakes
 
 - **Forgetting `await`**: calling `BoilWaterAsync();` without waiting may let the program end before the water boils, and the compiler only gives a warning. Treat yellow warnings like red errors.

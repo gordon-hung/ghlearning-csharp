@@ -6,7 +6,7 @@ English ｜ [繁體中文](README.zh-TW.md)
 
 ## C# from Zero: Learning Notes for Complete Beginners
 
-Fourteen chapters of notes that start from installing the tools, cover the fundamentals of C#, and go all the way to async/await, finishing with a small app that ties everything together. They're written for people who have never written a program. Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Seventeen chapters of notes that start from installing the tools, cover the fundamentals of C#, and go all the way to async/await and a small app that ties everything together, followed by a tour of how the language evolved from C# 1.0 to C# 15. They're written for people who have never written a program. Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
@@ -26,6 +26,9 @@ Fourteen chapters of notes that start from installing the tools, cover the funda
 | 12 | [Exception handling](chapters/12-exception-handling/README.md) |
 | 13 | [async/await basics](chapters/13-async-await/README.md) |
 | 14 | [Putting it together: a ledger app, and where to go next](chapters/14-final-project-ledger/README.md) |
+| 15 | [How C# evolved (part 1): C# 1.0–6.0](chapters/15-csharp-versions-1-to-6/README.md) |
+| 16 | [How C# evolved (part 2): C# 7.0–10](chapters/16-csharp-versions-7-to-10/README.md) |
+| 17 | [How C# evolved (part 3): C# 11–15](chapters/17-csharp-versions-11-to-15/README.md) |
 
 ## Suggested reading order
 
@@ -34,12 +37,14 @@ Fourteen chapters of notes that start from installing the tools, cover the funda
 3. **OOP in three steps (Chapters 8–10)**: classes and objects → encapsulation → inheritance and interfaces, one idea at a time, building on the same "pet" and "bank account" examples.
 4. **Advanced collections, exceptions and async (Chapters 11–13)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 5. **Putting it together (Chapter 14)**: everything is combined into a console "ledger" app, showing how the concepts fit together.
+6. **How C# evolved (Chapters 15–17)**: what each C# version added, from 1.0 to 15, and which version the syntax in earlier chapters comes from. Chapters 1–14 each have a "C# version notes" section that links here.
 
 ## How each chapter is organized
 
 - **At a glance**: the concepts covered, in one short list.
 - **Concepts**: one idea at a time, an everyday analogy first, then code.
 - **Example code**: the `Program.cs` in the chapter folder, ready to run.
+- **C# version notes** (Chapters 1–14): which C# version the syntax in the chapter comes from, with links to Chapters 15–17.
 - **Common mistakes**: where beginners get stuck most often, and how to get unstuck.
 
 ## Learning tips
@@ -81,7 +86,7 @@ Or name the project from the root:
 dotnet run --project chapters/05-loops
 ```
 
-Build all 14 examples at once (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 17 examples at once (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -105,7 +110,7 @@ ghlearning-csharp101/
     │   ├── Program.cs         example code
     │   └── 01-environment.csproj
     ├── 02-variables-and-types/
-    └── … (14 chapters, same layout)
+    └── … (17 chapters, same layout)
 ```
 
 ## Sources
@@ -113,5 +118,6 @@ ghlearning-csharp101/
 - [.NET support policy (versions and support dates)](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
 - [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet)
 - [Microsoft Learn: Install .NET on Windows](https://learn.microsoft.com/dotnet/core/install/windows)
+- [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 
-Every example has been built and run with .NET SDK 10.0.405.
+Every example has been built and run with .NET SDK 10.0.405. The C# 15 snippets in Chapter 17 need the .NET 11 SDK; they are not part of the example projects and were checked separately with .NET SDK 11.0.101.

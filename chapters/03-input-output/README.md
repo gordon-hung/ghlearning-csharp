@@ -45,6 +45,15 @@ Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 
 Before running it, guess the result of `7 / 2`. Most people guess 3.5, but it's 3: that's integer division.
 
+### C# version notes
+
+- **`??` and `int?` (C# 2.0)**: `int?` is "an integer that may be null"; `??` uses the right side when the left side is null.
+- **`?.` (C# 6.0)**: `text?.Length` gives null when `text` is null instead of crashing.
+- **`string?` nullable reference types (C# 8)**: the project enables `Nullable`, so the compiler tracks "could this variable be null?". `Console.ReadLine()` returns `string?`, so writing `string name = Console.ReadLine();` produces warning CS8600 (converting null literal or possible null value to non-nullable type). The `?? ""` in the example code handles exactly that.
+- **`??=` (C# 8)**: `nickname ??= "無名氏";` assigns only when `nickname` is null.
+
+Examples of these operators are in [Chapter 15](../15-csharp-versions-1-to-6/README.md) and [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+
 ### Common mistakes
 
 - **Typing something that is not a number**: typing "二十" (twenty, in words) for the age makes the program throw a `FormatException` and stop. This is expected; Chapter 12 shows how to catch it.

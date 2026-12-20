@@ -70,6 +70,22 @@ void SetAge(int age)
 
 When running it, try three values: `abc`, `0` and `4`, and watch where each of the three paths goes. These three inputs correspond exactly to three test cases: "bad format, divide by zero, normal".
 
+### C# version notes
+
+- **`try`/`catch`/`finally`, `throw` (C# 1.0)**: there from the start.
+- **Exception filters with `when` (C# 6.0)**: catch only when a condition holds; otherwise the exception keeps going up:
+
+  ```csharp
+  catch (ArgumentException ex) when (ex.ParamName == "age")
+  ```
+
+- **`nameof` (C# 6.0)**: `nameof(age)` gives the string `"age"`, so renaming never leaves a stale name behind.
+- **`await` inside `catch`/`finally` (C# 6.0)**.
+- **Throw expressions (C# 7.0)**: `string name = input ?? throw new ArgumentNullException(nameof(input));` checks in a single line.
+- **`using` declarations (C# 8)**: `using var writer = new StringWriter();` releases the resource automatically when it goes out of scope, which can often replace "cleaning up in `finally`".
+
+Exception filters and `nameof` are in [Chapter 15](../15-csharp-versions-1-to-6/README.md); throw expressions and `using` declarations are in [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+
 ### Common mistakes
 
 - **Swallowing every error with an empty `catch`**: `catch { }` keeps the program from crashing, but it also hides the problem, which is then hard to find. At least print a message.

@@ -71,6 +71,53 @@ class BankAccount
 
 The last line of output is "小明 的餘額：1200" (小明's balance: 1200). Uncomment the commented-out line and the compiler stops it with error CS0272 (the set accessor of the property is inaccessible): "the compiler guards the door for you".
 
+### C# version notes
+
+Properties and constructors are among the parts of the language that changed the most:
+
+| Syntax | Added in |
+| --- | --- |
+| Properties (with your own field and `get`/`set`) | C# 1.0 |
+| Different access for `get` and `set`, e.g. `private set` | C# 2.0 |
+| Auto-implemented properties `{ get; set; }` | C# 3.0 |
+| Read-only auto-properties `{ get; }`, property initializers `= "（未命名）"` | C# 6.0 |
+| `init`: settable only during creation | C# 9 |
+| `required`: must be given a value during creation | C# 11 |
+| Primary constructors `class BankAccount(string owner, decimal initialBalance)` | C# 12 |
+| The `field` keyword | C# 14 |
+
+**The `field` keyword (C# 14)**: validating a property value used to require declaring your own private field (such as `_score`). Now `field` stands for the backing field the compiler generates, so you write one field less:
+
+```csharp
+public int Score
+{
+    get;
+    set
+    {
+        if (value is < 0 or > 100)
+        {
+            Console.WriteLine($"分數 {value} 不合理，請輸入 0 到 100");
+            return;
+        }
+        field = value;
+    }
+}
+```
+
+**Primary constructors (C# 12)**: put the constructor parameters right after the class name:
+
+```csharp
+class BankAccount(string owner, decimal initialBalance)
+{
+    public string Owner { get; } = owner;
+    public decimal Balance { get; private set; } = initialBalance;
+
+    public void Deposit(decimal amount) => Balance += amount;
+}
+```
+
+`init` is in [Chapter 16](../16-csharp-versions-7-to-10/README.md); `required`, primary constructors and `field` are in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **A constructor with a return type**: `public void BankAccount(...)` becomes an ordinary method, not a constructor. Constructors have no return type.

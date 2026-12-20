@@ -60,6 +60,32 @@ Console.WriteLine($"等第：{grade}");
 
 Try swapping the order of `>= 60` and `>= 90`: 95 becomes "及格" (pass). That is "top to bottom, first match wins".
 
+### C# version notes
+
+The ways of writing conditions in this chapter built up over many versions:
+
+| Syntax | Added in |
+| --- | --- |
+| `if`/`else`, the `switch` statement | C# 1.0 |
+| Type pattern `value is int number` | C# 7.0 |
+| `switch` expression, `_` for "everything else", property pattern `{ City: "台北" }` | C# 8 |
+| Relational patterns `>= 90`, logical patterns `and`/`or`/`not`, `is not null` | C# 9 |
+| Extended property pattern `{ Address.City: "台中" }` | C# 10 |
+| List pattern `[1, ..]` | C# 11 |
+
+The `>= 90 => "A"` in the example code is a C# 9 relational pattern. A range check can also be written on one line with `and`:
+
+```csharp
+string Temperature(int degrees) => degrees switch
+{
+    < 15 => "冷",
+    >= 15 and < 26 => "舒適",
+    _ => "熱"
+};
+```
+
+More pattern-matching examples are in [Chapter 16](../16-csharp-versions-7-to-10/README.md); list patterns are in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **`if (score = 90)`**: one equals sign is missing. C# refuses to compile, which is a good thing; the error message points at the problem.

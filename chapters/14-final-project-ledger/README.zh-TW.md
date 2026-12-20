@@ -190,6 +190,19 @@ class Ledger
 
 實測情境：記錄午餐 120、捷運 35（中途打錯成 abc 會要求重打）、晚餐 -5（被拒絕）、電影 320，分類統計顯示娛樂 320、餐費 120、交通 35，總計 475 元。重新啟動後載入 3 筆，檔案中格式錯誤的行會被略過並提示。
 
+### C# 版本小知識
+
+記帳本的程式碼橫跨了好幾個 C# 版本：
+
+| 程式裡的寫法 | 加入版本 |
+| --- | --- |
+| `new { Category = g.Key, Total = ... }` 匿名型別、`GroupBy` 等 LINQ | C# 3.0 |
+| `public int Count => _entries.Count;` 運算式主體 | C# 6.0 |
+| `await ledger.LoadAsync(...)` | C# 5.0（頂層 `await` 是 C# 9） |
+| `private readonly List<Entry> _entries = [];` 集合運算式 | C# 12 |
+
+`Entry` 只放資料，也可以改用 C# 9 的 record 宣告，例如 `record Entry(DateTime Date, string Note, string Category, decimal Amount);`。不過金額必須大於 0 的檢查要另外寫，所以範例保留一般類別。record 見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **一次寫完才執行**：寫了 100 行才按執行，就會面對一堆錯誤。每寫完一個功能就跑一次。
@@ -219,4 +232,4 @@ dotnet run
 
 ---
 
-[← 上一章](../13-async-await/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)
+[← 上一章](../13-async-await/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../15-csharp-versions-1-to-6/README.zh-TW.md)

@@ -190,6 +190,19 @@ class Ledger
 
 Test scenario: record lunch 120, MRT 35 (typing abc by mistake asks you to retype), dinner -5 (rejected), movie 320. Totals by category show entertainment 320, meals 120, transport 35, 475 in total. After restarting, 3 entries are loaded, and malformed lines in the file are skipped with a message.
 
+### C# version notes
+
+The ledger code spans several C# versions:
+
+| Syntax in the code | Added in |
+| --- | --- |
+| `new { Category = g.Key, Total = ... }` anonymous types, `GroupBy` and other LINQ | C# 3.0 |
+| `public int Count => _entries.Count;` expression body | C# 6.0 |
+| `await ledger.LoadAsync(...)` | C# 5.0 (top-level `await` is C# 9) |
+| `private readonly List<Entry> _entries = [];` collection expression | C# 12 |
+
+`Entry` only holds data, so it could be declared as a C# 9 record, e.g. `record Entry(DateTime Date, string Note, string Category, decimal Amount);`. The "amount must be greater than 0" check would still have to be written separately, so the example keeps an ordinary class. Records are covered in [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+
 ### Common mistakes
 
 - **Writing everything before running it**: write 100 lines before pressing run and you face a pile of errors. Run the program after every feature.
@@ -221,4 +234,4 @@ Comments, prompts and output in the example code are in Traditional Chinese.
 
 ---
 
-[← Previous](../13-async-await/README.md) ｜ [Contents](../../README.md)
+[← Previous](../13-async-await/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../15-csharp-versions-1-to-6/README.md)

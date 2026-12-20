@@ -105,6 +105,15 @@ Output: "小白：汪汪！", "咪咪：喵～", "阿黃：汪汪！", "Circle �
 
 The payoff of polymorphism: if you later add a `Bird` class and put one in the list, the existing loop doesn't change at all.
 
+### C# version notes
+
+- **Inheritance, `virtual`/`override`, interfaces (C# 1.0)**: there from the start.
+- **Default interface members (C# 8)**: an interface can include a default implementation of a method; implementing classes that don't write one get the default.
+- **Records and `with` (C# 9)**: good for types that only hold data; `a with { Age = 21 }` copies an object and changes one value.
+- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Requires the .NET 11 SDK.
+
+Default interface members and records are in [Chapter 16](../16-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Forgetting `virtual` or `override`**: leaving out `override` only gives a warning, but polymorphic calls then run the parent's version and print "發出聲音" (makes a sound); leaving out `virtual` fails to compile. Remember the two words as a pair.

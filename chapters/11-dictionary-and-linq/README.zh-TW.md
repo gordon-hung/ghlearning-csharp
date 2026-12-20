@@ -62,6 +62,32 @@ Console.WriteLine($"每人加 10 分（上限 100）：{string.Join(", ", curved
 
 LINQ 部分的輸出：及格 100, 92, 85, 77；平均 75.7；最高 100，不及格 2 人。可以先用第 7 章的 `foreach` 寫法自己算一次平均，再對照 `scores.Average()`，就能感受到 LINQ 省下多少程式碼。
 
+### C# 版本小知識
+
+這一章用到的東西，幾乎每個都對應到一個 C# 版本：
+
+| 寫法 | 加入版本 |
+| --- | --- |
+| `Dictionary<TKey, TValue>`、`List<T>` 等泛型 | C# 2.0 |
+| LINQ、Lambda `s => s >= 60`、擴充方法、匿名型別 | C# 3.0 |
+| 索引初始設定式 `["蘋果"] = 10` | C# 6.0 |
+| `TryGetValue("香蕉", out int bananas)`：在呼叫處宣告 `out` 變數 | C# 7.0 |
+| `Dictionary<string, int> stock = new()`：目標型別 `new` | C# 9 |
+| 擴充成員（擴充屬性、靜態擴充成員） | C# 14 |
+| 擴充索引器 | C# 15 |
+
+**LINQ 有兩種寫法（C# 3.0）**：範例程式用的是方法語法；另一種是長得像 SQL 的查詢語法，結果相同：
+
+```csharp
+var passedQuery = from s in scores
+                  where s >= 60
+                  orderby s descending
+                  select s;
+var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
+```
+
+`Where`、`Select` 這些方法本身就是「擴充方法」。C# 14 再加入擴充成員，除了方法，也能替現有型別加上屬性，例如 `empty.IsEmpty`。範例見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md) 和 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **查不存在的鍵**：`stock["西瓜"]` 會丟出 `KeyNotFoundException`。不確定有沒有時，用 `TryGetValue` 或先 `ContainsKey`。

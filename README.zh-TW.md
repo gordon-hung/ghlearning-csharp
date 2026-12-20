@@ -4,9 +4,9 @@ Gordon Hung Learning CSharp 101
 
 [English](README.md) ｜ 繁體中文
 
-## C# 零基礎學習筆記：給完全新手的 14 章
+## C# 零基礎學習筆記：給完全新手的 17 章
 
-這份筆記分 14 章，從安裝工具開始，涵蓋 C# 的基礎觀念，一路走到 async/await，最後用一個小程式把所有觀念串起來。寫給從沒寫過程式的人。每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記分 17 章，從安裝工具開始，涵蓋 C# 的基礎觀念，一路走到 async/await，再用一個小程式把所有觀念串起來，最後整理 C# 從 1.0 到 15 的版本演進。寫給從沒寫過程式的人。每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
@@ -26,6 +26,9 @@ Gordon Hung Learning CSharp 101
 | 12 | [例外處理](chapters/12-exception-handling/README.zh-TW.md) |
 | 13 | [非同步 async/await 基礎](chapters/13-async-await/README.zh-TW.md) |
 | 14 | [綜合範例：記帳本與延伸方向](chapters/14-final-project-ledger/README.zh-TW.md) |
+| 15 | [C# 版本演進（一）：C# 1.0–6.0](chapters/15-csharp-versions-1-to-6/README.zh-TW.md) |
+| 16 | [C# 版本演進（二）：C# 7.0–10](chapters/16-csharp-versions-7-to-10/README.zh-TW.md) |
+| 17 | [C# 版本演進（三）：C# 11–15](chapters/17-csharp-versions-11-to-15/README.zh-TW.md) |
 
 ## 建議閱讀順序
 
@@ -34,12 +37,14 @@ Gordon Hung Learning CSharp 101
 3. **OOP 分三步（第 8–10 章）**：類別與物件 → 封裝 → 繼承與介面，一次只加一個觀念，沿用同一個「寵物」和「銀行帳戶」例子往上疊。
 4. **集合進階、例外、非同步（第 11–13 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
 5. **綜合範例（第 14 章）**：把前面全部串成一個「記帳本」主控台程式，看各章觀念如何組合。
+6. **C# 版本演進（第 15–17 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及前面各章的寫法來自哪一版。第 1–14 章各有一節「C# 版本小知識」連到這裡。
 
 ## 每章的結構
 
 - **重點摘要**：這一章涵蓋的觀念，一份簡短清單。
 - **觀念講解**：一次一個觀念，先給生活比喻，再給程式碼。
 - **範例程式**：就是該章資料夾裡的 `Program.cs`，可以直接執行。
+- **C# 版本小知識**（第 1–14 章）：這一章的寫法來自哪個 C# 版本，並連到第 15–17 章。
 - **常見錯誤**：新手最常卡住的地方，以及怎麼排除。
 
 ## 學習建議
@@ -81,7 +86,7 @@ dotnet run
 dotnet run --project chapters/05-loops
 ```
 
-一次建置全部 14 個範例（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 17 個範例（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -105,7 +110,7 @@ ghlearning-csharp101/
     │   ├── Program.cs         範例程式
     │   └── 01-environment.csproj
     ├── 02-variables-and-types/
-    └── …（共 14 章，結構相同）
+    └── …（共 17 章，結構相同）
 ```
 
 ## 資料來源
@@ -113,5 +118,6 @@ ghlearning-csharp101/
 - [.NET 支援政策（版本與支援期限）](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
 - [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet)
 - [Microsoft Learn：在 Windows 安裝 .NET](https://learn.microsoft.com/dotnet/core/install/windows)
+- [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
 
-所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。
+所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。第 17 章的 C# 15 片段需要 .NET 11 SDK，沒有放進範例專案，另外用 .NET SDK 11.0.101 編譯執行確認。

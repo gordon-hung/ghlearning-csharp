@@ -60,6 +60,32 @@ Console.WriteLine($"等第：{grade}");
 
 可以試著把 `>= 60` 和 `>= 90` 的順序對調，會看到 95 分變成「及格」，這就是「由上往下、先中先停」。
 
+### C# 版本小知識
+
+這一章的判斷寫法是一路累積出來的：
+
+| 寫法 | 加入版本 |
+| --- | --- |
+| `if`／`else`、`switch` 陳述式 | C# 1.0 |
+| 型別模式 `value is int number` | C# 7.0 |
+| `switch` 運算式、`_` 代表其他全部、屬性模式 `{ City: "台北" }` | C# 8 |
+| 關聯模式 `>= 90`、邏輯模式 `and`／`or`／`not`、`is not null` | C# 9 |
+| 擴充屬性模式 `{ Address.City: "台中" }` | C# 10 |
+| 清單模式 `[1, ..]` | C# 11 |
+
+範例程式裡的 `>= 90 => "A"` 用到的是 C# 9 的關聯模式。範圍判斷也可以用 `and` 寫成一行：
+
+```csharp
+string Temperature(int degrees) => degrees switch
+{
+    < 15 => "冷",
+    >= 15 and < 26 => "舒適",
+    _ => "熱"
+};
+```
+
+更多模式比對的例子見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)，清單模式見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **`if (score = 90)`**：少一個等號。C# 會直接編譯失敗，這是好事，讀錯誤訊息就能找到問題。

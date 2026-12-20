@@ -62,6 +62,32 @@ Console.WriteLine($"每人加 10 分（上限 100）：{string.Join(", ", curved
 
 Output of the LINQ part: passing scores 100, 92, 85, 77; average 75.7; highest 100, 2 below 60. Try calculating the average yourself with the `foreach` approach from Chapter 7 first, then compare it with `scores.Average()` to see how much code LINQ saves.
 
+### C# version notes
+
+Almost everything used in this chapter maps to a C# version:
+
+| Syntax | Added in |
+| --- | --- |
+| Generics such as `Dictionary<TKey, TValue>` and `List<T>` | C# 2.0 |
+| LINQ, lambdas `s => s >= 60`, extension methods, anonymous types | C# 3.0 |
+| Index initializers `["蘋果"] = 10` | C# 6.0 |
+| `TryGetValue("香蕉", out int bananas)`: declaring the `out` variable at the call | C# 7.0 |
+| `Dictionary<string, int> stock = new()`: target-typed `new` | C# 9 |
+| Extension members (extension properties, static extension members) | C# 14 |
+| Extension indexers | C# 15 |
+
+**LINQ has two syntaxes (C# 3.0)**: the example code uses method syntax; the other is a SQL-like query syntax with the same result:
+
+```csharp
+var passedQuery = from s in scores
+                  where s >= 60
+                  orderby s descending
+                  select s;
+var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
+```
+
+Methods such as `Where` and `Select` are themselves "extension methods". C# 14 adds extension members, so besides methods you can also add properties to existing types, such as `empty.IsEmpty`. Examples are in [Chapter 15](../15-csharp-versions-1-to-6/README.md) and [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Looking up a missing key**: `stock["西瓜"]` throws `KeyNotFoundException`. When unsure whether a key exists, use `TryGetValue` or check `ContainsKey` first.

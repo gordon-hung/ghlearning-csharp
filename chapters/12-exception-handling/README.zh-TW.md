@@ -70,6 +70,22 @@ void SetAge(int age)
 
 執行時試著輸入三種值：`abc`、`0`、`4`，看三條路線各自走到哪裡。這三種輸入剛好對應「格式錯誤、除以零、正常」三個測試案例。
 
+### C# 版本小知識
+
+- **`try`／`catch`／`finally`、`throw`（C# 1.0）**：最早就有。
+- **例外篩選 `when`（C# 6.0）**：條件成立才接住，不成立就繼續往外丟：
+
+  ```csharp
+  catch (ArgumentException ex) when (ex.ParamName == "age")
+  ```
+
+- **`nameof`（C# 6.0）**：`nameof(age)` 得到字串 `"age"`，改名時不會漏改。
+- **`catch`／`finally` 裡可以 `await`（C# 6.0）**。
+- **throw 運算式（C# 7.0）**：`string name = input ?? throw new ArgumentNullException(nameof(input));`，一行完成檢查。
+- **`using` 宣告（C# 8）**：`using var writer = new StringWriter();` 離開範圍時自動釋放資源，常常可以取代「在 `finally` 裡收拾」。
+
+例外篩選與 `nameof` 見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)，throw 運算式與 `using` 宣告見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **用一個空的 `catch` 吞掉所有錯誤**：`catch { }` 讓程式不當掉，但問題也被藏起來了，之後很難找。至少要印出訊息。

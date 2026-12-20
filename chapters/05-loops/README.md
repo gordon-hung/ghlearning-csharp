@@ -52,6 +52,29 @@ Console.WriteLine();
 
 The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted 4 days) and "1 3 5 7". Why 4 days and not 3? On day 4 only 10 is left but it's spent anyway; the loop stops only once the money goes negative.
 
+### C# version notes
+
+- **`for`, `while`, `foreach` (C# 1.0)**: there from the start.
+- **Iterators with `yield return` (C# 2.0)**: write your own sequence that `foreach` can walk through, one value at a time. See [Chapter 15](../15-csharp-versions-1-to-6/README.md).
+- **`await foreach` (C# 8)**: walk through an asynchronous stream where each value takes a moment to arrive. See [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+- **Labeled `break`/`continue` (C# 15)**: inside nested loops, `break` only leaves the innermost loop. From C# 15 on you can name an outer loop and jump straight out of it:
+
+  ```csharp
+  outer: for (int i = 1; i <= 9; i++)
+  {
+      for (int j = 1; j <= 9; j++)
+      {
+          if (i * j > 20)
+          {
+              Console.WriteLine($"第一個大於 20 的乘積：{i} x {j} = {i * j}");
+              break outer;
+          }
+      }
+  }
+  ```
+
+  This needs the .NET 11 SDK (C# 15) to compile. The example projects in these notes use .NET 10, so it isn't part of the example code. See [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Infinite loop**: forgetting to change the condition inside `while` (for example, leaving out `money -= 30`) makes the program run forever. Press `Ctrl + C` to stop it.

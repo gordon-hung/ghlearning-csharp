@@ -45,6 +45,15 @@ Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 
 執行前先猜猜 `7 / 2` 的結果。大多數人會猜 3.5，實際是 3，這就是整數除法。
 
+### C# 版本小知識
+
+- **`??` 與 `int?`（C# 2.0）**：`int?` 是「可以是 null 的整數」，`??` 在左邊是 null 時改用右邊的值。
+- **`?.`（C# 6.0）**：`text?.Length` 在 `text` 是 null 時直接得到 null，不會當掉。
+- **`string?` 可為 null 的參考型別（C# 8）**：專案開啟了 `Nullable`，編譯器會追蹤「這個變數可能是 null 嗎？」。`Console.ReadLine()` 的回傳型別是 `string?`，所以直接寫 `string name = Console.ReadLine();` 會出現警告 CS8600（正在將 Null 常值或可能的 Null 值轉換為不可為 Null 的型別）。範例程式裡的 `?? ""` 就是用來處理它。
+- **`??=`（C# 8）**：`nickname ??= "無名氏";` 只在 `nickname` 是 null 時才指派。
+
+這幾個運算子的範例見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md) 和 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **輸入了非數字**：在年齡打「二十」，程式會丟出 `FormatException` 並停止。這是正常的，第 12 章會說明怎麼接住它。

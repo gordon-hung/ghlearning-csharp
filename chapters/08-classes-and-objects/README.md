@@ -58,6 +58,19 @@ class Dog
 
 Output: "小白：汪汪！", "阿黃：汪汪！" (Woof!) and "阿黃 現在 6 歲" (阿黃 is now 6).
 
+### C# version notes
+
+- **Classes and structs (C# 1.0)**: there from the start. A `struct` suits "small, lightweight values"; see the example in [Chapter 15](../15-csharp-versions-1-to-6/README.md).
+- **Object initializers (C# 3.0)**: set fields or properties while creating the object, instead of one line each.
+- **Target-typed `new` (C# 9)**: when the left side already names the type, the right side can be just `new()`.
+
+```csharp
+Dog dog1 = new Dog { Name = "小白", Age = 3 };   // object initializer
+Dog dog2 = new() { Name = "阿黃", Age = 5 };     // target-typed new
+```
+
+- **Records (C# 9)**: a class that only holds data can be a record instead: one line to declare, and two objects are compared by "value". See [Chapter 16](../16-csharp-versions-7-to-10/README.md).
+
 ### Common mistakes
 
 - **Class written above the main program**: in the same file, the main program's statements must come before the classes, otherwise it won't compile. As projects grow, put one class per file (`Dog.cs`).

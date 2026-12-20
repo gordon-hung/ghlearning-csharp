@@ -71,6 +71,53 @@ class BankAccount
 
 輸出最後一行是「小明 的餘額：1200」。把註解那行打開，會看到編譯器擋下來的錯誤 CS0272（屬性的 set 存取子無法存取），這就是「編譯器幫你守門」。
 
+### C# 版本小知識
+
+屬性和建構函式的寫法，是這門語言變化最多的地方之一：
+
+| 寫法 | 加入版本 |
+| --- | --- |
+| 屬性（自己寫欄位和 `get`／`set`） | C# 1.0 |
+| `get` 和 `set` 用不同存取權限，例如 `private set` | C# 2.0 |
+| 自動實作屬性 `{ get; set; }` | C# 3.0 |
+| 唯讀自動屬性 `{ get; }`、屬性初始設定式 `= "（未命名）"` | C# 6.0 |
+| `init`：只能在建立時設定 | C# 9 |
+| `required`：建立時一定要給值 | C# 11 |
+| 主要建構函式 `class BankAccount(string owner, decimal initialBalance)` | C# 12 |
+| `field` 關鍵字 | C# 14 |
+
+**`field` 關鍵字（C# 14）**：以前要驗證屬性的值，得自己宣告一個私有欄位（例如 `_score`）。現在可以用 `field` 代表編譯器產生的後援欄位，少寫一個欄位：
+
+```csharp
+public int Score
+{
+    get;
+    set
+    {
+        if (value is < 0 or > 100)
+        {
+            Console.WriteLine($"分數 {value} 不合理，請輸入 0 到 100");
+            return;
+        }
+        field = value;
+    }
+}
+```
+
+**主要建構函式（C# 12）**：把建構函式的參數直接寫在類別名稱後面：
+
+```csharp
+class BankAccount(string owner, decimal initialBalance)
+{
+    public string Owner { get; } = owner;
+    public decimal Balance { get; private set; } = initialBalance;
+
+    public void Deposit(decimal amount) => Balance += amount;
+}
+```
+
+`init` 見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)，`required`、主要建構函式、`field` 見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **建構函式寫了回傳型別**：`public void BankAccount(...)` 會變成普通方法，不是建構函式。建構函式沒有回傳型別。

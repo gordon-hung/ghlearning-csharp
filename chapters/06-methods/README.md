@@ -57,6 +57,21 @@ double GetDiscountPrice(double original, double discount = 0.9)
 
 The last line of output is "一般價 900，VIP 價 800" (regular price 900, VIP price 800).
 
+### C# version notes
+
+- **Default parameter values and named arguments (C# 4.0)**: the `discount = 0.9` in the example code is an optional parameter. Named arguments let you write the parameter names and even change the order, which avoids the "arguments in the wrong order" mistake:
+
+  ```csharp
+  Console.WriteLine($"具名引數：{GetDiscountPrice(discount: 0.8, original: 1000)}");
+  ```
+
+- **Expression bodies `=>` (C# 6.0 onward)**: a one-line method can be written as `int Square(int x) => x * x;`.
+- **Local functions (C# 7.0)**: the methods written below the main program are local functions, added in C# 7.
+- **Returning several values with tuples (C# 7.0)**: `(int Min, int Max) MinMax(int[] values)` hands back two values at once.
+- **Default values for lambda parameters (C# 12)**: `var greet = (string who = "朋友") => $"嗨，{who}";`.
+
+Examples are in [Chapter 15](../15-csharp-versions-1-to-6/README.md), [Chapter 16](../16-csharp-versions-7-to-10/README.md) and [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **A return type but no `return`**: the compiler says "not all code paths return a value". Check that every branch of the `if` has a `return`.

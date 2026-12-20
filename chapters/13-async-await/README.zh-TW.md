@@ -67,6 +67,22 @@ async Task<string> GetWeatherAsync(string city)
 
 實測結果：依序做約 5 秒，同時進行約 3 秒。第二段「吐司好了」會比「水開了」先印出來，這就是非同步看得見的效果。
 
+### C# 版本小知識
+
+- **`async`／`await`（C# 5.0）**：C# 5 幾乎整個版本都在做這件事，讓非同步成為語言的一部分。
+- **`async Main`（C# 7.1）**：程式進入點 `Main` 可以加 `async`。
+- **頂層 `await`（C# 9）**：範例程式能在最外層直接寫 `await BoilWaterAsync();`，是因為 C# 9 的頂層陳述式會自動產生 `async` 的進入點。
+- **非同步串流 `await foreach`（C# 8）**：每個值都要等一下才拿得到的序列，用 `IAsyncEnumerable<T>` 搭配 `await foreach` 走訪。
+
+```csharp
+await foreach (int tick in TicksAsync(3))
+{
+    Console.Write($"tick{tick} ");
+}
+```
+
+完整範例見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
+
 ### 常見錯誤
 
 - **忘了 `await`**：呼叫 `BoilWaterAsync();` 後沒有等，程式可能在水開之前就結束，而且編譯器只給警告。把黃色警告當成紅色錯誤看待。

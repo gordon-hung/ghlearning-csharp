@@ -49,6 +49,25 @@ Console.WriteLine($"{city}，圓周率約 {Pi}");
 
 The last two lines of output are "過完生日，小明 21 歲了" (after the birthday, 小明 is 21) and "台北，圓周率約 3.14159" (Taipei, pi is about 3.14159).
 
+### C# version notes
+
+| Syntax | Added in | Notes |
+| --- | --- | --- |
+| `var` | C# 3.0 | the compiler infers the type from the right side |
+| String interpolation `$"...{variable}..."` | C# 6.0 | before that: `string.Format("姓名：{0}", name)` |
+| Digit separators `1_000_000`, binary `0b1010` | C# 7.0 | long numbers are easier to read |
+| Constant interpolated strings `const string Title = $"{App} v1";` | C# 10 | `const` can use interpolation when every part is constant |
+| Raw string literals `"""..."""` | C# 11 | multi-line text and text with double quotes need no escaping |
+
+Compare with the style used before string interpolation:
+
+```csharp
+Console.WriteLine(string.Format("姓名：{0}，年齡：{1}", name, age));   // before C# 6
+Console.WriteLine($"姓名：{name}，年齡：{age}");                        // C# 6 and later
+```
+
+Numeric literals are covered in [Chapter 16](../16-csharp-versions-7-to-10/README.md), raw string literals in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+
 ### Common mistakes
 
 - **Forgetting `$`**: `"姓名：{name}"` prints the braces as-is. The `$` for interpolation goes in front of the quotes.
