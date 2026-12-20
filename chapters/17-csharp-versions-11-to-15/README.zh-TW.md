@@ -23,7 +23,7 @@
 | 原始字串常值 | `"""` 包住的文字，雙引號、換行都不用跳脫 | [第 2 章](../02-variables-and-types/README.zh-TW.md) |
 | 清單模式 | `[1, ..]` 比對「以 1 開頭」的陣列 | [第 4 章](../04-conditionals/README.zh-TW.md) |
 | `required` 成員 | 建立物件時一定要給值，否則編譯錯誤 | [第 9 章](../09-encapsulation/README.zh-TW.md) |
-| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | |
+| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [進階篇 第 5 篇](../../advanced/05-interfaces-and-variance/README.zh-TW.md) |
 | UTF-8 字串常值 | `"C#"u8` 直接得到 UTF-8 位元組 | |
 | `file` 型別 | 只在宣告它的檔案裡看得到 | |
 | 其他 | 字串插值裡可以換行、泛型屬性標記、自動預設結構、`ref` 欄位、擴展 `nameof` 範圍 | |

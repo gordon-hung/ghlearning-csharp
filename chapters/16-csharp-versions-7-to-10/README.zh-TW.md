@@ -49,7 +49,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | 索引與範圍 | `week[^1]` 最後一個，`week[0..5]` 前五個 | [第 7 章](../07-arrays-and-lists/README.zh-TW.md) |
 | Null 聯合指派 `??=` | null 時才指派 | [第 3 章](../03-input-output/README.zh-TW.md) |
 | `using` 宣告 | `using var sw = ...;` 離開範圍自動釋放 | [第 12 章](../12-exception-handling/README.zh-TW.md) |
-| 預設介面成員 | 介面裡可以寫預設做法 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
+| 預設介面成員 | 介面裡可以寫預設做法 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md)、[進階篇 第 5 篇](../../advanced/05-interfaces-and-variance/README.zh-TW.md) |
 | 非同步串流 | `IAsyncEnumerable<T>` 搭配 `await foreach` | [第 13 章](../13-async-await/README.zh-TW.md) |
 | 其他 | 唯讀成員、靜態區域函式、可處置的 `ref struct` | |
 

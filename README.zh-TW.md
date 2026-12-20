@@ -39,14 +39,19 @@ Gordon Hung Learning CSharp 101
 | 1 | [Dictionary 與 ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
 | 2 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](advanced/02-locking-in-dotnet/README.zh-TW.md) |
 | 3 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](advanced/03-lazy-and-thread-local/README.zh-TW.md) |
+| 4 | [反射與屬性標記（attribute）](advanced/04-reflection-and-attributes/README.zh-TW.md) |
+| 5 | [介面實作、預設介面方法與共變數／反變數](advanced/05-interfaces-and-variance/README.zh-TW.md) |
+| 6 | [表達式樹（expression tree）](advanced/06-expression-trees/README.zh-TW.md) |
 
-進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。每篇在 `benchmarks/` 有自己的量測專案，產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的篇在 `benchmarks/` 有自己的量測專案（第 5 篇沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
 | 篇 | 量測專案 | 報告 |
 | --- | --- | --- |
 | 1 | [Dictionary 與 ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.zh-TW.md) | [單執行緒](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
 | 2 | [lock、Lock 與 SemaphoreSlim](benchmarks/02-locking-benchmarks/README.zh-TW.md) | [沒有競爭](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[有競爭](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
 | 3 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.zh-TW.md) | [初始化後讀取](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[第一次取值](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
+| 4 | [反射與屬性標記](benchmarks/04-reflection-benchmarks/README.zh-TW.md) | [讀屬性](benchmarks/04-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md)、[讀屬性標記](benchmarks/04-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
+| 6 | [表達式樹](benchmarks/06-expression-tree-benchmarks/README.zh-TW.md) | [執行與編譯](benchmarks/06-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
 
 ## 建議閱讀順序
 
@@ -56,7 +61,7 @@ Gordon Hung Learning CSharp 101
 4. **集合進階、例外、非同步（第 11–13 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
 5. **綜合範例（第 14 章）**：把前面全部串成一個「記帳本」主控台程式，看各章觀念如何組合。
 6. **C# 版本演進（第 15–17 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及前面各章的寫法來自哪一版。第 1–14 章各有一節「C# 版本小知識」連到這裡。
-7. **進階篇**：建立在基礎之上的主題，例如執行緒安全。熟悉第 1–14 章之後再讀。
+7. **進階篇**：建立在基礎之上的主題，例如執行緒安全、反射、介面的進階寫法與表達式樹。熟悉第 1–14 章之後再讀。
 
 ## 每章的結構
 
@@ -114,7 +119,7 @@ dotnet run --project chapters/05-loops
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-一次建置全部 23 個專案，也就是 17 章、進階篇 3 篇，以及進階篇的 3 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 28 個專案，也就是 17 章、進階篇 6 篇，以及進階篇的 5 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -142,12 +147,17 @@ ghlearning-csharp101/
 ├── advanced/
 │   ├── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
 │   ├── 02-locking-in-dotnet/
-│   └── 03-lazy-and-thread-local/
+│   ├── 03-lazy-and-thread-local/
+│   ├── 04-reflection-and-attributes/
+│   ├── 05-interfaces-and-variance/
+│   └── 06-expression-trees/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   進階篇第 1 篇的 BenchmarkDotNet 專案
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）
     ├── 02-locking-benchmarks/
-    └── 03-lazy-benchmarks/
+    ├── 03-lazy-benchmarks/
+    ├── 04-reflection-benchmarks/
+    └── 06-expression-tree-benchmarks/
 ```
 
 ## 資料來源

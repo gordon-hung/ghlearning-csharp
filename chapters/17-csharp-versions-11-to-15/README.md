@@ -23,7 +23,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | Raw string literals | text wrapped in `"""`: no escaping for quotes or new lines | [Chapter 2](../02-variables-and-types/README.md) |
 | List patterns | `[1, ..]` matches an array that "starts with 1" | [Chapter 4](../04-conditionals/README.md) |
 | `required` members | must be given a value when creating the object, or it won't compile | [Chapter 9](../09-encapsulation/README.md) |
-| Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | |
+| Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | [Advanced 5](../../advanced/05-interfaces-and-variance/README.md) |
 | UTF-8 string literals | `"C#"u8` gives the UTF-8 bytes directly | |
 | `file` types | visible only in the file that declares them | |
 | Others | new lines inside interpolations, generic attributes, auto-default structs, `ref` fields, extended `nameof` scope | |

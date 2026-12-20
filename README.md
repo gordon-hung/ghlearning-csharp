@@ -39,14 +39,19 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 | 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
 | 2 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](advanced/02-locking-in-dotnet/README.md) |
 | 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](advanced/03-lazy-and-thread-local/README.md) |
+| 4 | [Reflection and attributes](advanced/04-reflection-and-attributes/README.md) |
+| 5 | [Interface implementation, default interface methods, covariance and contravariance](advanced/05-interfaces-and-variance/README.md) |
+| 6 | [Expression trees](advanced/06-expression-trees/README.md) |
 
-The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic has its own benchmark project under `benchmarks/`, and the generated reports (with the machine and .NET version) are kept in the repository:
+The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic with a performance comparison has its own benchmark project under `benchmarks/` (Advanced 5 has none, so it has no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
 | 1 | [Dictionary vs ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.md) | [single thread](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
 | 2 | [lock vs Lock vs SemaphoreSlim](benchmarks/02-locking-benchmarks/README.md) | [uncontended](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
 | 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.md) | [read after initialization](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
+| 4 | [Reflection and attributes](benchmarks/04-reflection-benchmarks/README.md) | [property reads](benchmarks/04-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/04-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
+| 6 | [Expression trees](benchmarks/06-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/06-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
 
 ## Suggested reading order
 
@@ -56,7 +61,7 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
 4. **Advanced collections, exceptions and async (Chapters 11–13)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 5. **Putting it together (Chapter 14)**: everything is combined into a console "ledger" app, showing how the concepts fit together.
 6. **How C# evolved (Chapters 15–17)**: what each C# version added, from 1.0 to 15, and which version the syntax in earlier chapters comes from. Chapters 1–14 each have a "C# version notes" section that links here.
-7. **Advanced**: topics such as thread safety that build on the fundamentals. Read them once Chapters 1–14 are comfortable.
+7. **Advanced**: topics that build on the fundamentals, such as thread safety, reflection, advanced interface techniques and expression trees. Read them once Chapters 1–14 are comfortable.
 
 ## How each chapter is organized
 
@@ -114,7 +119,7 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-Build all 23 projects at once: the 17 chapters, the 3 Advanced topics and their 3 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 28 projects at once: the 17 chapters, the 6 Advanced topics and their 5 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -142,12 +147,17 @@ ghlearning-csharp101/
 ├── advanced/
 │   ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
 │   ├── 02-locking-in-dotnet/
-│   └── 03-lazy-and-thread-local/
+│   ├── 03-lazy-and-thread-local/
+│   ├── 04-reflection-and-attributes/
+│   ├── 05-interfaces-and-variance/
+│   └── 06-expression-trees/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   BenchmarkDotNet project for Advanced 1
     │   └── results/                BenchmarkDotNet reports (Markdown)
     ├── 02-locking-benchmarks/
-    └── 03-lazy-benchmarks/
+    ├── 03-lazy-benchmarks/
+    ├── 04-reflection-benchmarks/
+    └── 06-expression-tree-benchmarks/
 ```
 
 ## Sources

@@ -49,7 +49,7 @@ The first major version aimed specifically at .NET Core; some features need newe
 | Indices and ranges | `week[^1]` is the last element, `week[0..5]` the first five | [Chapter 7](../07-arrays-and-lists/README.md) |
 | Null-coalescing assignment `??=` | assign only when null | [Chapter 3](../03-input-output/README.md) |
 | `using` declarations | `using var sw = ...;` releases automatically at the end of the scope | [Chapter 12](../12-exception-handling/README.md) |
-| Default interface members | interfaces can contain a default implementation | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
+| Default interface members | interfaces can contain a default implementation | [Chapter 10](../10-inheritance-and-interfaces/README.md), [Advanced 5](../../advanced/05-interfaces-and-variance/README.md) |
 | Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 13](../13-async-await/README.md) |
 | Others | readonly members, static local functions, disposable `ref struct` | |
 

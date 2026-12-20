@@ -20,7 +20,7 @@ C# 從 2002 年的 1.0 版一路長成今天的樣子。這一章看前六個主
 
 #### C# 1.0（2002 年 1 月，Visual Studio .NET）
 
-目標是「簡單、現代、通用的物件導向語言」，當時看起來很像 Java。主要功能：類別、結構、介面、事件、屬性、委派、運算子與運算式、陳述式、屬性標記（attribute）。這時還沒有泛型、LINQ，也沒有內建的非同步寫法。
+目標是「簡單、現代、通用的物件導向語言」，當時看起來很像 Java。主要功能：類別、結構、介面、事件、屬性、委派、運算子與運算式、陳述式、屬性標記（attribute，見[進階篇 第 4 篇](../../advanced/04-reflection-and-attributes/README.zh-TW.md)）。這時還沒有泛型、LINQ，也沒有內建的非同步寫法。
 
 - **結構 `struct`**：和類別很像，但是「值」，適合小而輕的資料，例如座標點。值型別和參考型別的差別見 [第 8 章](../08-classes-and-objects/README.zh-TW.md)。
 - **列舉 `enum`、抽象類別 `abstract`、`sealed`**：也都是第一版就有，見 [第 4 章](../04-conditionals/README.zh-TW.md)（列舉）和 [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md)（抽象類別與 `sealed`）。
@@ -39,7 +39,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | 匿名方法 | `delegate (int x) { return x * 2; }`，Lambda 的前身 | |
 | 部分型別 | `partial` 讓一個類別分散在多個檔案 | |
 | `get`／`set` 不同存取權限 | 例如 `{ get; private set; }` 的基礎 | [第 9 章](../09-encapsulation/README.zh-TW.md) |
-| 其他 | 靜態類別、方法群組轉換、共變與反變 | |
+| 其他 | 靜態類別、方法群組轉換、共變與反變 | [進階篇 第 5 篇](../../advanced/05-interfaces-and-variance/README.zh-TW.md) |
 
 泛型是這一版的重點。以前的集合（例如 `ArrayList`）什麼都能放，取出來要自己轉型，放錯型別要到執行時才會出錯。
 
@@ -56,7 +56,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | Lambda 運算式 | `s => s >= 60` | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
 | 擴充方法 | 替現有型別「加」方法，例如 `"hello".Shout()` | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
 | 查詢運算式 | `from s in scores where s >= 60 select s` | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
-| 其他 | 運算式樹、部分方法 | |
+| 其他 | 運算式樹（表達式樹）、部分方法 | [進階篇 第 6 篇](../../advanced/06-expression-trees/README.zh-TW.md) |
 
 有了 LINQ，算平均不必再寫 `for` 迴圈，`list.Average()` 一行就好。
 
@@ -66,7 +66,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | --- | --- | --- |
 | 具名引數與選擇性參數 | 參數可以有預設值，呼叫時可以寫出參數名稱 | [第 6 章](../06-methods/README.zh-TW.md) |
 | `dynamic` | 型別到執行時才決定 | |
-| 其他 | 泛型共變與反變、內嵌 Interop 型別 | |
+| 其他 | 泛型共變與反變、內嵌 Interop 型別 | [進階篇 第 5 篇](../../advanced/05-interfaces-and-variance/README.zh-TW.md) |
 
 `dynamic` 讓 C# 能寫出類似 JavaScript 的寫法：`dynamic x = "a string";` 之後還能改放數字。它很有彈性，但打錯字要到執行時才會發現，一般程式碼很少用。
 

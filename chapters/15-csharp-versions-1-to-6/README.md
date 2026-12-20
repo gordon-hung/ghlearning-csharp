@@ -20,7 +20,7 @@ C# has grown from version 1.0 in 2002 into what it is today. This chapter covers
 
 #### C# 1.0 (January 2002, Visual Studio .NET)
 
-The goal was "a simple, modern, general-purpose object-oriented language", and back then it looked a lot like Java. Main features: classes, structs, interfaces, events, properties, delegates, operators and expressions, statements, and attributes. There were no generics, no LINQ, and no built-in asynchronous syntax yet.
+The goal was "a simple, modern, general-purpose object-oriented language", and back then it looked a lot like Java. Main features: classes, structs, interfaces, events, properties, delegates, operators and expressions, statements, and attributes (see [Advanced 4](../../advanced/04-reflection-and-attributes/README.md)). There were no generics, no LINQ, and no built-in asynchronous syntax yet.
 
 - **`struct`**: much like a class, but a "value"; good for small, lightweight data such as a coordinate point. The difference between value types and reference types is in [Chapter 8](../08-classes-and-objects/README.md).
 - **Enums, `abstract` classes and `sealed`**: also there from the first version; see [Chapter 4](../04-conditionals/README.md) (enums) and [Chapter 10](../10-inheritance-and-interfaces/README.md) (abstract classes and `sealed`).
@@ -39,7 +39,7 @@ C# 1.2 (April 2003) was a small update: when a `foreach` loop finishes, it calls
 | Anonymous methods | `delegate (int x) { return x * 2; }`, the forerunner of lambdas | |
 | Partial types | `partial` spreads one class across several files | |
 | Separate access for `get`/`set` | the basis of `{ get; private set; }` | [Chapter 9](../09-encapsulation/README.md) |
-| Others | static classes, method group conversions, covariance and contravariance | |
+| Others | static classes, method group conversions, covariance and contravariance | [Advanced 5](../../advanced/05-interfaces-and-variance/README.md) |
 
 Generics are the highlight of this version. Earlier collections (such as `ArrayList`) accepted anything, you had to cast what you took out, and putting in the wrong type only failed at run time.
 
@@ -56,7 +56,7 @@ The star of this version is **LINQ**; lambdas, extension methods, anonymous type
 | Lambda expressions | `s => s >= 60` | [Chapter 11](../11-dictionary-and-linq/README.md) |
 | Extension methods | "add" methods to existing types, e.g. `"hello".Shout()` | [Chapter 11](../11-dictionary-and-linq/README.md) |
 | Query expressions | `from s in scores where s >= 60 select s` | [Chapter 11](../11-dictionary-and-linq/README.md) |
-| Others | expression trees, partial methods | |
+| Others | expression trees, partial methods | [Advanced 6](../../advanced/06-expression-trees/README.md) |
 
 With LINQ, computing an average no longer needs a `for` loop: `list.Average()` does it in one line.
 
@@ -66,7 +66,7 @@ With LINQ, computing an average no longer needs a `for` loop: `list.Average()` d
 | --- | --- | --- |
 | Named and optional arguments | parameters can have defaults, and calls can name the parameters | [Chapter 6](../06-methods/README.md) |
 | `dynamic` | the type is decided at run time | |
-| Others | generic covariance and contravariance, embedded interop types | |
+| Others | generic covariance and contravariance, embedded interop types | [Advanced 5](../../advanced/05-interfaces-and-variance/README.md) |
 
 `dynamic` lets C# behave like JavaScript: after `dynamic x = "a string";` you can put a number in it. It's flexible, but typos only show up at run time, so everyday code rarely uses it.
 

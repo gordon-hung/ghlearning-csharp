@@ -149,6 +149,7 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **補充：** 入門先掌握上表五種，再加上 `GroupBy` 就夠用了，第 14 章的記帳本也會用到 `GroupBy`。
 - **以為查詢寫好就算完了**：延遲執行的查詢每走訪一次就重算一次，來源改了結果也跟著變。需要固定的結果，或同一個查詢要用很多次時，先 `ToList()`。
 - **以為 `join` 會保留所有資料**：`join` 只留下兩邊都對得上的資料（內部聯結），範例裡的阿傑沒有會員資料，就不會出現在結果裡。
+- **以為查資料庫的 LINQ 和查 `List` 的 LINQ 一樣**：查資料庫（例如 EF Core）時，Lambda 會變成表達式樹，再被翻譯成 SQL，不是每個方法都翻譯得了。見[進階篇 第 6 篇：表達式樹](../../advanced/06-expression-trees/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 

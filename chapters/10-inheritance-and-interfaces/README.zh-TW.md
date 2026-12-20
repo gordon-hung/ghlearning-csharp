@@ -167,6 +167,8 @@ sealed class Car : Vehicle
 - **`new` 一個抽象類別**：`new Vehicle()` 會編譯失敗（CS0144），要 `new` 它的子類別。
 - **繼承 `sealed` 類別**：`class Tandem : Bike` 會編譯失敗（CS0509）。
 - **用父類別型別的變數呼叫子類別才有的方法**：`pet.Fetch()` 會編譯失敗（CS1061）。先用 `is` 確認並取得子類別型別的變數。
+- **兩個介面有同名的方法，不知道怎麼分別實作**：用明確介面實作。介面的進階寫法（明確實作、預設介面方法、靜態抽象成員、共變數與反變數）見[進階篇 第 5 篇](../../advanced/05-interfaces-and-variance/README.zh-TW.md)。
+- **補充：** `Vehicle.Describe()` 用的 `GetType().Name` 是反射：在執行時查出物件實際的型別。反射與屬性標記見[進階篇 第 4 篇](../../advanced/04-reflection-and-attributes/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 

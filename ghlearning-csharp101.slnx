@@ -2,9 +2,14 @@
   <Project Path="advanced/01-dictionary-vs-concurrent-dictionary/01-dictionary-vs-concurrent-dictionary.csproj" />
   <Project Path="advanced/02-locking-in-dotnet/02-locking-in-dotnet.csproj" />
   <Project Path="advanced/03-lazy-and-thread-local/03-lazy-and-thread-local.csproj" />
+  <Project Path="advanced/04-reflection-and-attributes/04-reflection-and-attributes.csproj" />
+  <Project Path="advanced/05-interfaces-and-variance/05-interfaces-and-variance.csproj" />
+  <Project Path="advanced/06-expression-trees/06-expression-trees.csproj" />
   <Project Path="benchmarks/01-dictionary-benchmarks/01-dictionary-benchmarks.csproj" />
   <Project Path="benchmarks/02-locking-benchmarks/02-locking-benchmarks.csproj" />
   <Project Path="benchmarks/03-lazy-benchmarks/03-lazy-benchmarks.csproj" />
+  <Project Path="benchmarks/04-reflection-benchmarks/04-reflection-benchmarks.csproj" />
+  <Project Path="benchmarks/06-expression-tree-benchmarks/06-expression-tree-benchmarks.csproj" />
   <Project Path="chapters/01-environment/01-environment.csproj" />
   <Project Path="chapters/02-variables-and-types/02-variables-and-types.csproj" />
   <Project Path="chapters/03-input-output/03-input-output.csproj" />
