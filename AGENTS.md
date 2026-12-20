@@ -14,14 +14,14 @@ README.zh-TW.md            總覽（繁體中文）
 AGENTS.md                  本檔
 ghlearning-csharp101.slnx  方案檔，串起所有範例專案
 global.json                指定 .NET 10 SDK（rollForward: latestFeature）
-lessons/NN-topic/          每章一個資料夾
+chapters/NN-topic/         每章一個資料夾
   README.md                筆記（英文）
   README.zh-TW.md          筆記（繁體中文）
   Program.cs               範例程式（top-level statements）
   NN-topic.csproj          主控台專案，net10.0
 ```
 
-資料夾名稱 `lessons/` 和各章資料夾名稱沿用既有命名（方案檔參照這些路徑），不要只為了用詞而改名。
+方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
 
 ## 筆記寫法
 
@@ -48,13 +48,13 @@ dotnet build ghlearning-csharp101.slnx
 應為 0 個警告、0 個錯誤。再逐章執行，確認輸出與筆記描述一致：
 
 ```
-dotnet run --project lessons/NN-topic
+dotnet run --project chapters/NN-topic
 ```
 
 第 3、4、12、14 章需要從標準輸入餵資料，例如：
 
 ```
-printf '95\n' | dotnet run --project lessons/04-conditionals
+printf '95\n' | dotnet run --project chapters/04-conditionals
 ```
 
 第 14 章會在目前工作目錄寫出 `ledger.csv`（已列入 `.gitignore`），測試時請在暫存資料夾執行或測完刪除。

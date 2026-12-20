@@ -1,0 +1,68 @@
+# 第 3 章：輸入輸出、運算與字串
+
+[English](README.md) ｜ 繁體中文
+
+這一章讓程式第一次「聽得懂使用者」：讀進輸入、做計算、再把結果說回去。
+
+### 重點摘要
+
+- 用 `Console.ReadLine()` 讀取使用者輸入
+- 用 `int.Parse`、`double.Parse` 把文字轉成數字
+- `/` 和 `%` 在整數上的結果，以及整數除法陷阱
+- 字串功能：`Length`、`ToUpper`、`Contains`、`Replace`
+
+### 觀念講解
+
+**比喻：** 程式像櫃台人員。`Console.Write` 是開口問問題，`Console.ReadLine` 是聽客人回答。客人說的永遠是「一串文字」，就算他說「25」，也要經過 `int.Parse` 才會變成能做加減的數字。
+
+**`?? ""` 是什麼？** `ReadLine()` 在特殊情況下可能拿不到任何東西（null）。`?? ""` 的意思是「如果是空的，就用空字串代替」。現階段可以把它當成固定寫法，第 12 章再細談。
+
+**整數除法：** 兩個整數相除，結果只留整數部分，小數直接丟掉（不是四捨五入）。想要小數，其中一邊要是小數。`%` 取餘數，常用來判斷整除或做時間換算。
+
+### 範例程式
+
+```csharp
+Console.Write("請輸入你的名字：");
+string name = Console.ReadLine() ?? "";
+
+Console.Write("請輸入你的年齡：");
+int age = int.Parse(Console.ReadLine() ?? "0");
+
+Console.WriteLine($"{name}，十年後你 {age + 10} 歲。");
+
+// 整數除法的陷阱
+Console.WriteLine(7 / 2);     // 3
+Console.WriteLine(7 / 2.0);   // 3.5
+Console.WriteLine(7 % 2);     // 1（餘數）
+
+// 字串常用功能
+string s = "Hello C#";
+Console.WriteLine(s.Length);            // 8
+Console.WriteLine(s.ToUpper());         // HELLO C#
+Console.WriteLine(s.Contains("C#"));    // True
+Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
+```
+
+執行前先猜猜 `7 / 2` 的結果。大多數人會猜 3.5，實際是 3，這就是整數除法。
+
+### 常見錯誤
+
+- **輸入了非數字**：在年齡打「二十」，程式會丟出 `FormatException` 並停止。這是正常的，第 12 章會說明怎麼接住它。
+- **直接把文字相加**：`"3" + "4"` 得到 `"34"`，不是 7。
+- **`Write` 與 `WriteLine` 搞混**：`Write` 不換行，適合用在提問，讓游標停在問題後面。
+- **不熟悉 `%`**：用生活例子想：23 顆蛋每盒裝 6 顆，裝滿 3 盒，剩 5 顆，`23 / 6` 是 3、`23 % 6` 是 5。
+
+### 執行範例
+
+這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。
+
+```
+cd chapters/03-input-output
+dotnet run
+```
+
+這個範例會等你在終端機輸入資料，照提示輸入後按 Enter。
+
+---
+
+[← 上一章](../02-variables-and-types/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../04-conditionals/README.zh-TW.md)

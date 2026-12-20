@@ -1,0 +1,72 @@
+# Chapter 2: Variables and Data Types
+
+English ｜ [繁體中文](README.zh-TW.md)
+
+A variable is a "labeled box", and its type decides what the box may hold.
+
+### At a glance
+
+- Five basic types: `string`, `int`, `double`, `bool` and `char`
+- Printing variables with string interpolation `$"...{variable}..."`
+- What `var` and `const` are for
+
+### Concepts
+
+**Analogy:** when you move house, every box gets a label (the variable name) and a rule about what kind of things go inside (the type). A box labeled "books" can't take a fridge; an `int` variable can't take text.
+
+| Type | Holds | Example |
+| --- | --- | --- |
+| `string` | text | `"小明"` |
+| `int` | whole numbers | `20` |
+| `double` | decimals | `172.5` |
+| `bool` | yes or no | `true` / `false` |
+| `char` | a single character, in single quotes | `'O'` |
+
+In a program `=` does not mean "equals"; it means "put the value on the right into the box on the left". That is why `age = age + 1` is valid: work out the right side first, then put it back.
+
+### Example code
+
+```csharp
+string name = "小明";     // 文字
+int age = 20;             // 整數
+double height = 172.5;    // 小數
+bool isStudent = true;    // 是或否
+char bloodType = 'O';     // 單一字元
+
+Console.WriteLine($"姓名：{name}");
+Console.WriteLine($"年齡：{age}");
+Console.WriteLine($"身高：{height} 公分");
+Console.WriteLine($"是學生嗎？{isStudent}");
+Console.WriteLine($"血型：{bloodType}");
+
+age = age + 1;            // 變數可以改值
+Console.WriteLine($"過完生日，{name} {age} 歲了");
+
+var city = "台北";        // var：讓編譯器自己判斷型別
+const double Pi = 3.14159; // const：常數，之後不能改
+Console.WriteLine($"{city}，圓周率約 {Pi}");
+```
+
+The last two lines of output are "過完生日，小明 21 歲了" (after the birthday, 小明 is 21) and "台北，圓周率約 3.14159" (Taipei, pi is about 3.14159).
+
+### Common mistakes
+
+- **Forgetting `$`**: `"姓名：{name}"` prints the braces as-is. The `$` for interpolation goes in front of the quotes.
+- **Type mismatch**: `int age = "20";` fails. The error message says "cannot convert string to int"; reading it tells you what went wrong.
+- **Double quotes for a `char`**: `'O'` is a character, `"O"` is a string; they are different.
+- **Meaningless variable names**: use meaningful English words (`age`, not `a`), starting with a lowercase letter. The earlier this habit forms, the better.
+
+### Run the example
+
+This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).
+
+```
+cd chapters/02-variables-and-types
+dotnet run
+```
+
+Comments, prompts and output in the example code are in Traditional Chinese.
+
+---
+
+[← Previous](../01-environment/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../03-input-output/README.md)

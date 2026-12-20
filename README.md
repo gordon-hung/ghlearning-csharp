@@ -12,20 +12,20 @@ Fourteen chapters of notes that start from installing the tools, cover the funda
 
 | # | Topic |
 | --- | --- |
-| 1 | [Setting up the development environment and your first program](lessons/01-environment/README.md) |
-| 2 | [Variables and data types](lessons/02-variables-and-types/README.md) |
-| 3 | [Input, output, arithmetic and strings](lessons/03-input-output/README.md) |
-| 4 | [Conditions](lessons/04-conditionals/README.md) |
-| 5 | [Loops](lessons/05-loops/README.md) |
-| 6 | [Methods](lessons/06-methods/README.md) |
-| 7 | [Arrays and List](lessons/07-arrays-and-lists/README.md) |
-| 8 | [Classes and objects](lessons/08-classes-and-objects/README.md) |
-| 9 | [Encapsulation, properties and constructors](lessons/09-encapsulation/README.md) |
-| 10 | [Inheritance, polymorphism and interfaces](lessons/10-inheritance-and-interfaces/README.md) |
-| 11 | [Introduction to Dictionary and LINQ](lessons/11-dictionary-and-linq/README.md) |
-| 12 | [Exception handling](lessons/12-exception-handling/README.md) |
-| 13 | [async/await basics](lessons/13-async-await/README.md) |
-| 14 | [Putting it together: a ledger app, and where to go next](lessons/14-final-project-ledger/README.md) |
+| 1 | [Setting up the development environment and your first program](chapters/01-environment/README.md) |
+| 2 | [Variables and data types](chapters/02-variables-and-types/README.md) |
+| 3 | [Input, output, arithmetic and strings](chapters/03-input-output/README.md) |
+| 4 | [Conditions](chapters/04-conditionals/README.md) |
+| 5 | [Loops](chapters/05-loops/README.md) |
+| 6 | [Methods](chapters/06-methods/README.md) |
+| 7 | [Arrays and List](chapters/07-arrays-and-lists/README.md) |
+| 8 | [Classes and objects](chapters/08-classes-and-objects/README.md) |
+| 9 | [Encapsulation, properties and constructors](chapters/09-encapsulation/README.md) |
+| 10 | [Inheritance, polymorphism and interfaces](chapters/10-inheritance-and-interfaces/README.md) |
+| 11 | [Introduction to Dictionary and LINQ](chapters/11-dictionary-and-linq/README.md) |
+| 12 | [Exception handling](chapters/12-exception-handling/README.md) |
+| 13 | [async/await basics](chapters/13-async-await/README.md) |
+| 14 | [Putting it together: a ledger app, and where to go next](chapters/14-final-project-ledger/README.md) |
 
 ## Suggested reading order
 
@@ -64,21 +64,21 @@ Fourteen chapters of notes that start from installing the tools, cover the funda
   dotnet --version
   ```
 
-The `global.json` at the root pins the .NET 10 SDK (any 10.0 version from 10.0.100 up), so the examples run on .NET 10 even when a newer SDK is also installed. See [Chapter 1](lessons/01-environment/README.md) for detailed setup steps.
+The `global.json` at the root pins the .NET 10 SDK (any 10.0 version from 10.0.100 up), so the examples run on .NET 10 even when a newer SDK is also installed. See [Chapter 1](chapters/01-environment/README.md) for detailed setup steps.
 
 ## Running the examples
 
 Run one chapter's example:
 
 ```
-cd lessons/05-loops
+cd chapters/05-loops
 dotnet run
 ```
 
 Or name the project from the root:
 
 ```
-dotnet run --project lessons/05-loops
+dotnet run --project chapters/05-loops
 ```
 
 Build all 14 examples at once (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
@@ -98,7 +98,7 @@ ghlearning-csharp101/
 ├── AGENTS.md                  notes for AI coding agents
 ├── ghlearning-csharp101.slnx  solution containing every example project
 ├── global.json                pins the .NET 10 SDK
-└── lessons/
+└── chapters/
     ├── 01-environment/
     │   ├── README.md          note (English)
     │   ├── README.zh-TW.md    note (Traditional Chinese)

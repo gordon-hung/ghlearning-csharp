@@ -1,0 +1,70 @@
+# Chapter 3: Input, Output, Arithmetic and Strings
+
+English ｜ [繁體中文](README.zh-TW.md)
+
+This chapter is where the program first "understands the user": it reads input, does a calculation, and answers back.
+
+### At a glance
+
+- Reading user input with `Console.ReadLine()`
+- Turning text into numbers with `int.Parse` and `double.Parse`
+- What `/` and `%` give for integers, and the integer-division trap
+- String features: `Length`, `ToUpper`, `Contains` and `Replace`
+
+### Concepts
+
+**Analogy:** the program is a front-desk clerk. `Console.Write` is asking a question, `Console.ReadLine` is listening to the answer. What the customer says is always "a piece of text"; even if they say "25", it has to go through `int.Parse` before it becomes a number you can add to.
+
+**What is `?? ""`?** In special cases `ReadLine()` may get nothing at all (null). `?? ""` means "if it's empty, use an empty string instead". For now, treat it as a fixed pattern; Chapter 12 comes back to it.
+
+**Integer division:** dividing two integers keeps only the whole part; the fraction is simply dropped (not rounded). To get decimals, one side must be a decimal. `%` gives the remainder, often used to test divisibility or convert time units.
+
+### Example code
+
+```csharp
+Console.Write("請輸入你的名字：");
+string name = Console.ReadLine() ?? "";
+
+Console.Write("請輸入你的年齡：");
+int age = int.Parse(Console.ReadLine() ?? "0");
+
+Console.WriteLine($"{name}，十年後你 {age + 10} 歲。");
+
+// 整數除法的陷阱
+Console.WriteLine(7 / 2);     // 3
+Console.WriteLine(7 / 2.0);   // 3.5
+Console.WriteLine(7 % 2);     // 1（餘數）
+
+// 字串常用功能
+string s = "Hello C#";
+Console.WriteLine(s.Length);            // 8
+Console.WriteLine(s.ToUpper());         // HELLO C#
+Console.WriteLine(s.Contains("C#"));    // True
+Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
+```
+
+Before running it, guess the result of `7 / 2`. Most people guess 3.5, but it's 3: that's integer division.
+
+### Common mistakes
+
+- **Typing something that is not a number**: typing "二十" (twenty, in words) for the age makes the program throw a `FormatException` and stop. This is expected; Chapter 12 shows how to catch it.
+- **Adding text directly**: `"3" + "4"` gives `"34"`, not 7.
+- **Mixing up `Write` and `WriteLine`**: `Write` does not start a new line, which suits prompts because the cursor stays right after the question.
+- **`%` feels unfamiliar**: think of an everyday example: 23 eggs packed 6 to a box fill 3 boxes with 5 left over; `23 / 6` is 3 and `23 % 6` is 5.
+
+### Run the example
+
+This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).
+
+```
+cd chapters/03-input-output
+dotnet run
+```
+
+This example waits for input in the terminal; type what the prompt asks for and press Enter.
+
+Comments, prompts and output in the example code are in Traditional Chinese.
+
+---
+
+[← Previous](../02-variables-and-types/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../04-conditionals/README.md)

@@ -12,20 +12,20 @@ Gordon Hung Learning CSharp 101
 
 | 章 | 主題 |
 | --- | --- |
-| 1 | [開發環境建置與第一個程式](lessons/01-environment/README.zh-TW.md) |
-| 2 | [變數與資料型別](lessons/02-variables-and-types/README.zh-TW.md) |
-| 3 | [輸入輸出、運算與字串](lessons/03-input-output/README.zh-TW.md) |
-| 4 | [條件判斷](lessons/04-conditionals/README.zh-TW.md) |
-| 5 | [迴圈](lessons/05-loops/README.zh-TW.md) |
-| 6 | [方法](lessons/06-methods/README.zh-TW.md) |
-| 7 | [陣列與 List](lessons/07-arrays-and-lists/README.zh-TW.md) |
-| 8 | [類別與物件](lessons/08-classes-and-objects/README.zh-TW.md) |
-| 9 | [封裝、屬性與建構函式](lessons/09-encapsulation/README.zh-TW.md) |
-| 10 | [繼承、多型與介面](lessons/10-inheritance-and-interfaces/README.zh-TW.md) |
-| 11 | [Dictionary 與 LINQ 入門](lessons/11-dictionary-and-linq/README.zh-TW.md) |
-| 12 | [例外處理](lessons/12-exception-handling/README.zh-TW.md) |
-| 13 | [非同步 async/await 基礎](lessons/13-async-await/README.zh-TW.md) |
-| 14 | [綜合範例：記帳本與延伸方向](lessons/14-final-project-ledger/README.zh-TW.md) |
+| 1 | [開發環境建置與第一個程式](chapters/01-environment/README.zh-TW.md) |
+| 2 | [變數與資料型別](chapters/02-variables-and-types/README.zh-TW.md) |
+| 3 | [輸入輸出、運算與字串](chapters/03-input-output/README.zh-TW.md) |
+| 4 | [條件判斷](chapters/04-conditionals/README.zh-TW.md) |
+| 5 | [迴圈](chapters/05-loops/README.zh-TW.md) |
+| 6 | [方法](chapters/06-methods/README.zh-TW.md) |
+| 7 | [陣列與 List](chapters/07-arrays-and-lists/README.zh-TW.md) |
+| 8 | [類別與物件](chapters/08-classes-and-objects/README.zh-TW.md) |
+| 9 | [封裝、屬性與建構函式](chapters/09-encapsulation/README.zh-TW.md) |
+| 10 | [繼承、多型與介面](chapters/10-inheritance-and-interfaces/README.zh-TW.md) |
+| 11 | [Dictionary 與 LINQ 入門](chapters/11-dictionary-and-linq/README.zh-TW.md) |
+| 12 | [例外處理](chapters/12-exception-handling/README.zh-TW.md) |
+| 13 | [非同步 async/await 基礎](chapters/13-async-await/README.zh-TW.md) |
+| 14 | [綜合範例：記帳本與延伸方向](chapters/14-final-project-ledger/README.zh-TW.md) |
 
 ## 建議閱讀順序
 
@@ -64,21 +64,21 @@ Gordon Hung Learning CSharp 101
   dotnet --version
   ```
 
-根目錄的 `global.json` 指定使用 .NET 10 SDK（10.0.100 以上的 10.0 版本），電腦同時裝了較新的 SDK 時也會用 .NET 10 執行範例。詳細安裝步驟見[第 1 章](lessons/01-environment/README.zh-TW.md)。
+根目錄的 `global.json` 指定使用 .NET 10 SDK（10.0.100 以上的 10.0 版本），電腦同時裝了較新的 SDK 時也會用 .NET 10 執行範例。詳細安裝步驟見[第 1 章](chapters/01-environment/README.zh-TW.md)。
 
 ## 如何執行範例
 
 執行單一章的範例：
 
 ```
-cd lessons/05-loops
+cd chapters/05-loops
 dotnet run
 ```
 
 或在根目錄指定專案：
 
 ```
-dotnet run --project lessons/05-loops
+dotnet run --project chapters/05-loops
 ```
 
 一次建置全部 14 個範例（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
@@ -98,7 +98,7 @@ ghlearning-csharp101/
 ├── AGENTS.md                  給 AI 程式助理的協作說明
 ├── ghlearning-csharp101.slnx  方案檔，包含所有範例專案
 ├── global.json                指定 .NET 10 SDK
-└── lessons/
+└── chapters/
     ├── 01-environment/
     │   ├── README.md          筆記（英文）
     │   ├── README.zh-TW.md    筆記（繁體中文）
