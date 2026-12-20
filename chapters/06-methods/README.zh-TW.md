@@ -79,6 +79,14 @@ double GetDiscountPrice(double original, double discount = 0.9)
 - **參數順序搞錯**：`GetDiscountPrice(0.8, 1000)` 會把 0.8 當成原價、1000 當成折扣。乘法剛好算出一樣的 800，看起來沒錯反而更危險。參數要照定義的順序給。
 - **補充：** 這裡用的是寫在主程式下方的方法（正式名稱叫「區域函式」）。從第 8 章開始，方法會改放進類別裡，那時會看到 `public`、`static` 等字。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：方法](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/methods)
+- [Microsoft Learn：方法參數與修飾詞](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/keywords/method-parameters)
+- [Microsoft Learn：具名引數與選擇性引數](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

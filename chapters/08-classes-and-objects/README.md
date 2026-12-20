@@ -78,6 +78,14 @@ Dog dog2 = new() { Name = "阿黃", Age = 5 };     // target-typed new
 - **Forgetting `public`**: without `public`, fields and methods can't be seen from outside. The next chapter explains why.
 - **Note:** public fields are used here on purpose, to show how convenient it is that "anyone can change the data". The next chapter shows the danger: anyone can set the age to -5.
 
+### Sources and further reading
+
+- [Microsoft Learn: C# classes](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/classes)
+- [Microsoft Learn: Objects: create instances of types](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/objects)
+- [Microsoft Learn: The new operator](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/new-operator)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

@@ -82,6 +82,13 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
 - **Declaring the running total inside the loop**: put `int sum = 0;` inside the loop and it resets every round, so the result is always wrong.
 - **Related idea:** when guessing a number from 1 to 100, always guessing the middle of the remaining range (binary search) finds it within 7 guesses.
 
+### Sources and further reading
+
+- [Microsoft Learn: Iteration statements: for, foreach, do and while](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements)
+- [Microsoft Learn: Jump statements: break, continue, return and goto](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/jump-statements)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

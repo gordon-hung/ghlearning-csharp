@@ -294,9 +294,12 @@ static class Logger
 - **把 `var` 當成「沒有型別」**：`var` 只是讓編譯器推斷，型別在編譯時就決定了，之後不能換成別的型別。
 - **用 `?.` 卻忘了後面可能是 null**：`nothing?.Title.Length` 的結果是 `int?`，要搭配 `?? 0` 才能當一般整數用。
 
-### 延伸閱讀
+### 資料來源與延伸閱讀
 
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
+- [dotnet/csharplang（GitHub）：Language Version History（英文）](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+以上連結皆於 2026-12-20 實際開啟確認。
 
 ### 執行範例
 

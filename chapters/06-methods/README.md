@@ -79,6 +79,14 @@ Examples are in [Chapter 15](../15-csharp-versions-1-to-6/README.md), [Chapter 1
 - **Arguments in the wrong order**: `GetDiscountPrice(0.8, 1000)` treats 0.8 as the price and 1000 as the discount. Multiplication happens to give the same 800, which looks right and is therefore even more dangerous. Pass arguments in the order they are defined.
 - **Note:** these methods are written below the main program (their official name is "local functions"). From Chapter 8 on, methods move into classes, and words like `public` and `static` appear.
 
+### Sources and further reading
+
+- [Microsoft Learn: Methods](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/methods)
+- [Microsoft Learn: Method parameters and modifiers](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/method-parameters)
+- [Microsoft Learn: Named and optional arguments](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

@@ -92,6 +92,15 @@ More pattern-matching examples are in [Chapter 16](../16-csharp-versions-7-to-10
 - **A semicolon after `if`**: `if (x > 0);` makes the condition empty, and the block below runs no matter what.
 - **Conditions in the wrong order**: range checks go from strictest to loosest (90 before 80).
 
+### Sources and further reading
+
+- [Microsoft Learn: if and switch statements](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/selection-statements)
+- [Microsoft Learn: Comparison operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/comparison-operators)
+- [Microsoft Learn: Boolean logical operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators)
+- [Microsoft Learn: switch expression](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

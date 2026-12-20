@@ -75,6 +75,16 @@ Numeric literals are covered in [Chapter 16](../16-csharp-versions-7-to-10/READM
 - **Double quotes for a `char`**: `'O'` is a character, `"O"` is a string; they are different.
 - **Meaningless variable names**: use meaningful English words (`age`, not `a`), starting with a lowercase letter. The earlier this habit forms, the better.
 
+### Sources and further reading
+
+- [Microsoft Learn: The C# type system](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/)
+- [Microsoft Learn: Built-in types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/built-in-types)
+- [Microsoft Learn: Declaration statements (local variables, constants and var)](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations)
+- [Microsoft Learn: The const keyword](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/const)
+- [Microsoft Learn: String interpolation with $](https://learn.microsoft.com/dotnet/csharp/language-reference/tokens/interpolated)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

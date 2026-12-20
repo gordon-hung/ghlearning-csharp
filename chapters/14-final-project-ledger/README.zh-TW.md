@@ -217,6 +217,20 @@ class Ledger
 - **桌面應用**：用 WinForms、WPF 或 .NET MAUI 幫記帳本加上視窗介面。
 - **單元測試**：用 xUnit 幫 `Entry`、`Ledger` 寫自動化測試，讓「寫完要驗證」變成可以重複執行的測試。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：File.WriteAllLinesAsync 方法](https://learn.microsoft.com/zh-tw/dotnet/api/system.io.file.writealllinesasync)
+- [Microsoft Learn：File.ReadAllLinesAsync 方法](https://learn.microsoft.com/zh-tw/dotnet/api/system.io.file.readalllinesasync)
+- [Microsoft Learn：資料分組（GroupBy）](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/standard-query-operators/grouping-data)
+- [Microsoft Learn：用 ASP.NET Core 建立 Minimal API](https://learn.microsoft.com/zh-tw/aspnet/core/tutorials/min-web-api)
+- [Microsoft Learn：Entity Framework Core 概觀](https://learn.microsoft.com/zh-tw/ef/core/)
+- [Microsoft Learn：什麼是 Windows Forms](https://learn.microsoft.com/zh-tw/dotnet/desktop/winforms/overview/)
+- [Microsoft Learn：什麼是 Windows Presentation Foundation（WPF）](https://learn.microsoft.com/zh-tw/dotnet/desktop/wpf/overview/)
+- [Microsoft Learn：什麼是 .NET MAUI？](https://learn.microsoft.com/zh-tw/dotnet/maui/what-is-maui)
+- [Microsoft Learn：用 dotnet test 與 xUnit 對 C# 進行單元測試](https://learn.microsoft.com/zh-tw/dotnet/core/testing/unit-testing-csharp-with-xunit)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

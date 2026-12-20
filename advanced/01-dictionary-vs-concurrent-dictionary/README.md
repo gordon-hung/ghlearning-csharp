@@ -362,13 +362,18 @@ Results from one run (timings and numbers change every run; multithreading bugs 
 - **Calling Count or Keys in a loop**: every call takes all the stripe locks. Use `IsEmpty` to check for emptiness, and take a `ToArray()` snapshot when you need the keys more than once.
 - **Treating enumeration as a snapshot**: what a `foreach` over a `ConcurrentDictionary` sees can mix the state before and during the loop, so don't use it for totals that must be consistent.
 
-### Further reading
+### Sources and further reading
 
+- [Microsoft Learn: Dictionary&lt;TKey,TValue&gt; class (including its thread-safety remarks)](https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2)
 - [Microsoft Learn: ConcurrentDictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.concurrent.concurrentdictionary-2)
 - [Microsoft Learn: Thread-safe collections](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/)
+- [Microsoft Learn: When to use a thread-safe collection](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/when-to-use-a-thread-safe-collection)
 - [Microsoft Learn: How to add and remove items from a ConcurrentDictionary](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
+- [Microsoft Learn: Lazy&lt;T&gt; class](https://learn.microsoft.com/dotnet/api/system.lazy-1)
 - [Microsoft Learn: FrozenDictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [Advanced 2: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](../02-locking-in-dotnet/README.md)
+
+All links were opened and checked on 2026-12-20. The timings and counts in "Example code" are measurements from running the example, not figures from the sources above.
 
 ### Run the example
 

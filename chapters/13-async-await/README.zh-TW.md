@@ -92,6 +92,16 @@ await foreach (int tick in TicksAsync(3))
 - **`Stopwatch` 找不到**：要加上第一行 `using System.Diagnostics;`。`using` 是「告訴編譯器去哪個工具區找」。
 - **為什麼要這樣寫？** 後端程式大部分時間都在等網路和資料庫，等的時候去服務別的使用者，同一台伺服器就能接更多人。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：非同步程式設計](https://learn.microsoft.com/zh-tw/dotnet/csharp/asynchronous-programming/)
+- [Microsoft Learn：使用 async 與 await 的工作非同步程式設計（TAP）模型](https://learn.microsoft.com/zh-tw/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model)
+- [Microsoft Learn：Task.WhenAll 方法](https://learn.microsoft.com/zh-tw/dotnet/api/system.threading.tasks.task.whenall)
+- [Microsoft Learn：Stopwatch 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.diagnostics.stopwatch)
+- [.NET 部落格：How Async/Await Really Works in C#（Stephen Toub，英文）](https://devblogs.microsoft.com/dotnet/how-async-await-really-works/)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

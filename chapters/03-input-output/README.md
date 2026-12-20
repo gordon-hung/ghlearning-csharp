@@ -61,6 +61,16 @@ Examples of these operators are in [Chapter 15](../15-csharp-versions-1-to-6/REA
 - **Mixing up `Write` and `WriteLine`**: `Write` does not start a new line, which suits prompts because the cursor stays right after the question.
 - **`%` feels unfamiliar**: think of an everyday example: 23 eggs packed 6 to a box fill 3 boxes with 5 left over; `23 / 6` is 3 and `23 % 6` is 5.
 
+### Sources and further reading
+
+- [Microsoft Learn: Console.ReadLine method](https://learn.microsoft.com/dotnet/api/system.console.readline)
+- [Microsoft Learn: How to convert a string to a number](https://learn.microsoft.com/dotnet/csharp/programming-guide/types/how-to-convert-a-string-to-a-number)
+- [Microsoft Learn: Arithmetic operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators)
+- [Microsoft Learn: Strings](https://learn.microsoft.com/dotnet/csharp/programming-guide/strings/)
+- [Microsoft Learn: String class](https://learn.microsoft.com/dotnet/api/system.string)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

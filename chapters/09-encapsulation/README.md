@@ -124,6 +124,15 @@ class BankAccount(string owner, decimal initialBalance)
 - **Confusing a parameter with a property of the same name**: in `Owner = owner;` the uppercase left side is the property and the lowercase right side is the parameter. Get the case wrong and you assign something to itself.
 - **Thinking encapsulation means "hide it so nobody can see"**: the point is "it can only be changed in safe ways"; the data can still be read.
 
+### Sources and further reading
+
+- [Microsoft Learn: Classes, structs and records (object-oriented programming and encapsulation)](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/)
+- [Microsoft Learn: Access modifiers](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
+- [Microsoft Learn: Properties](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties)
+- [Microsoft Learn: Constructors](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

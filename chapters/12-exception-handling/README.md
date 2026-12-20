@@ -93,6 +93,15 @@ Exception filters and `nameof` are in [Chapter 15](../15-csharp-versions-1-to-6/
 - **Using exceptions for normal flow**: a user typo is an "expected situation"; check it with `TryParse`. Keep exceptions for real surprises.
 - **Note:** Chapter 9 handled errors by "print a message, then return"; this chapter "throws an exception" instead. The difference: throwing lets the caller decide how to handle it, so the class itself doesn't have to print anything.
 
+### Sources and further reading
+
+- [Microsoft Learn: Exceptions and exception handling](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/)
+- [Microsoft Learn: Exception-handling statements: throw and try, catch, finally](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements)
+- [Microsoft Learn: Best practices for exceptions](https://learn.microsoft.com/dotnet/standard/exceptions/best-practices-for-exceptions)
+- [Microsoft Learn: Int32.TryParse method](https://learn.microsoft.com/dotnet/api/system.int32.tryparse)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

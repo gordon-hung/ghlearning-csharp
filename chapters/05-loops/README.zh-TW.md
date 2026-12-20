@@ -82,6 +82,13 @@ Console.WriteLine();
 - **在迴圈裡宣告累加變數**：`int sum = 0;` 放進迴圈，每圈都被歸零，結果永遠不對。
 - **延伸觀念：** 猜 1 到 100 的數字時，每次都猜剩下範圍的中間值（二分搜尋），最多 7 次就能猜中。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：反覆項目陳述式：for、foreach、do 與 while](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/iteration-statements)
+- [Microsoft Learn：跳躍陳述式：break、continue、return 與 goto](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/jump-statements)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

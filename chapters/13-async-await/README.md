@@ -92,6 +92,16 @@ See the full example in [Chapter 16](../16-csharp-versions-7-to-10/README.md).
 - **`Stopwatch` not found**: add `using System.Diagnostics;` as the first line. `using` means "tell the compiler which toolbox to look in".
 - **Why write it this way?** Back-end programs spend most of their time waiting on the network and the database; serving other users during that wait lets the same server handle more people.
 
+### Sources and further reading
+
+- [Microsoft Learn: Asynchronous programming](https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/)
+- [Microsoft Learn: The Task Asynchronous Programming (TAP) model with async and await](https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model)
+- [Microsoft Learn: Task.WhenAll method](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task.whenall)
+- [Microsoft Learn: Stopwatch class](https://learn.microsoft.com/dotnet/api/system.diagnostics.stopwatch)
+- [.NET Blog: How Async/Await Really Works in C# (Stephen Toub)](https://devblogs.microsoft.com/dotnet/how-async-await-really-works/)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

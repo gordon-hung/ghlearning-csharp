@@ -348,11 +348,15 @@ outer: for (int i = 1; i <= 9; i++)
 - **以為主要建構函式的參數會自動變成屬性**：一般 class 的主要建構函式參數不會變成公開屬性（record 才會），要像範例一樣自己寫 `public string Owner { get; } = owner;`。
 - **類別裡已經有名為 `field` 的成員**：C# 14 起 `field` 在屬性存取子裡是關鍵字，舊程式碼的同名欄位要改寫成 `this.field` 或 `@field`，或乾脆改名。
 
-### 延伸閱讀
+### 資料來源與延伸閱讀
 
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
+- [Microsoft Learn：C# 13 的新功能](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-13)
 - [Microsoft Learn：C# 14 的新功能](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-14)
-- [Microsoft Learn：C# 15 有什麼新內容](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-15)
+- [Microsoft Learn：C# 15 的新功能](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-15)
+- [dotnet/csharplang（GitHub）：Language Version History（英文）](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+以上連結皆於 2026-12-20 實際開啟確認。
 
 ### 執行範例
 

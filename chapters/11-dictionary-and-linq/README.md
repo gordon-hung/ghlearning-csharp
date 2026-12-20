@@ -96,6 +96,15 @@ Methods such as `Where` and `Select` are themselves "extension methods". C# 14 a
 - **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Advanced 1: Dictionary vs ConcurrentDictionary](../../advanced/01-dictionary-vs-concurrent-dictionary/README.md).
 - **Note:** the five kinds in the table above are enough to start with; `GroupBy` shows up in the Chapter 14 ledger.
 
+### Sources and further reading
+
+- [Microsoft Learn: Dictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2)
+- [Microsoft Learn: Language Integrated Query (LINQ)](https://learn.microsoft.com/dotnet/csharp/linq/)
+- [Microsoft Learn: Standard query operators overview](https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/)
+- [Microsoft Learn: Lambda expressions](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

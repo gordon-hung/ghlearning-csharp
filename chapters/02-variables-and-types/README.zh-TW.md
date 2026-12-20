@@ -75,6 +75,16 @@ Console.WriteLine($"姓名：{name}，年齡：{age}");                        /
 - **`char` 用了雙引號**：`'O'` 是字元，`"O"` 是字串，兩者不同。
 - **變數名稱沒有意義**：用有意義的英文（`age` 而不是 `a`），第一個字小寫。這個習慣越早養成越好。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：C# 型別系統](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/)
+- [Microsoft Learn：內建型別](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/builtin-types/built-in-types)
+- [Microsoft Learn：宣告陳述式（區域變數、常數與 var）](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/declarations)
+- [Microsoft Learn：const 關鍵字](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/keywords/const)
+- [Microsoft Learn：$ 字串插值](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/tokens/interpolated)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

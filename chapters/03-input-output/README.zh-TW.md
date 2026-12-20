@@ -61,6 +61,16 @@ Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 - **`Write` 與 `WriteLine` 搞混**：`Write` 不換行，適合用在提問，讓游標停在問題後面。
 - **不熟悉 `%`**：用生活例子想：23 顆蛋每盒裝 6 顆，裝滿 3 盒，剩 5 顆，`23 / 6` 是 3、`23 % 6` 是 5。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：Console.ReadLine 方法](https://learn.microsoft.com/zh-tw/dotnet/api/system.console.readline)
+- [Microsoft Learn：如何將字串轉換為數字](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/types/how-to-convert-a-string-to-a-number)
+- [Microsoft Learn：算術運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/arithmetic-operators)
+- [Microsoft Learn：字串](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/strings/)
+- [Microsoft Learn：String 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.string)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

@@ -79,6 +79,15 @@ Indices and ranges are in [Chapter 16](../16-csharp-versions-7-to-10/README.md);
 - **Removing elements inside `foreach`**: this fails, for the same reason "you can't take apart the staircase while walking on it".
 - **Off by one in numbering**: numbers shown to users start at 1, while the program counts from 0. The `i + 1` in the example code does exactly this translation.
 
+### Sources and further reading
+
+- [Microsoft Learn: Arrays](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/arrays)
+- [Microsoft Learn: List&lt;T&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1)
+- [Microsoft Learn: Iteration statements (including foreach)](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements)
+- [Microsoft Learn: Selecting a collection class](https://learn.microsoft.com/dotnet/standard/collections/selecting-a-collection-class)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

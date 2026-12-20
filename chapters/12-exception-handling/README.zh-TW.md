@@ -93,6 +93,15 @@ void SetAge(int age)
 - **用例外控制一般流程**：使用者打錯字是「預期中的狀況」，用 `TryParse` 判斷就好；例外留給真正的意外。
 - **補充：** 第 9 章用「印訊息後 return」處理錯誤，這一章改成「丟例外」。差別在於：丟例外讓呼叫的人決定怎麼處理，類別本身不用負責印東西。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：例外狀況與例外狀況處理](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/exceptions/)
+- [Microsoft Learn：例外狀況處理陳述式：throw 與 try、catch、finally](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/exception-handling-statements)
+- [Microsoft Learn：例外狀況的最佳做法](https://learn.microsoft.com/zh-tw/dotnet/standard/exceptions/best-practices-for-exceptions)
+- [Microsoft Learn：Int32.TryParse 方法](https://learn.microsoft.com/zh-tw/dotnet/api/system.int32.tryparse)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

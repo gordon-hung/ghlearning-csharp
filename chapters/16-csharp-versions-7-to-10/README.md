@@ -302,9 +302,17 @@ Some outputs worth a look:
 - **Expecting `string?` to block null at run time**: nullable reference types only produce compile-time warnings; nothing is checked automatically at run time. Take the warnings seriously.
 - **Missing the "draw" case in a tuple pattern**: `switch` matches from top to bottom, so `var (x, y) when x == y` must come before `_` to take effect.
 
-### Further reading
+### Sources and further reading
 
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
+- [Microsoft Learn: Tuple types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/value-tuples)
+- [Microsoft Learn: Deconstructing tuples and other types](https://learn.microsoft.com/dotnet/csharp/fundamentals/patterns/deconstruct)
+- [Microsoft Learn: Patterns](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
+- [Microsoft Learn: Nullable reference types](https://learn.microsoft.com/dotnet/csharp/fundamentals/null-safety/nullable-reference-types)
+- [Microsoft Learn: Records](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record)
+- [dotnet/csharplang on GitHub: Language Version History](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+All links were opened and checked on 2026-12-20.
 
 ### Run the example
 

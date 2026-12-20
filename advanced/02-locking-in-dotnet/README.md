@@ -460,13 +460,20 @@ Results from one run (numbers change every run):
 - **Doing slow work inside a lock**: reading files, network calls, or calling outside code you don't control all keep other threads waiting and invite deadlocks. Keep critical sections as short as possible.
 - **Locking on `this`, `typeof(...)` or a string**: others can get hold of them. Use a private, dedicated field.
 
-### Further reading
+### Sources and further reading
 
 - [Microsoft Learn: The lock statement](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/lock)
+- [Microsoft Learn: Monitor class](https://learn.microsoft.com/dotnet/api/system.threading.monitor)
 - [Microsoft Learn: System.Threading.Lock class](https://learn.microsoft.com/dotnet/api/system.threading.lock)
+- [Microsoft Learn: What's new in C# 13 (the new Lock object)](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-13)
+- [Microsoft Learn: Lock statement errors and warnings (CS9216 and others)](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/lock-semantics)
+- [Microsoft Learn: Errors and warnings involving async and await (CS1996 and others)](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/async-await-errors)
 - [Microsoft Learn: SemaphoreSlim class](https://learn.microsoft.com/dotnet/api/system.threading.semaphoreslim)
+- [Microsoft Learn: Semaphore and SemaphoreSlim](https://learn.microsoft.com/dotnet/standard/threading/semaphore-and-semaphoreslim)
 - [Microsoft Learn: Overview of synchronization primitives](https://learn.microsoft.com/dotnet/standard/threading/overview-of-synchronization-primitives)
 - [Chapter 17: the new Lock type in C# 13](../../chapters/17-csharp-versions-11-to-15/README.md)
+
+All links were opened and checked on 2026-12-20. No official benchmark comparing `Lock` and `Monitor` was found to cite. The speed comparison in this note comes from the author's own measurements on one machine and is only a rough reference.
 
 ### Run the example
 

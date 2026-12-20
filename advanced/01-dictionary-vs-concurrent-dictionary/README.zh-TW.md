@@ -362,13 +362,18 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 - **在迴圈裡反覆呼叫 Count 或 Keys**：每次都會鎖住所有分段。需要判斷是否為空時考慮 `IsEmpty`，需要多次使用 key 清單時先 `ToArray()` 存成快照。
 - **把列舉結果當成快照**：`foreach` 走訪 `ConcurrentDictionary` 時看到的資料，可能混著列舉前和列舉中的狀態，不適合拿來計算必須一致的總和。
 
-### 延伸閱讀
+### 資料來源與延伸閱讀
 
+- [Microsoft Learn：Dictionary&lt;TKey,TValue&gt; 類別（含執行緒安全說明）](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.generic.dictionary-2)
 - [Microsoft Learn：ConcurrentDictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.concurrent.concurrentdictionary-2)
 - [Microsoft Learn：執行緒安全集合](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/)
+- [Microsoft Learn：使用執行緒安全集合的時機](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/when-to-use-a-thread-safe-collection)
 - [Microsoft Learn：如何在 ConcurrentDictionary 中新增和移除項目](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
+- [Microsoft Learn：Lazy&lt;T&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.lazy-1)
 - [Microsoft Learn：FrozenDictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [進階篇 第 2 篇：.NET 的鎖：lock、Lock 與 SemaphoreSlim](../02-locking-in-dotnet/README.zh-TW.md)
+
+以上連結皆於 2026-12-20 實際開啟確認。「範例程式」裡的時間和次數是實際執行範例得到的結果，不是出自上面的資料來源。
 
 ### 執行範例
 

@@ -294,9 +294,12 @@ Some outputs worth a look:
 - **Treating `var` as "no type"**: `var` only lets the compiler infer the type; the type is fixed at compile time and can't change later.
 - **Using `?.` and forgetting the result may be null**: `nothing?.Title.Length` is an `int?`; pair it with `?? 0` to use it as an ordinary integer.
 
-### Further reading
+### Sources and further reading
 
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
+- [dotnet/csharplang on GitHub: Language Version History](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+All links were opened and checked on 2026-12-20.
 
 ### Run the example
 

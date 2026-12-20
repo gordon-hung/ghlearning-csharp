@@ -217,6 +217,20 @@ The ledger code spans several C# versions:
 - **Desktop apps**: give the ledger a window with WinForms, WPF or .NET MAUI.
 - **Unit tests**: write automated tests for `Entry` and `Ledger` with xUnit, turning "verify after you write it" into tests you can run again and again.
 
+### Sources and further reading
+
+- [Microsoft Learn: File.WriteAllLinesAsync method](https://learn.microsoft.com/dotnet/api/system.io.file.writealllinesasync)
+- [Microsoft Learn: File.ReadAllLinesAsync method](https://learn.microsoft.com/dotnet/api/system.io.file.readalllinesasync)
+- [Microsoft Learn: Grouping data (GroupBy)](https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/grouping-data)
+- [Microsoft Learn: Create a minimal API with ASP.NET Core](https://learn.microsoft.com/aspnet/core/tutorials/min-web-api)
+- [Microsoft Learn: Overview of Entity Framework Core](https://learn.microsoft.com/ef/core/)
+- [Microsoft Learn: What is Windows Forms](https://learn.microsoft.com/dotnet/desktop/winforms/overview/)
+- [Microsoft Learn: What is Windows Presentation Foundation (WPF)](https://learn.microsoft.com/dotnet/desktop/wpf/overview/)
+- [Microsoft Learn: What is .NET MAUI?](https://learn.microsoft.com/dotnet/maui/what-is-maui)
+- [Microsoft Learn: Unit testing C# with dotnet test and xUnit](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

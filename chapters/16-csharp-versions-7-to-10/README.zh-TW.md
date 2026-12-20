@@ -302,9 +302,17 @@ class EnglishGreeter : IGreeter
 - **以為 `string?` 會在執行時擋下 null**：可為 null 的參考型別只會在編譯時給警告，執行時不會自動檢查。看到警告要認真處理。
 - **元組模式裡漏了平手的情況**：`switch` 是由上往下比對，`var (x, y) when x == y` 要放在 `_` 之前才會生效。
 
-### 延伸閱讀
+### 資料來源與延伸閱讀
 
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
+- [Microsoft Learn：元組型別](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/builtin-types/value-tuples)
+- [Microsoft Learn：解構元組和其他型別](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/patterns/deconstruct)
+- [Microsoft Learn：模式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/patterns)
+- [Microsoft Learn：可為 null 的參考型別](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/null-safety/nullable-reference-types)
+- [Microsoft Learn：記錄](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/builtin-types/record)
+- [dotnet/csharplang（GitHub）：Language Version History（英文）](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+以上連結皆於 2026-12-20 實際開啟確認。
 
 ### 執行範例
 

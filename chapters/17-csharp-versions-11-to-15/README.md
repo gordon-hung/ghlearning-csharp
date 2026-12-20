@@ -348,11 +348,15 @@ This prints "第一個大於 20 的乘積：3 x 7 = 21" (the first product great
 - **Expecting primary constructor parameters to become properties**: in an ordinary class they don't become public properties (only records do that), so write `public string Owner { get; } = owner;` yourself, as in the example.
 - **A class that already has a member named `field`**: from C# 14 on, `field` is a keyword inside property accessors, so old code with a field of that name must use `this.field` or `@field`, or rename it.
 
-### Further reading
+### Sources and further reading
 
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
+- [Microsoft Learn: What's new in C# 13](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-13)
 - [Microsoft Learn: What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14)
 - [Microsoft Learn: What's new in C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15)
+- [dotnet/csharplang on GitHub: Language Version History](https://github.com/dotnet/csharplang/blob/main/Language-Version-History.md)
+
+All links were opened and checked on 2026-12-20.
 
 ### Run the example
 

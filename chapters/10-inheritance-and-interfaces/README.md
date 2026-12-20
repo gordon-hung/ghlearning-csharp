@@ -121,6 +121,14 @@ Default interface members and records are in [Chapter 16](../16-csharp-versions-
 - **Interface methods without `public`**: methods that implement an interface must be `public`.
 - **Inheriting for the sake of it**: once you learn inheritance it's tempting to use it everywhere. A simple test: use inheritance only if "A is a kind of B" makes sense; otherwise use an interface or simply hold the object as a member.
 
+### Sources and further reading
+
+- [Microsoft Learn: Inheritance](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance)
+- [Microsoft Learn: Polymorphism](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/polymorphism)
+- [Microsoft Learn: Interfaces](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

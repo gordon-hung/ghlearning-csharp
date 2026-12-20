@@ -27,11 +27,12 @@ advanced/NN-topic/         進階篇，每篇一個資料夾，檔案結構與 c
 ## 筆記寫法
 
 - **語言**：`README.md` 只放英文，`README.zh-TW.md` 只放繁體中文（zh-TW）。兩個檔案的內容要同步，標題下方第一行互相連結（`English ｜ [繁體中文](README.zh-TW.md)` 與 `[English](README.md) ｜ 繁體中文`）。技術名詞與程式識別字保留原文。
-- **每章結構**（兩種語言相同）：標題 → 語言切換 → 一句話引言 → 重點摘要／At a glance → 觀念講解／Concepts（含比喻）→ 範例程式／Example code → C# 版本小知識／C# version notes（第 1–14 章）→ 常見錯誤／Common mistakes → 延伸閱讀／Further reading（第 15–17 章）→ 執行範例／Run the example → 上一章／目錄／下一章導覽（中文版連到 `README.zh-TW.md`，英文版連到 `README.md`）。
+- **每章結構**（兩種語言相同）：標題 → 語言切換 → 一句話引言 → 重點摘要／At a glance → 觀念講解／Concepts（含比喻）→ 範例程式／Example code → C# 版本小知識／C# version notes（第 1–14 章）→ 常見錯誤／Common mistakes → 資料來源與延伸閱讀／Sources and further reading → 執行範例／Run the example → 上一章／目錄／下一章導覽（中文版連到 `README.zh-TW.md`，英文版連到 `README.md`）。
 - **版本功能要兩邊都寫**：第 15–17 章介紹的語言功能如果和第 1–14 章的主題有關，要在那一章的「C# 版本小知識」補上說明並互相連結；反過來，基礎章節提到某個版本的功能，也要在第 15–17 章的表格裡找得到。
 - **用詞**：以「章／Chapter」稱呼各篇。不要出現課程與教學的用語或編排，例如「課」「本課目標」「課堂」「作業」「練習」「考題」「講義」「學生」「老師」「教學提醒」，英文的 lesson、homework、exercise、quiz、exam、student、teacher、handout。範例程式裡的資料（例如 `isStudent`）不受此限。
 - **不放題目**：不要新增練習題、作業、參考解答或挑戰題。
-- **進階篇**：`advanced/` 獨立編號（01、02…），標題用「進階篇 第 N 篇：…」／「Advanced N: …」。結構同各章，但不寫「C# 版本小知識」，改在引言後列出前置章節、在常見錯誤後放「延伸閱讀／Further reading」；導覽列連到前後篇與根目錄 README（第一篇沒有「上一篇」）。相關的基礎章節要在常見錯誤或觀念講解裡連回進階篇。新增一篇時，同步更新方案檔、根目錄兩份 README 的「進階篇」表格與 AGENTS.md。
+- **資料來源**：每章與每篇進階篇都有「資料來源與延伸閱讀／Sources and further reading」。優先用官方來源（Microsoft Learn、.NET 官方部落格、dotnet GitHub 文件），其次是微軟 MVP 的文章或演講。每個連結都要實際打開確認存在、內容與主題相符，不要猜網址；中文版連 `learn.microsoft.com/zh-tw/...`，英文版連不含語系的網址，只有英文的來源在中文版標註「（英文）」。找不到可靠來源或內容是自己量測的，要照實註明。
+- **進階篇**：`advanced/` 獨立編號（01、02…），標題用「進階篇 第 N 篇：…」／「Advanced N: …」。結構同各章，但不寫「C# 版本小知識」，改在引言後列出前置章節、在常見錯誤後同樣放「資料來源與延伸閱讀／Sources and further reading」；導覽列連到前後篇與根目錄 README（第一篇沒有「上一篇」）。相關的基礎章節要在常見錯誤或觀念講解裡連回進階篇。新增一篇時，同步更新方案檔、根目錄兩份 README 的「進階篇」表格與 AGENTS.md。
 
 ## 範例程式慣例
 

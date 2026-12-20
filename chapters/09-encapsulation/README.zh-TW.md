@@ -124,6 +124,15 @@ class BankAccount(string owner, decimal initialBalance)
 - **參數和屬性同名搞混**：`Owner = owner;` 左邊大寫是屬性、右邊小寫是參數。大小寫一錯就變成自己指定給自己。
 - **以為封裝是「藏起來不給看」**：重點是「只能用安全的方式改」，資料仍然可以讀。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：類別、結構與記錄（物件導向與封裝）](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/object-oriented/)
+- [Microsoft Learn：存取修飾詞](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
+- [Microsoft Learn：屬性](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/properties)
+- [Microsoft Learn：建構函式](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/classes-and-structs/constructors)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

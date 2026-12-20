@@ -84,6 +84,18 @@ Three points: `Console.WriteLine` means "print one line on the screen"; text mus
 - **`dotnet` command not found**: close and reopen the terminal after installing.
 - **Garbled Chinese text**: the old Windows Command Prompt may show garbled characters. Switching to Windows Terminal or the VS Code integrated terminal usually fixes it.
 
+### Sources and further reading
+
+- [Microsoft Learn: Introduction to .NET](https://learn.microsoft.com/dotnet/core/introduction)
+- [Microsoft Learn: Install .NET on Windows](https://learn.microsoft.com/dotnet/core/install/windows)
+- [Visual Studio Code docs: Getting Started with C# in VS Code](https://code.visualstudio.com/docs/csharp/get-started)
+- [Microsoft Learn: Create a .NET console application (Visual Studio Code)](https://learn.microsoft.com/dotnet/core/tutorials/create-console-app?pivots=vscode)
+- [Microsoft Learn: dotnet new](https://learn.microsoft.com/dotnet/core/tools/dotnet-new)
+- [Microsoft Learn: dotnet run](https://learn.microsoft.com/dotnet/core/tools/dotnet-run)
+- [Microsoft Learn: Top-level statements](https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+
+All links were opened and checked on 2026-12-20.
+
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).

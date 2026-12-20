@@ -84,6 +84,18 @@ Console.WriteLine("我是小明，今天開始學 C#！");
 - **`dotnet` 找不到指令**：安裝完要關掉再重開終端機。
 - **中文變亂碼**：舊版 Windows 命令提示字元可能出現亂碼。改用「Windows 終端機」或 VS Code 內建終端機通常就解決了。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：.NET 簡介](https://learn.microsoft.com/zh-tw/dotnet/core/introduction)
+- [Microsoft Learn：在 Windows 上安裝 .NET](https://learn.microsoft.com/zh-tw/dotnet/core/install/windows)
+- [Visual Studio Code 文件：Getting Started with C# in VS Code（英文）](https://code.visualstudio.com/docs/csharp/get-started)
+- [Microsoft Learn：建立 .NET 主控台應用程式（Visual Studio Code）](https://learn.microsoft.com/zh-tw/dotnet/core/tutorials/create-console-app?pivots=vscode)
+- [Microsoft Learn：dotnet new](https://learn.microsoft.com/zh-tw/dotnet/core/tools/dotnet-new)
+- [Microsoft Learn：dotnet run](https://learn.microsoft.com/zh-tw/dotnet/core/tools/dotnet-run)
+- [Microsoft Learn：最上層陳述式](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

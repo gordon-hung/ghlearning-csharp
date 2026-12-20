@@ -121,6 +121,14 @@ class Square : IShape
 - **介面方法沒寫 `public`**：實作介面的方法必須是 `public`。
 - **為了繼承而繼承**：學會繼承後容易到處用。判斷句：「A 是一種 B」說得通才用繼承，否則用介面或直接把物件放進來。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：繼承](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/object-oriented/inheritance)
+- [Microsoft Learn：多型](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/object-oriented/polymorphism)
+- [Microsoft Learn：介面](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/interfaces)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

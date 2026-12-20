@@ -79,6 +79,15 @@ List<int> all = [.. first, .. second, 5];
 - **在 `foreach` 裡刪除元素**：會出錯，道理就像「邊走邊拆樓梯」。
 - **編號差一**：使用者看到的編號從 1 開始，程式內部從 0 開始，範例程式裡的 `i + 1` 就是在做這個翻譯。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：陣列](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/builtin-types/arrays)
+- [Microsoft Learn：List&lt;T&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.generic.list-1)
+- [Microsoft Learn：反覆項目陳述式（含 foreach）](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/iteration-statements)
+- [Microsoft Learn：選擇集合類別](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/selecting-a-collection-class)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

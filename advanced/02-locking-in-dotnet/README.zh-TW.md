@@ -460,13 +460,20 @@ class GoodAccount
 - **在鎖裡做慢的事**：讀檔、連網路、呼叫不知道會做什麼的外部程式碼，都會讓其他執行緒白等，也容易造成死結。臨界區越短越好。
 - **鎖 `this`、`typeof(...)` 或字串**：別人也拿得到。改用私有的專用欄位。
 
-### 延伸閱讀
+### 資料來源與延伸閱讀
 
 - [Microsoft Learn：lock 陳述式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/lock)
+- [Microsoft Learn：Monitor 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.threading.monitor)
 - [Microsoft Learn：System.Threading.Lock 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.threading.lock)
+- [Microsoft Learn：C# 13 的新功能（新的 Lock 物件）](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-13)
+- [Microsoft Learn：lock 陳述式的錯誤與警告（CS9216 等）](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/compiler-messages/lock-semantics)
+- [Microsoft Learn：async 與 await 相關的錯誤與警告（CS1996 等）](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/compiler-messages/async-await-errors)
 - [Microsoft Learn：SemaphoreSlim 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.threading.semaphoreslim)
+- [Microsoft Learn：Semaphore 與 SemaphoreSlim](https://learn.microsoft.com/zh-tw/dotnet/standard/threading/semaphore-and-semaphoreslim)
 - [Microsoft Learn：同步處理基本類型概觀](https://learn.microsoft.com/zh-tw/dotnet/standard/threading/overview-of-synchronization-primitives)
 - [第 17 章：C# 13 的新 Lock 型別](../../chapters/17-csharp-versions-11-to-15/README.zh-TW.md)
+
+以上連結皆於 2026-12-20 實際開啟確認。沒有找到可以直接引用的 `Lock` 與 `Monitor` 官方效能數據。這篇裡的速度比較來自作者在單一台機器上的量測，只能當作粗略參考。
 
 ### 執行範例
 

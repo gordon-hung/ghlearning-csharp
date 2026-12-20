@@ -96,6 +96,15 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[進階篇 第 1 篇：Dictionary 與 ConcurrentDictionary](../../advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
 - **補充：** 入門先掌握上表五種就夠，`GroupBy` 會在第 14 章的記帳本用到。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：Dictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.generic.dictionary-2)
+- [Microsoft Learn：語言整合查詢（LINQ）](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/)
+- [Microsoft Learn：標準查詢運算子概觀](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/standard-query-operators/)
+- [Microsoft Learn：Lambda 運算式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/lambda-expressions)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

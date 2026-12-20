@@ -56,6 +56,7 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 - **Example code**: the `Program.cs` in the chapter folder, ready to run.
 - **C# version notes** (Chapters 1–14): which C# version the syntax in the chapter comes from, with links to Chapters 15–17.
 - **Common mistakes**: where beginners get stuck most often, and how to get unstuck.
+- **Sources and further reading**: the official documentation (Microsoft Learn, the .NET Blog, dotnet on GitHub) each chapter is based on; every link was opened and checked.
 
 ## Learning tips
 

@@ -92,6 +92,15 @@ string Temperature(int degrees) => degrees switch
 - **`if` 後面多了分號**：`if (x > 0);` 會讓判斷變成空的，下面的大括號無論如何都會執行。
 - **條件順序錯**：範圍判斷要從嚴到寬（先 90 再 80）。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：if 與 switch 陳述式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/statements/selection-statements)
+- [Microsoft Learn：比較運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/comparison-operators)
+- [Microsoft Learn：布林邏輯運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/boolean-logical-operators)
+- [Microsoft Learn：switch 運算式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/switch-expression)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。

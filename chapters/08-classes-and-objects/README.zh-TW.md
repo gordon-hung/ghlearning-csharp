@@ -78,6 +78,14 @@ Dog dog2 = new() { Name = "阿黃", Age = 5 };     // 目標型別 new
 - **忘了 `public`**：沒寫 `public` 時外面看不到欄位和方法。下一章會正式解釋。
 - **補充：** 這裡刻意用公開欄位，先體會「誰都能改資料」的方便。下一章會看到它的危險：任何人都能把年齡改成 -5。
 
+### 資料來源與延伸閱讀
+
+- [Microsoft Learn：C# 類別](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/classes)
+- [Microsoft Learn：物件：建立型別的執行個體](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/object-oriented/objects)
+- [Microsoft Learn：new 運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/new-operator)
+
+以上連結皆於 2026-12-20 實際開啟確認。
+
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。
