@@ -24,3 +24,18 @@ for (int i = 1; i <= 10; i++)
     Console.Write($"{i} ");
 }
 Console.WriteLine();
+
+// 迭代器：yield return 一次交出一個值，foreach 要下一個時才繼續算
+foreach (int n in Countdown(3))
+{
+    Console.WriteLine($"拿到 {n}");
+}
+
+IEnumerable<int> Countdown(int from)
+{
+    for (int i = from; i >= 1; i--)
+    {
+        Console.WriteLine($"（算出 {i}）");
+        yield return i;   // 交出一個值後暫停在這裡，下次從這裡繼續
+    }
+}

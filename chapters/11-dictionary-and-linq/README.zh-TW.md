@@ -10,6 +10,8 @@ Dictionary 用「名字」找資料，LINQ 用一句話對整個集合做篩選�
 - 用 `TryGetValue`、`ContainsKey` 安全地查詢
 - LINQ 的 `Where`、`Select`、`OrderBy`、`Count`、`Average`、`Max`
 - 箭頭函式（Lambda）`s => s >= 60` 的讀法
+- 延遲執行：LINQ 查詢在走訪時才真正執行，`ToList()` 會立刻算好
+- `GroupBy` 分組、`join` 依相同的鍵配對兩個集合
 
 ### 觀念講解
 
@@ -26,6 +28,15 @@ Dictionary 用「名字」找資料，LINQ 用一句話對整個集合做篩選�
 | `OrderBy` / `OrderByDescending` | 小到大 / 大到小排序 | `scores.OrderByDescending(s => s)` |
 | `Count`、`Sum`、`Average`、`Max` | 統計 | `scores.Count(s => s < 60)` |
 | `First` | 取第一個 | `sorted.First()` |
+
+**延遲執行：** `scores.Where(...)` 回傳的不是算好的結果，而是一份「做法」，等到 `foreach`、`string.Join` 真正走訪時才去算，而且每走訪一次就重算一次。所以查詢寫好之後才加進清單的資料，走訪時也會被算進去。想把結果固定下來，就呼叫 `ToList()`（或 `ToArray()`）立刻執行，存成一份快照。`Count()`、`Average()`、`Max()` 這類回傳單一值的方法則會立刻執行。比喻：點餐時寫好的訂單，廚房要等你說「上菜」才開始做。
+
+**分組與配對：**
+
+- **`GroupBy`**：依某個值把元素分成好幾組，每組有 `Key`（分組依據）和組裡的元素，常接 `Count()`、`Sum()` 做小計。
+- **`join`**：兩個集合各有一個可以對上的欄位（範例裡是顧客名字），就能把它們配對起來。這種多個集合的查詢用查詢語法（`from ... join ... on ... equals ... select ...`）比方法語法好讀。查詢語法的分組寫成 `group sale by sale.Category`。
+
+範例用 `record Sale(...)` 一行宣告資料型別，record 的介紹見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)。
 
 ### 範例程式
 
@@ -58,9 +69,50 @@ Console.WriteLine($"平均：{scores.Average():F1}");
 Console.WriteLine($"最高：{scores.Max()}，不及格人數：{scores.Count(s => s < 60)}");
 var curved = scores.Select(s => Math.Min(s + 10, 100));
 Console.WriteLine($"每人加 10 分（上限 100）：{string.Join(", ", curved)}");
+
+// 延遲執行：查詢只是先寫好的「做法」，真正走訪時才去算
+List<int> numbers = [1, 2, 3];
+var bigOnes = numbers.Where(n => n > 1);              // 這時還沒有篩選
+numbers.Add(4);                                       // 查詢寫好之後才加進去
+Console.WriteLine($"大於 1：{string.Join(", ", bigOnes)}");    // 2, 3, 4：後加的 4 也在
+var snapshot = numbers.Where(n => n > 1).ToList();   // ToList() 立刻算好，存成一份 List
+numbers.Add(5);
+Console.WriteLine($"快照：{string.Join(", ", snapshot)}");     // 2, 3, 4：之後加的 5 不在
+
+// GroupBy：依某個值分組
+List<Sale> sales =
+[
+    new Sale("小明", "飲料", 50),
+    new Sale("小華", "便當", 120),
+    new Sale("小明", "便當", 100),
+    new Sale("小美", "飲料", 45),
+    new Sale("阿傑", "飲料", 30),
+];
+foreach (var category in sales.GroupBy(s => s.Category))
+{
+    Console.WriteLine($"{category.Key}：{category.Count()} 筆，共 {category.Sum(s => s.Amount)} 元");
+}
+
+// Join：用相同的鍵把兩個集合配對起來（這裡用查詢語法，比較好讀）
+List<Member> members =
+[
+    new Member("小明", "台北"),
+    new Member("小華", "台中"),
+    new Member("小美", "高雄"),
+];
+var withCity = from sale in sales
+               join member in members on sale.Customer equals member.Name
+               select $"{member.City} 的 {sale.Customer} 買了{sale.Category}";
+foreach (string line in withCity)
+{
+    Console.WriteLine(line);
+}
+
+record Sale(string Customer, string Category, int Amount);
+record Member(string Name, string City);
 ```
 
-LINQ 部分的輸出：及格 100, 92, 85, 77；平均 75.7；最高 100，不及格 2 人。可以先用第 7 章的 `foreach` 寫法自己算一次平均，再對照 `scores.Average()`，就能感受到 LINQ 省下多少程式碼。
+LINQ 部分的輸出：及格 100, 92, 85, 77；平均 75.7；最高 100，不及格 2 人。延遲執行那段印出「大於 1：2, 3, 4」和「快照：2, 3, 4」，分組印出「飲料：3 筆，共 125 元」「便當：2 筆，共 220 元」，配對印出四行，阿傑不在會員名單裡，所以沒有出現。可以先用第 7 章的 `foreach` 寫法自己算一次平均，再對照 `scores.Average()`，就能感受到 LINQ 省下多少程式碼。
 
 ### C# 版本小知識
 
@@ -72,7 +124,7 @@ LINQ 部分的輸出：及格 100, 92, 85, 77；平均 75.7；最高 100，不�
 | LINQ、Lambda `s => s >= 60`、擴充方法、匿名型別 | C# 3.0 |
 | 索引初始設定式 `["蘋果"] = 10` | C# 6.0 |
 | `TryGetValue("香蕉", out int bananas)`：在呼叫處宣告 `out` 變數 | C# 7.0 |
-| `Dictionary<string, int> stock = new()`：目標型別 `new` | C# 9 |
+| `Dictionary<string, int> stock = new()`：目標型別 `new`；`record Sale(...)` | C# 9 |
 | 擴充成員（擴充屬性、靜態擴充成員） | C# 14 |
 | 擴充索引器 | C# 15 |
 
@@ -94,7 +146,9 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **重複 `Add` 同一個鍵**：`stock.Add("蘋果", 1)` 在蘋果已存在時會出錯；用 `stock["蘋果"] = 1` 則是覆蓋。
 - **忘了 LINQ 結果不是 List**：直接 `Console.WriteLine(passed)` 會印出一串型別名稱。用 `string.Join` 或 `.ToList()`。
 - **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[進階篇 第 1 篇：Dictionary 與 ConcurrentDictionary](../../advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
-- **補充：** 入門先掌握上表五種就夠，`GroupBy` 會在第 14 章的記帳本用到。
+- **補充：** 入門先掌握上表五種，再加上 `GroupBy` 就夠用了，第 14 章的記帳本也會用到 `GroupBy`。
+- **以為查詢寫好就算完了**：延遲執行的查詢每走訪一次就重算一次，來源改了結果也跟著變。需要固定的結果，或同一個查詢要用很多次時，先 `ToList()`。
+- **以為 `join` 會保留所有資料**：`join` 只留下兩邊都對得上的資料（內部聯結），範例裡的阿傑沒有會員資料，就不會出現在結果裡。
 
 ### 資料來源與延伸閱讀
 
@@ -102,6 +156,10 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - [Microsoft Learn：語言整合查詢（LINQ）](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/)
 - [Microsoft Learn：標準查詢運算子概觀](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/standard-query-operators/)
 - [Microsoft Learn：Lambda 運算式](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/lambda-expressions)
+- [Microsoft Learn：LINQ 查詢簡介（含延遲執行）](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/get-started/introduction-to-linq-queries)
+- [Microsoft Learn：查詢運算式基本概念](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/get-started/query-expression-basics)
+- [Microsoft Learn：分組資料](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/standard-query-operators/grouping-data)
+- [Microsoft Learn：Join 操作](https://learn.microsoft.com/zh-tw/dotnet/csharp/linq/standard-query-operators/join-operations)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

@@ -59,7 +59,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| record | `record Person(string Name, int Age);` 一行宣告資料型別，用值比較相等 | [第 8 章](../08-classes-and-objects/README.zh-TW.md)、[第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
+| record | `record Person(string Name, int Age);` 一行宣告資料型別，用值比較相等 | [第 8 章](../08-classes-and-objects/README.zh-TW.md)、[第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md)、[第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
 | `init` 存取子 | 只能在建立物件時設定 | [第 9 章](../09-encapsulation/README.zh-TW.md) |
 | `with` 運算式 | `a with { Age = 21 }` 複製一份並改一個值 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
 | 頂層陳述式 | 不必寫 `namespace`、`class Program`、`static void Main` | [第 1 章](../01-environment/README.zh-TW.md) |

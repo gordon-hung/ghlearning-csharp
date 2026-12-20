@@ -59,7 +59,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Records | `record Person(string Name, int Age);` declares a data type in one line, compared by value | [Chapter 8](../08-classes-and-objects/README.md), [Chapter 10](../10-inheritance-and-interfaces/README.md) |
+| Records | `record Person(string Name, int Age);` declares a data type in one line, compared by value | [Chapter 8](../08-classes-and-objects/README.md), [Chapter 10](../10-inheritance-and-interfaces/README.md), [Chapter 11](../11-dictionary-and-linq/README.md) |
 | `init` accessors | settable only while creating the object | [Chapter 9](../09-encapsulation/README.md) |
 | `with` expressions | `a with { Age = 21 }` copies an object and changes one value | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
 | Top-level statements | no `namespace`, `class Program` or `static void Main` needed | [Chapter 1](../01-environment/README.md) |
