@@ -37,6 +37,7 @@ Gordon Hung Learning CSharp 101
 | 篇 | 主題 |
 | --- | --- |
 | 1 | [Dictionary 與 ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
+| 2 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](advanced/02-locking-in-dotnet/README.zh-TW.md) |
 
 ## 建議閱讀順序
 
@@ -97,7 +98,7 @@ dotnet run --project chapters/05-loops
 
 進階篇的範例放在 `advanced/` 底下，例如 `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`。
 
-一次建置全部 18 個範例，也就是 17 章加上進階篇（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 19 個範例，也就是 17 章加上進階篇 2 篇（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -123,7 +124,8 @@ ghlearning-csharp101/
     ├── 02-variables-and-types/
     └── …（共 17 章，結構相同）
 └── advanced/
-    └── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
+    ├── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
+    └── 02-locking-in-dotnet/
 ```
 
 ## 資料來源

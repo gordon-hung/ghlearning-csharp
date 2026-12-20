@@ -37,6 +37,7 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 | # | Topic |
 | --- | --- |
 | 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
+| 2 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](advanced/02-locking-in-dotnet/README.md) |
 
 ## Suggested reading order
 
@@ -97,7 +98,7 @@ dotnet run --project chapters/05-loops
 
 Advanced examples live under `advanced/`, for example `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`.
 
-Build all 18 examples at once, the 17 chapters plus the Advanced section (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 19 examples at once, the 17 chapters plus the 2 Advanced topics (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -123,7 +124,8 @@ ghlearning-csharp101/
     ├── 02-variables-and-types/
     └── … (17 chapters, same layout)
 └── advanced/
-    └── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
+    ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
+    └── 02-locking-in-dotnet/
 ```
 
 ## Sources

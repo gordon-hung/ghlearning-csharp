@@ -368,6 +368,7 @@ Results from one run (timings and numbers change every run; multithreading bugs 
 - [Microsoft Learn: Thread-safe collections](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/)
 - [Microsoft Learn: How to add and remove items from a ConcurrentDictionary](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
 - [Microsoft Learn: FrozenDictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
+- [Advanced 2: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](../02-locking-in-dotnet/README.md)
 
 ### Run the example
 
@@ -382,4 +383,4 @@ The whole run takes about 5 to 10 seconds. Multithreaded results can differ on e
 
 ---
 
-[Contents](../../README.md)
+[Contents](../../README.md) ｜ [Next →](../02-locking-in-dotnet/README.md)

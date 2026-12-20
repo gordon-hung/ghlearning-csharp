@@ -86,6 +86,7 @@ await foreach (int tick in TicksAsync(3))
 ### 常見錯誤
 
 - **忘了 `await`**：呼叫 `BoilWaterAsync();` 後沒有等，程式可能在水開之前就結束，而且編譯器只給警告。把黃色警告當成紅色錯誤看待。
+- **想在 `lock` 裡 `await`**：編譯器不允許（CS1996）。有 `await` 的程式碼要一次只讓一個人執行時，改用 `SemaphoreSlim`，見[進階篇 第 2 篇：.NET 的鎖](../../advanced/02-locking-in-dotnet/README.zh-TW.md)。
 - **用 `Thread.Sleep` 取代 `Task.Delay`**：`Thread.Sleep` 會真的卡住整個執行緒，就是「站在爐子前什麼都不做」。
 - **以為 `async` 等於「開新執行緒」**：入門階段不必深究執行緒，先掌握「等待時不佔住程式」這個觀念就夠。
 - **`Stopwatch` 找不到**：要加上第一行 `using System.Diagnostics;`。`using` 是「告訴編譯器去哪個工具區找」。

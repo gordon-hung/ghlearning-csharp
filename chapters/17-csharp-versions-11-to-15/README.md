@@ -43,7 +43,7 @@ The last stretch: C# 11 to C# 14 (.NET 7 to .NET 10), plus C# 15, released with 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | `params` collections | `params` works with `List<int>`, `Span<T>` and more, not just arrays | [Chapter 7](../07-arrays-and-lists/README.md) |
-| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | |
+| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Advanced 2](../../advanced/02-locking-in-dotnet/README.md) |
 | The `\e` escape | stands for the ESC character (U+001B) | |
 | `^` in object initializers | `Slots = { [^1] = 1 }` counts from the end | |
 | Others | partial properties and indexers, `ref struct` types can implement interfaces, overload resolution priority | |

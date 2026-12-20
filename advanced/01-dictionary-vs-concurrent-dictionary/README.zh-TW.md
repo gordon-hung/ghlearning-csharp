@@ -368,6 +368,7 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 - [Microsoft Learn：執行緒安全集合](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/)
 - [Microsoft Learn：如何在 ConcurrentDictionary 中新增和移除項目](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
 - [Microsoft Learn：FrozenDictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.frozen.frozendictionary-2)
+- [進階篇 第 2 篇：.NET 的鎖：lock、Lock 與 SemaphoreSlim](../02-locking-in-dotnet/README.zh-TW.md)
 
 ### 執行範例
 
@@ -382,4 +383,4 @@ dotnet run
 
 ---
 
-[目錄](../../README.zh-TW.md)
+[目錄](../../README.zh-TW.md) ｜ [下一篇 →](../02-locking-in-dotnet/README.zh-TW.md)
