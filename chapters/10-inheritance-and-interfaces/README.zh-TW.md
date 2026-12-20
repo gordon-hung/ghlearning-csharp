@@ -110,7 +110,7 @@ class Square : IShape
 - **繼承、`virtual`／`override`、介面（C# 1.0）**：最早就有。
 - **預設介面成員（C# 8）**：介面裡可以直接寫方法的預設做法，實作的類別不寫就用預設。
 - **record 與 `with`（C# 9）**：適合只裝資料的型別，`a with { Age = 21 }` 複製一份並改掉一個值。
-- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。需要 .NET 11 SDK。
+- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。兩者都可以在[第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落實際執行。
 
 預設介面成員與 record 見 [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md)，聯集型別與封閉階層見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
 

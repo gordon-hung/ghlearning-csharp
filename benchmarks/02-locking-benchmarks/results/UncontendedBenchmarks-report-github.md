@@ -1,16 +1,17 @@
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10253)
-12th Gen Intel Core i7-12700 2.10GHz, 1 CPU, 20 logical and 12 physical cores
-.NET SDK 10.0.405
-  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
-  DefaultJob : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10253)
+12th Gen Intel Core i7-12700 2.11GHz, 1 CPU, 20 logical and 12 physical cores
+Memory: 127.77 GB Total, 73.91 GB Available
+.NET SDK 11.0.101
+  [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
 
 
 ```
 | Method                 | Mean     | Error    | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
 |----------------------- |---------:|---------:|---------:|------:|--------:|-------:|----------:|------------:|
-| LockObject             | 14.65 ns | 0.216 ns | 0.168 ns |  1.00 |    0.02 |      - |         - |          NA |
-| LockType               | 13.42 ns | 0.294 ns | 0.339 ns |  0.92 |    0.02 |      - |         - |          NA |
-| SemaphoreSlimWait      | 32.25 ns | 0.591 ns | 0.494 ns |  2.20 |    0.04 |      - |         - |          NA |
-| SemaphoreSlimWaitAsync | 38.32 ns | 0.715 ns | 0.634 ns |  2.62 |    0.05 | 0.0055 |      72 B |          NA |
+| LockObject             | 16.27 ns | 0.187 ns | 0.156 ns |  1.00 |    0.00 |      - |         - |          NA |
+| LockType               | 14.58 ns | 0.200 ns | 0.177 ns |  0.90 |    0.01 |      - |         - |          NA |
+| SemaphoreSlimWait      | 34.23 ns | 0.391 ns | 0.326 ns |  2.10 |    0.03 |      - |         - |          NA |
+| SemaphoreSlimWaitAsync | 46.77 ns | 0.693 ns | 0.541 ns |  2.87 |    0.04 | 0.0055 |      72 B |          NA |

@@ -43,7 +43,7 @@ Background: [Chapter 11 Dictionary and LINQ](../../chapters/11-dictionary-and-li
 | `AddOrUpdate(key, addValue, updateFactory)` | Adds if missing, otherwise computes a new value from the current one |
 
 - **Enumeration never throws, but it is not a snapshot**: adding or removing items during a `foreach` (from another thread, or even your own) causes no error, but the loop may or may not see those changes. When you need a fixed copy, use `ToArray()`.
-- **`Count`, `Keys`, `Values` and `ToArray` are expensive**: to return a consistent answer they must take every stripe lock at once, which pauses all writers. Calling them repeatedly in a loop or a hot path slows the whole program down. Measured: reading `Count` once takes about 216 ns, `IsEmpty` only about 1.5 ns.
+- **`Count`, `Keys`, `Values` and `ToArray` are expensive**: to return a consistent answer they must take every stripe lock at once, which pauses all writers. Calling them repeatedly in a loop or a hot path slows the whole program down. Measured: reading `Count` once takes about 231 ns, `IsEmpty` only about 2.4 ns.
 
 #### The check-then-act race
 
@@ -71,17 +71,17 @@ Creating a `Lazy<T>` object is cheap, and even if a few extra ones are created o
 
 #### Measured with BenchmarkDotNet
 
-The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.md) in the Release configuration: the [single-thread report](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md) and the [concurrent-write report](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md). The machine and .NET version are recorded at the top of each report; absolute times change from machine to machine, so focus on the ratios.
+The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.md) in the Release configuration on .NET 11: the [single-thread report](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md) and the [concurrent-write report](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md). The machine and .NET version are recorded at the top of each report; absolute times change from machine to machine, so focus on the ratios.
 
 | Operation | `Dictionary` | `ConcurrentDictionary` | Notes |
 | --- | --- | --- | --- |
-| Add 1,000 items | 7.18 μs, 73,168 B allocated | 38.29 μs (5.33×), 149,096 B allocated | writes take a lock, and each item allocates more memory |
-| 1,000 lookups (`TryGetValue`) | 1.70 μs | 1.29 μs (0.76×) | reads take no lock, so lookups are not slower; `FrozenDictionary` needs only 0.54 μs (0.32×) |
-| Read `Count` once | about 0 ns (just a field read, too fast to measure) | 216 ns | takes every stripe lock; `IsEmpty` needs only 1.5 ns |
-| `ToArray` | 0.79 μs | 1.25 μs (1.58×) | also takes every stripe lock |
-| 4 threads incrementing at once (per increment) | 47.6 ns (`Dictionary` + `lock`) | 39.2 ns (`AddOrUpdate`, 0.83×) | with several writers, striped locks beat one big lock |
+| Add 1,000 items | 7.11 μs, 73,168 B allocated | 38.06 μs (5.37×), 149,096 B allocated | writes take a lock, and each item allocates more memory |
+| 1,000 lookups (`TryGetValue`) | 1.64 μs | 1.29 μs (0.79×) | reads take no lock, so lookups are not slower; `FrozenDictionary` needs only 0.53 μs (0.32×) |
+| Read `Count` once | 0.97 ns (just a field read) | 230.6 ns (237×) | takes every stripe lock; `IsEmpty` needs only 2.4 ns |
+| `ToArray` | 0.86 μs | 1.30 μs (1.52×) | also takes every stripe lock |
+| 4 threads incrementing at once (per increment) | 70.7 ns (`Dictionary` + `lock`) | 41.4 ns (`AddOrUpdate`, 0.59×) | with several writers, striped locks beat one big lock |
 
-So on a single thread, `Dictionary` wins mainly on writes: more than 5 times faster, with half the allocations. For plain lookups the two are about even, and in this report `ConcurrentDictionary` was even slightly faster; for data that is only read once built, `FrozenDictionary` is another 3 times faster.
+So on a single thread, `Dictionary` wins mainly on writes: more than 5 times faster, with half the allocations. For plain lookups the two are about even, and in this report `ConcurrentDictionary` was even slightly faster; for data that is only read once built, `FrozenDictionary` is another 2 to 3 times faster. The multithreaded write numbers depend heavily on contention and vary between runs, but `AddOrUpdate` has consistently beaten `Dictionary` + `lock`.
 
 #### How to choose
 

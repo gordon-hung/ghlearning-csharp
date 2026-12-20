@@ -73,7 +73,7 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
   }
   ```
 
-  This needs the .NET 11 SDK (C# 15) to compile. The example projects in these notes use .NET 10, so it isn't part of the example code. See [Chapter 17](../17-csharp-versions-11-to-15/README.md).
+  This needs C# 15 (the .NET 11 SDK), which the example projects in these notes use. The same code runs in the C# 15 part of the [Chapter 17](../17-csharp-versions-11-to-15/README.md) example.
 
 ### Common mistakes
 

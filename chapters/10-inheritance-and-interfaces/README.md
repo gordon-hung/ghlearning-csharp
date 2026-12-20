@@ -110,7 +110,7 @@ The payoff of polymorphism: if you later add a `Bird` class and put one in the l
 - **Inheritance, `virtual`/`override`, interfaces (C# 1.0)**: there from the start.
 - **Default interface members (C# 8)**: an interface can include a default implementation of a method; implementing classes that don't write one get the default.
 - **Records and `with` (C# 9)**: good for types that only hold data; `a with { Age = 21 }` copies an object and changes one value.
-- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Requires the .NET 11 SDK.
+- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 17](../17-csharp-versions-11-to-15/README.md) example.
 
 Default interface members and records are in [Chapter 16](../16-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 17](../17-csharp-versions-11-to-15/README.md).
 

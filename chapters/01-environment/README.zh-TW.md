@@ -2,30 +2,30 @@
 
 [English](README.md) ｜ 繁體中文
 
-目標很單純：讓自己的電腦能用 .NET 10 執行自己寫的 Hello World。
+目標很單純：讓自己的電腦能用 .NET 11 執行自己寫的 Hello World。
 
 ### 重點摘要
 
 - .NET、SDK、C# 三者的關係
-- 安裝 .NET 10 SDK 與 Visual Studio Code，並用指令確認版本
+- 安裝 .NET 11 SDK 與 Visual Studio Code，並用指令確認版本
 - 建立、執行一個主控台程式，修改輸出文字
 
 ### 觀念講解
 
 **C#、.NET、SDK 是什麼？** 用「做菜」比喻：C# 是食譜用的語言；.NET 是整間廚房（爐子、鍋具、冰箱）；SDK 是「廚房 + 工具箱」的完整安裝包。寫程式的人要裝 SDK。
 
-**版本選擇：** 這份筆記使用 **.NET 10**，這是目前的長期支援版本（LTS），2025 年 11 月 11 日發行，支援到 2028 年 11 月 14 日。2026 年 11 月推出的 .NET 11 屬於短期支援（STS）。選 LTS，日後查到的資料與工作上用到的版本都比較穩定。（[.NET 支援政策](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)）
+**版本選擇：** 這份筆記使用 **.NET 11**，2026 年 11 月 10 日發行，屬於標準期限支援（STS）。STS 現在提供兩年支援，所以 .NET 11 支援到 2028 年 11 月 14 日，和目前的長期支援版本（LTS）.NET 10 同一天結束。用 .NET 11，所有範例都能直接使用最新的 C# 15；如果工作上統一使用 LTS，C# 14 以前的範例在 .NET 10 也能執行。（[.NET 支援政策](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)）
 
 ### 安裝步驟
 
-1. **Windows**：開啟「終端機」，輸入下面指令安裝 .NET 10 SDK。也可以到 [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet) 下載安裝檔。
+1. **Windows**：開啟「終端機」，輸入下面指令安裝 .NET 11 SDK。也可以到 [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet) 下載安裝檔。
 
    ```
-   winget install Microsoft.DotNet.SDK.10
+   winget install Microsoft.DotNet.SDK.11
    ```
-2. **macOS**：到 [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet) 選 .NET 10.0，下載對應晶片（Arm64 或 x64）的 SDK 安裝檔。
+2. **macOS**：到 [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet) 選 .NET 11.0，下載對應晶片（Arm64 或 x64）的 SDK 安裝檔。
 3. 安裝 [Visual Studio Code](https://code.visualstudio.com/)，再從擴充功能市集安裝 [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)。若電腦還沒有 .NET，C# Dev Kit 也會幫忙安裝。
-4. 重新開啟終端機，確認安裝成功（看到 10.0 開頭即可）：
+4. 重新開啟終端機，確認安裝成功（看到 11.0 開頭即可）：
 
    ```
    dotnet --version
@@ -55,7 +55,7 @@ Console.WriteLine("我是小明，今天開始學 C#！");
 
 ### C# 版本小知識
 
-- **語言版本跟著 .NET 走**：每個 .NET 版本都有預設的 C# 版本。.NET 10 預設是 C# 14（這份筆記的範例都用它），.NET 11 是 C# 15。專案檔不必另外寫 `<LangVersion>`。
+- **語言版本跟著 .NET 走**：每個 .NET 版本都有預設的 C# 版本。.NET 11 預設是 C# 15（這份筆記的範例都用它），.NET 10 是 C# 14。專案檔不必另外寫 `<LangVersion>`。
 - **只寫一行就能跑，是 C# 9 的「頂層陳述式」**。C# 9 以前，同樣的 Hello World 要寫成這樣：
 
   ```csharp

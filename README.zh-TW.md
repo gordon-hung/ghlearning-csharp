@@ -74,20 +74,20 @@ Gordon Hung Learning CSharp 101
 
 ## 環境需求
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)（長期支援版本 LTS）。Windows 可在終端機執行：
+- [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)（標準期限支援 STS，支援到 2028 年 11 月 14 日）。Windows 可在終端機執行：
 
   ```
-  winget install Microsoft.DotNet.SDK.10
+  winget install Microsoft.DotNet.SDK.11
   ```
 
 - [Visual Studio Code](https://code.visualstudio.com/) 加上擴充功能 [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
-- 安裝後確認版本（看到 10.0 開頭即可）：
+- 安裝後確認版本（看到 11.0 開頭即可）：
 
   ```
   dotnet --version
   ```
 
-根目錄的 `global.json` 指定使用 .NET 10 SDK（10.0.100 以上的 10.0 版本），電腦同時裝了較新的 SDK 時也會用 .NET 10 執行範例。詳細安裝步驟見[第 1 章](chapters/01-environment/README.zh-TW.md)。
+根目錄的 `global.json` 指定使用 .NET 11 SDK（11.0.100 以上的 11.0 版本），電腦同時裝了其他版本的 SDK 時，也會用 .NET 11 與 C# 15 建置範例。詳細安裝步驟見[第 1 章](chapters/01-environment/README.zh-TW.md)。
 
 ## 如何執行範例
 
@@ -128,7 +128,7 @@ ghlearning-csharp101/
 ├── README.zh-TW.md            本檔：繁體中文版總覽
 ├── AGENTS.md                  給 AI 程式助理的協作說明
 ├── ghlearning-csharp101.slnx  方案檔，包含所有範例專案
-├── global.json                指定 .NET 10 SDK
+├── global.json                指定 .NET 11 SDK
 ├── chapters/
 │   ├── 01-environment/
 │   │   ├── README.md          筆記（英文）
@@ -153,4 +153,4 @@ ghlearning-csharp101/
 - [Microsoft Learn：在 Windows 安裝 .NET](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
 
-所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。第 17 章的 C# 15 片段需要 .NET 11 SDK，沒有放進範例專案，另外用 .NET SDK 11.0.101 編譯執行確認。效能報告用 BenchmarkDotNet 0.15.8 在 .NET 10.0.16 上產生，完整環境見各份報告。
+所有範例程式（包含第 17 章的 C# 15 功能）皆已用 .NET SDK 11.0.101（.NET 11.0.1）實際編譯執行。效能報告在 .NET 11.0.1 上產生，使用 BenchmarkDotNet 0.16.0-preview.2，因為最新的正式版 0.15.8 還不認得 .NET 11；完整環境見各份報告。

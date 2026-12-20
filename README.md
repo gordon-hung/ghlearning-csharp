@@ -74,20 +74,20 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet) (Long Term Support). On Windows, run in a terminal:
+- [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet) (Standard Term Support, supported until November 14, 2028). On Windows, run in a terminal:
 
   ```
-  winget install Microsoft.DotNet.SDK.10
+  winget install Microsoft.DotNet.SDK.11
   ```
 
 - [Visual Studio Code](https://code.visualstudio.com/) with the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
-- Check the version after installing (anything starting with 10.0 is fine):
+- Check the version after installing (anything starting with 11.0 is fine):
 
   ```
   dotnet --version
   ```
 
-The `global.json` at the root pins the .NET 10 SDK (any 10.0 version from 10.0.100 up), so the examples run on .NET 10 even when a newer SDK is also installed. See [Chapter 1](chapters/01-environment/README.md) for detailed setup steps.
+The `global.json` at the root pins the .NET 11 SDK (any 11.0 version from 11.0.100 up), so the examples build with .NET 11 and C# 15 even when other SDKs are also installed. See [Chapter 1](chapters/01-environment/README.md) for detailed setup steps.
 
 ## Running the examples
 
@@ -128,7 +128,7 @@ ghlearning-csharp101/
 ├── README.zh-TW.md            Traditional Chinese version
 ├── AGENTS.md                  notes for AI coding agents
 ├── ghlearning-csharp101.slnx  solution containing every example project
-├── global.json                pins the .NET 10 SDK
+├── global.json                pins the .NET 11 SDK
 ├── chapters/
 │   ├── 01-environment/
 │   │   ├── README.md          note (English)
@@ -153,4 +153,4 @@ ghlearning-csharp101/
 - [Microsoft Learn: Install .NET on Windows](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 
-Every example has been built and run with .NET SDK 10.0.405. The C# 15 snippets in Chapter 17 need the .NET 11 SDK; they are not part of the example projects and were checked separately with .NET SDK 11.0.101. The benchmark reports were produced with BenchmarkDotNet 0.15.8 on .NET 10.0.16; see each report for the full environment.
+Every example, including the C# 15 features in Chapter 17, has been built and run with .NET SDK 11.0.101 (.NET 11.0.1). The benchmark reports were produced on .NET 11.0.1 with BenchmarkDotNet 0.16.0-preview.2, because the latest stable release, 0.15.8, doesn't recognize .NET 11 yet; see each report for the full environment.

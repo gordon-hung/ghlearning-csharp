@@ -2,15 +2,15 @@
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-The last stretch: C# 11 to C# 14 (.NET 7 to .NET 10), plus C# 15, released with .NET 11 in November 2026. The focus in these years is easier strings and collections, more concise class declarations, and extension members.
+The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years is easier strings and collections, more concise class declarations, and extension members.
 
 ### At a glance
 
 - C# 11: raw string literals, list patterns, `required` members, generic math, UTF-8 string literals, `file` types
 - C# 12: primary constructors, collection expressions, default lambda parameters, aliases for any type
 - C# 13: `params` collections, the new `Lock` type, the `\e` escape, `^` in object initializers
-- C# 14 (.NET 10, the version these notes use): extension members, the `field` keyword, null-conditional assignment, `nameof` with unbound generics, modifiers on lambda parameters
-- C# 15 (.NET 11): collection expression arguments, union types, closed hierarchies, extension indexers, labeled `break`/`continue`
+- C# 14 (.NET 10): extension members, the `field` keyword, null-conditional assignment, `nameof` with unbound generics, modifiers on lambda parameters
+- C# 15 (.NET 11, the version these notes use): collection expression arguments, union types, closed hierarchies, extension indexers, labeled `break`/`continue`
 
 ### Concepts
 
@@ -50,7 +50,7 @@ The last stretch: C# 11 to C# 14 (.NET 7 to .NET 10), plus C# 15, released with 
 
 #### C# 14 (November 2025, .NET 10)
 
-The example projects in these notes all use .NET 10, so C# 14 is the default.
+C# 14 is the default language version for .NET 10; the example projects in these notes use .NET 11, so every C# 14 feature is available too.
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
@@ -78,9 +78,30 @@ static class CollectionExtensions
 }
 ```
 
+#### C# 15 (November 2026, .NET 11)
+
+The example projects in these notes all use .NET 11, so C# 15 is the default.
+
+| Feature | In one sentence | Related chapters |
+| --- | --- | --- |
+| Collection expression arguments | `with(...)` as the first element of `[...]` passes a capacity or comparer | [Chapter 7](../07-arrays-and-lists/README.md) |
+| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
+| Closed hierarchies | a `closed` class can only be derived in the same assembly, so `switch` can check that every case is covered | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
+| Extension indexers | declare indexers inside an `extension` block | [Chapter 11](../11-dictionary-and-linq/README.md) |
+| Labeled `break`/`continue` | jump out of, or continue, an outer loop directly | [Chapter 5](../05-loops/README.md) |
+| Others | non-virtual static interface members on older runtimes, memory safety (preview) | |
+
+The first five are all in the example code below:
+
+- **Collection expression arguments**: `[with(capacity: words.Length * 2), .. words]` passes the arguments inside `with(...)` to the collection's constructor, so `names` has a capacity of 6; given a case-insensitive comparer, the `HashSet` counts `"Hello"`, `"HELLO"` and `"hello"` as just 1 item.
+- **Union types**: `union Pet(Cat, Dog, Bird);` declares that a `Pet` is always one of these three. Once the `switch` lists all three cases it needs no `_`; leave one out and the compiler warns you.
+- **Closed hierarchies**: subclasses of `closed record class GateState` can only be written in the same assembly, so the compiler knows every possible subclass and a `switch` that lists `Closed` and `Open` is complete.
+- **Extension indexers**: declaring `this[int index]` inside an `extension(IEnumerable<int> sequence)` block lets any `IEnumerable<int>` use `sequence[2]`.
+- **Labeled `break`/`continue`**: put `outer:` before the outer loop and `break outer;` in the inner loop leaves both loops at once. Without a label, `break` and `continue` still only affect the innermost loop.
+
 ### Example code
 
-The example is split by version and covers C# 11 to C# 14. C# 15 needs the .NET 11 SDK, so it isn't in this example project; it's covered in the next section.
+The example is split by version and covers C# 11 to C# 15.
 
 ```csharp
 using System.Numerics;
@@ -168,6 +189,39 @@ Console.WriteLine($"nameof(List<>) = {nameof(List<>)}");   // 不用再寫 List<
 TryParse<int> parse = (text, out result) => int.TryParse(text, out result);   // 參數不寫型別也能加 out
 Console.WriteLine($"Lambda 參數修飾詞：{(parse("42", out int n) ? n : -1)}");
 
+// ===== C# 15：集合運算式引數、聯集型別、封閉階層、擴充索引器、標籤 break／continue =====
+Console.WriteLine("\n== C# 15 ==");
+string[] words = ["one", "two", "three"];
+List<string> names = [with(capacity: words.Length * 2), .. words];          // with(...) 把容量傳給建構函式
+HashSet<string> set = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO", "hello"];
+Console.WriteLine($"集合運算式引數：names 容量 {names.Capacity}，忽略大小寫的 set 只有 {set.Count} 個");
+
+Pet pet = new Dog("Rex");                                   // 聯集型別：值只會是 Cat、Dog、Bird 之一
+string petName = pet switch
+{
+    Dog d => d.Name,
+    Cat c => c.Name,
+    Bird b => b.Name,                                       // 三種都列出來就不需要 _
+};
+Console.WriteLine($"聯集型別：{petName}");
+
+Console.WriteLine($"封閉階層：{DescribeGate(new Open(50))}、{DescribeGate(new Closed())}");
+
+IEnumerable<int> sequence = Enumerable.Range(1, 10);
+Console.WriteLine($"擴充索引器：sequence[2] = {sequence[2]}");
+
+outer: for (int i = 1; i <= 9; i++)                         // 標籤 break：直接跳出外層迴圈
+{
+    for (int j = 1; j <= 9; j++)
+    {
+        if (i * j > 20)
+        {
+            Console.WriteLine($"標籤 break：第一個大於 20 的乘積是 {i} x {j} = {i * j}");
+            break outer;
+        }
+    }
+}
+
 // ---- 區域函式 ----
 T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數學
 {
@@ -180,6 +234,12 @@ T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數�
 }
 
 int Total(params List<int> values) => values.Sum();        // C# 13：params 搭配 List<int>
+
+string DescribeGate(GateState state) => state switch        // C# 15：封閉階層讓 switch 能檢查是否列齊
+{
+    Closed => "關閉",
+    Open(var percent) => $"開啟 {percent}%",
+};
 
 // ---- 型別定義 ----
 class Member
@@ -241,6 +301,23 @@ class Profile
 }
 
 delegate bool TryParse<T>(string text, out T result);
+
+record class Cat(string Name);                             // C# 15：聯集型別的成員
+record class Dog(string Name);
+record class Bird(string Name);
+union Pet(Cat, Dog, Bird);
+
+closed record class GateState;                             // C# 15：封閉階層，只能在同一個組件裡衍生
+record class Closed : GateState;
+record class Open(float Percent) : GateState;
+
+static class SequenceIndexer
+{
+    extension(IEnumerable<int> sequence)                   // C# 15：擴充索引器
+    {
+        public int this[int index] => sequence.ElementAt(index);
+    }
+}
 ```
 
 Some outputs worth a look:
@@ -249,100 +326,11 @@ Some outputs worth a look:
 - C# 12 section: `[.. first, .. second, 5]` gives 1, 2, 3, 4, 5.
 - C# 13 section: the initializer `[^1] = 1, [^2] = 2, [^3] = 3` fills from the end and prints 3, 2, 1.
 - C# 14 section: setting 120 is rejected by `set`, so the score stays 85; while `profile` is null the assignment line doesn't run at all.
-
-### C# 15 (November 2026, .NET 11)
-
-C# 15 is the default language version for .NET 11 SDK projects that target `net11.0`. The example projects in these notes stay on .NET 10 (the Long Term Support release), so the snippets below **are not part of the example projects**; they were compiled and run separately with the .NET 11 SDK.
-
-| Feature | In one sentence | Related chapters |
-| --- | --- | --- |
-| Collection expression arguments | `with(...)` as the first element of `[...]` passes a capacity or comparer | [Chapter 7](../07-arrays-and-lists/README.md) |
-| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
-| Closed hierarchies | a `closed` class can only be derived in the same assembly, so `switch` can check that every case is covered | [Chapter 10](../10-inheritance-and-interfaces/README.md) |
-| Extension indexers | declare indexers inside an `extension` block | [Chapter 11](../11-dictionary-and-linq/README.md) |
-| Labeled `break`/`continue` | jump out of, or continue, an outer loop directly | [Chapter 5](../05-loops/README.md) |
-| Others | non-virtual static interface members on older runtimes, memory safety (preview) | |
-
-**Collection expression arguments**:
-
-```csharp
-string[] values = ["one", "two", "three"];
-List<string> names = [with(capacity: values.Length * 2), .. values];
-HashSet<string> set = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO", "hello"];
-// set has only 1 element: ignoring case, the three strings are equal
-```
-
-**Union types**:
-
-```csharp
-Pet pet = new Dog("Rex");
-string petName = pet switch
-{
-    Dog d => d.Name,
-    Cat c => c.Name,
-    Bird b => b.Name,
-};
-
-// type declarations go after the top-level statements
-public record class Cat(string Name);
-public record class Dog(string Name);
-public record class Bird(string Name);
-public union Pet(Cat, Dog, Bird);
-```
-
-Once the `switch` lists all three cases it needs no `_`; leave one out and the compiler warns you.
-
-**Closed hierarchies**:
-
-```csharp
-string Describe(GateState state) => state switch
-{
-    Closed => "關閉",
-    Open(var percent) => $"開啟 {percent}%",
-};
-Console.WriteLine(Describe(new Open(50)));   // 開啟 50%
-
-public closed record class GateState;
-public record class Closed : GateState;
-public record class Open(float Percent) : GateState;
-```
-
-**Extension indexers**:
-
-```csharp
-IEnumerable<int> numbers = Enumerable.Range(1, 10);
-Console.WriteLine(numbers[2]);   // 3
-
-public static class SequenceIndexer
-{
-    extension(IEnumerable<int> sequence)
-    {
-        public int this[int index] => sequence.ElementAt(index);
-    }
-}
-```
-
-**Labeled `break`/`continue`**:
-
-```csharp
-outer: for (int i = 1; i <= 9; i++)
-{
-    for (int j = 1; j <= 9; j++)
-    {
-        if (i * j > 20)
-        {
-            Console.WriteLine($"第一個大於 20 的乘積：{i} x {j} = {i * j}");
-            break outer;
-        }
-    }
-}
-```
-
-This prints "第一個大於 20 的乘積：3 x 7 = 21" (the first product greater than 20: 3 x 7 = 21). Without a label, `break` and `continue` still only affect the innermost loop.
+- C# 15 section: `names` has a capacity of 6 and the case-insensitive `set` has only 1 item; the `switch` gets Rex out of the union; `break outer` leaves both loops at 3 x 7 = 21.
 
 ### Common mistakes
 
-- **Using C# 15 syntax in a .NET 10 project**: you get a compile error saying the language version doesn't support it. C# 15 needs the .NET 11 SDK and `net11.0`; the example projects in these notes stay on .NET 10.
+- **Using C# 15 syntax in a .NET 10 project**: you get a compile error saying the language version doesn't support it. C# 15 needs the .NET 11 SDK and `net11.0`. The example projects in these notes already target `net11.0`; check `TargetFramework` when you create a project of your own.
 - **Misaligned indentation in raw strings**: the column of the closing `"""` decides how much indentation is removed, and every content line must be indented at least that far, or it won't compile.
 - **Forgetting a `required` property**: `new Member()` without setting `Name` fails to compile; write `new Member { Name = "小美" }`.
 - **Expecting primary constructor parameters to become properties**: in an ordinary class they don't become public properties (only records do that), so write `public string Owner { get; } = owner;` yourself, as in the example.

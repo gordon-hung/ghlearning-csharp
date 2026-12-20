@@ -20,7 +20,7 @@ BenchmarkDotNet 產生的報告，開頭記錄了量測用的機器、系統版�
 - [SingleThreadBenchmarks 報告](results/SingleThreadBenchmarks-report-github.md)
 - [ConcurrentWriteBenchmarks 報告](results/ConcurrentWriteBenchmarks-report-github.md)
 
-怎麼看：`Mean` 是每次呼叫的平均時間；`Ratio` 是相對於同一組基準（1.00）的倍數；`Allocated` 是每次呼叫配置的記憶體。`Dictionary.Count` 只是讀一個欄位，快到量不出時間，所以報告顯示約 0 ns，那一組的倍數也顯示為 `?`。不同機器的數字會不同，比較倍數比比較絕對時間更有意義。
+怎麼看：`Mean` 是每次呼叫的平均時間；`Ratio` 是相對於同一組基準（1.00）的倍數；`Allocated` 是每次呼叫配置的記憶體。`Dictionary.Count` 只是讀一個欄位，不到 1 ns，所以 `ConcurrentDictionary.Count` 的倍數才會那麼大。不同機器的數字會不同，比較倍數比比較絕對時間更有意義。
 
 ### 執行量測
 

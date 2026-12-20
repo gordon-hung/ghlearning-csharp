@@ -83,6 +83,39 @@ Console.WriteLine($"nameof(List<>) = {nameof(List<>)}");   // 不用再寫 List<
 TryParse<int> parse = (text, out result) => int.TryParse(text, out result);   // 參數不寫型別也能加 out
 Console.WriteLine($"Lambda 參數修飾詞：{(parse("42", out int n) ? n : -1)}");
 
+// ===== C# 15：集合運算式引數、聯集型別、封閉階層、擴充索引器、標籤 break／continue =====
+Console.WriteLine("\n== C# 15 ==");
+string[] words = ["one", "two", "three"];
+List<string> names = [with(capacity: words.Length * 2), .. words];          // with(...) 把容量傳給建構函式
+HashSet<string> set = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO", "hello"];
+Console.WriteLine($"集合運算式引數：names 容量 {names.Capacity}，忽略大小寫的 set 只有 {set.Count} 個");
+
+Pet pet = new Dog("Rex");                                   // 聯集型別：值只會是 Cat、Dog、Bird 之一
+string petName = pet switch
+{
+    Dog d => d.Name,
+    Cat c => c.Name,
+    Bird b => b.Name,                                       // 三種都列出來就不需要 _
+};
+Console.WriteLine($"聯集型別：{petName}");
+
+Console.WriteLine($"封閉階層：{DescribeGate(new Open(50))}、{DescribeGate(new Closed())}");
+
+IEnumerable<int> sequence = Enumerable.Range(1, 10);
+Console.WriteLine($"擴充索引器：sequence[2] = {sequence[2]}");
+
+outer: for (int i = 1; i <= 9; i++)                         // 標籤 break：直接跳出外層迴圈
+{
+    for (int j = 1; j <= 9; j++)
+    {
+        if (i * j > 20)
+        {
+            Console.WriteLine($"標籤 break：第一個大於 20 的乘積是 {i} x {j} = {i * j}");
+            break outer;
+        }
+    }
+}
+
 // ---- 區域函式 ----
 T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數學
 {
@@ -95,6 +128,12 @@ T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數�
 }
 
 int Total(params List<int> values) => values.Sum();        // C# 13：params 搭配 List<int>
+
+string DescribeGate(GateState state) => state switch        // C# 15：封閉階層讓 switch 能檢查是否列齊
+{
+    Closed => "關閉",
+    Open(var percent) => $"開啟 {percent}%",
+};
 
 // ---- 型別定義 ----
 class Member
@@ -156,3 +195,20 @@ class Profile
 }
 
 delegate bool TryParse<T>(string text, out T result);
+
+record class Cat(string Name);                             // C# 15：聯集型別的成員
+record class Dog(string Name);
+record class Bird(string Name);
+union Pet(Cat, Dog, Bird);
+
+closed record class GateState;                             // C# 15：封閉階層，只能在同一個組件裡衍生
+record class Closed : GateState;
+record class Open(float Percent) : GateState;
+
+static class SequenceIndexer
+{
+    extension(IEnumerable<int> sequence)                   // C# 15：擴充索引器
+    {
+        public int this[int index] => sequence.ElementAt(index);
+    }
+}

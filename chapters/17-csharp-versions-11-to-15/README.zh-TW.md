@@ -2,15 +2,15 @@
 
 [English](README.md) ｜ 繁體中文
 
-最後一段：C# 11 到 C# 14（.NET 7 到 .NET 10），以及 2026 年 11 月隨 .NET 11 推出的 C# 15。這段時間的重點是更好寫的字串與集合、更簡潔的類別宣告，以及擴充成員。
+最後一段：C# 11 到 C# 15（.NET 7 到 .NET 11）。這段時間的重點是更好寫的字串與集合、更簡潔的類別宣告，以及擴充成員。
 
 ### 重點摘要
 
 - C# 11：原始字串常值、清單模式、`required` 成員、泛型數學、UTF-8 字串常值、`file` 型別
 - C# 12：主要建構函式、集合運算式、Lambda 參數預設值、任何型別都能取別名
 - C# 13：`params` 集合、新的 `Lock` 型別、`\e` 跳脫字元、物件初始設定式裡的 `^`
-- C# 14（.NET 10，這份筆記使用的版本）：擴充成員、`field` 關鍵字、null 條件式指派、`nameof` 未繫結泛型、Lambda 參數修飾詞
-- C# 15（.NET 11）：集合運算式引數、聯集型別、封閉階層、擴充索引器、標籤 `break`／`continue`
+- C# 14（.NET 10）：擴充成員、`field` 關鍵字、null 條件式指派、`nameof` 未繫結泛型、Lambda 參數修飾詞
+- C# 15（.NET 11，這份筆記使用的版本）：集合運算式引數、聯集型別、封閉階層、擴充索引器、標籤 `break`／`continue`
 
 ### 觀念講解
 
@@ -50,7 +50,7 @@
 
 #### C# 14（2025 年 11 月，.NET 10）
 
-這份筆記的範例專案都使用 .NET 10，所以預設就是 C# 14。
+C# 14 是 .NET 10 的預設語言版本；這份筆記的範例專案使用 .NET 11，C# 14 的功能當然也都能用。
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
@@ -78,9 +78,30 @@ static class CollectionExtensions
 }
 ```
 
+#### C# 15（2026 年 11 月，.NET 11）
+
+這份筆記的範例專案都使用 .NET 11，所以預設就是 C# 15。
+
+| 功能 | 一句話說明 | 相關章節 |
+| --- | --- | --- |
+| 集合運算式引數 | 在 `[...]` 第一個位置用 `with(...)` 傳入容量、比較子 | [第 7 章](../07-arrays-and-lists/README.zh-TW.md) |
+| 聯集型別 | `union Pet(Cat, Dog, Bird);`：值只會是這幾種之一 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
+| 封閉階層 | `closed` 類別只能在同一個組件裡被繼承，`switch` 能檢查是否列完 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
+| 擴充索引器 | 在 `extension` 區塊裡宣告索引子 | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
+| 標籤 `break`／`continue` | 直接跳出或繼續外層迴圈 | [第 5 章](../05-loops/README.zh-TW.md) |
+| 其他 | 舊執行階段上的非虛擬靜態介面成員、記憶體安全（預覽功能） | |
+
+前五項都在下面的範例程式裡：
+
+- **集合運算式引數**：`[with(capacity: words.Length * 2), .. words]` 把 `with(...)` 裡的引數交給集合的建構函式，所以 `names` 的容量是 6；`HashSet` 傳入忽略大小寫的比較子後，`"Hello"`、`"HELLO"`、`"hello"` 只算 1 個。
+- **聯集型別**：`union Pet(Cat, Dog, Bird);` 宣告 `Pet` 的值只會是這三種之一。`switch` 列完三種情況後不需要 `_`，少列一種編譯器會提醒。
+- **封閉階層**：`closed record class GateState` 的子類別只能寫在同一個組件裡，編譯器知道所有可能的子類別，所以 `switch` 列完 `Closed` 和 `Open` 就夠了。
+- **擴充索引器**：在 `extension(IEnumerable<int> sequence)` 區塊裡宣告 `this[int index]`，任何 `IEnumerable<int>` 都能用 `sequence[2]` 取值。
+- **標籤 `break`／`continue`**：在外層迴圈前加上 `outer:`，內層的 `break outer;` 就直接跳出兩層。沒有標籤時，`break` 和 `continue` 仍然只作用在最內層。
+
 ### 範例程式
 
-範例依版本分段，涵蓋 C# 11 到 C# 14。C# 15 需要 .NET 11 SDK，不在這個範例專案裡，放在下一節說明。
+範例依版本分段，涵蓋 C# 11 到 C# 15。
 
 ```csharp
 using System.Numerics;
@@ -168,6 +189,39 @@ Console.WriteLine($"nameof(List<>) = {nameof(List<>)}");   // 不用再寫 List<
 TryParse<int> parse = (text, out result) => int.TryParse(text, out result);   // 參數不寫型別也能加 out
 Console.WriteLine($"Lambda 參數修飾詞：{(parse("42", out int n) ? n : -1)}");
 
+// ===== C# 15：集合運算式引數、聯集型別、封閉階層、擴充索引器、標籤 break／continue =====
+Console.WriteLine("\n== C# 15 ==");
+string[] words = ["one", "two", "three"];
+List<string> names = [with(capacity: words.Length * 2), .. words];          // with(...) 把容量傳給建構函式
+HashSet<string> set = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO", "hello"];
+Console.WriteLine($"集合運算式引數：names 容量 {names.Capacity}，忽略大小寫的 set 只有 {set.Count} 個");
+
+Pet pet = new Dog("Rex");                                   // 聯集型別：值只會是 Cat、Dog、Bird 之一
+string petName = pet switch
+{
+    Dog d => d.Name,
+    Cat c => c.Name,
+    Bird b => b.Name,                                       // 三種都列出來就不需要 _
+};
+Console.WriteLine($"聯集型別：{petName}");
+
+Console.WriteLine($"封閉階層：{DescribeGate(new Open(50))}、{DescribeGate(new Closed())}");
+
+IEnumerable<int> sequence = Enumerable.Range(1, 10);
+Console.WriteLine($"擴充索引器：sequence[2] = {sequence[2]}");
+
+outer: for (int i = 1; i <= 9; i++)                         // 標籤 break：直接跳出外層迴圈
+{
+    for (int j = 1; j <= 9; j++)
+    {
+        if (i * j > 20)
+        {
+            Console.WriteLine($"標籤 break：第一個大於 20 的乘積是 {i} x {j} = {i * j}");
+            break outer;
+        }
+    }
+}
+
 // ---- 區域函式 ----
 T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數學
 {
@@ -180,6 +234,12 @@ T Sum<T>(T[] values) where T : INumber<T>                  // C# 11：泛型數�
 }
 
 int Total(params List<int> values) => values.Sum();        // C# 13：params 搭配 List<int>
+
+string DescribeGate(GateState state) => state switch        // C# 15：封閉階層讓 switch 能檢查是否列齊
+{
+    Closed => "關閉",
+    Open(var percent) => $"開啟 {percent}%",
+};
 
 // ---- 型別定義 ----
 class Member
@@ -241,6 +301,23 @@ class Profile
 }
 
 delegate bool TryParse<T>(string text, out T result);
+
+record class Cat(string Name);                             // C# 15：聯集型別的成員
+record class Dog(string Name);
+record class Bird(string Name);
+union Pet(Cat, Dog, Bird);
+
+closed record class GateState;                             // C# 15：封閉階層，只能在同一個組件裡衍生
+record class Closed : GateState;
+record class Open(float Percent) : GateState;
+
+static class SequenceIndexer
+{
+    extension(IEnumerable<int> sequence)                   // C# 15：擴充索引器
+    {
+        public int this[int index] => sequence.ElementAt(index);
+    }
+}
 ```
 
 幾個值得看的輸出：
@@ -249,100 +326,11 @@ delegate bool TryParse<T>(string text, out T result);
 - C# 12 段落：`[.. first, .. second, 5]` 得到 1, 2, 3, 4, 5。
 - C# 13 段落：初始設定式 `[^1] = 1, [^2] = 2, [^3] = 3` 從尾端填入，印出 3, 2, 1。
 - C# 14 段落：設定 120 分被 `set` 擋下，分數維持 85；`profile` 是 null 時那行指派完全不會執行。
-
-### C# 15（2026 年 11 月，.NET 11）
-
-C# 15 是 .NET 11 SDK 中以 `net11.0` 為目標時的預設語言版本。這份筆記的範例專案鎖定 .NET 10（長期支援版本），所以下面的片段**沒有放進範例專案**；它們已用 .NET 11 SDK 另外編譯執行確認。
-
-| 功能 | 一句話說明 | 相關章節 |
-| --- | --- | --- |
-| 集合運算式引數 | 在 `[...]` 第一個位置用 `with(...)` 傳入容量、比較子 | [第 7 章](../07-arrays-and-lists/README.zh-TW.md) |
-| 聯集型別 | `union Pet(Cat, Dog, Bird);`：值只會是這幾種之一 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
-| 封閉階層 | `closed` 類別只能在同一個組件裡被繼承，`switch` 能檢查是否列完 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
-| 擴充索引器 | 在 `extension` 區塊裡宣告索引子 | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md) |
-| 標籤 `break`／`continue` | 直接跳出或繼續外層迴圈 | [第 5 章](../05-loops/README.zh-TW.md) |
-| 其他 | 舊執行階段上的非虛擬靜態介面成員、記憶體安全（預覽功能） | |
-
-**集合運算式引數**：
-
-```csharp
-string[] values = ["one", "two", "three"];
-List<string> names = [with(capacity: values.Length * 2), .. values];
-HashSet<string> set = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO", "hello"];
-// set 只有 1 個元素：忽略大小寫後三個字串都相同
-```
-
-**聯集型別**：
-
-```csharp
-Pet pet = new Dog("Rex");
-string petName = pet switch
-{
-    Dog d => d.Name,
-    Cat c => c.Name,
-    Bird b => b.Name,
-};
-
-// 型別宣告放在頂層陳述式後面
-public record class Cat(string Name);
-public record class Dog(string Name);
-public record class Bird(string Name);
-public union Pet(Cat, Dog, Bird);
-```
-
-`switch` 列完三種情況後不需要 `_`，少列一種編譯器會提醒。
-
-**封閉階層**：
-
-```csharp
-string Describe(GateState state) => state switch
-{
-    Closed => "關閉",
-    Open(var percent) => $"開啟 {percent}%",
-};
-Console.WriteLine(Describe(new Open(50)));   // 開啟 50%
-
-public closed record class GateState;
-public record class Closed : GateState;
-public record class Open(float Percent) : GateState;
-```
-
-**擴充索引器**：
-
-```csharp
-IEnumerable<int> numbers = Enumerable.Range(1, 10);
-Console.WriteLine(numbers[2]);   // 3
-
-public static class SequenceIndexer
-{
-    extension(IEnumerable<int> sequence)
-    {
-        public int this[int index] => sequence.ElementAt(index);
-    }
-}
-```
-
-**標籤 `break`／`continue`**：
-
-```csharp
-outer: for (int i = 1; i <= 9; i++)
-{
-    for (int j = 1; j <= 9; j++)
-    {
-        if (i * j > 20)
-        {
-            Console.WriteLine($"第一個大於 20 的乘積：{i} x {j} = {i * j}");
-            break outer;
-        }
-    }
-}
-```
-
-印出「第一個大於 20 的乘積：3 x 7 = 21」。沒有標籤時，`break` 和 `continue` 仍然只作用在最內層。
+- C# 15 段落：`names` 容量 6、忽略大小寫的 `set` 只有 1 個；`switch` 從聯集型別取出 Rex；`break outer` 在 3 x 7 = 21 時直接跳出兩層迴圈。
 
 ### 常見錯誤
 
-- **在 .NET 10 專案裡用 C# 15 語法**：會出現語言版本不支援的編譯錯誤。C# 15 需要 .NET 11 SDK 與 `net11.0`；這份筆記的範例專案維持 .NET 10。
+- **在 .NET 10 專案裡用 C# 15 語法**：會出現語言版本不支援的編譯錯誤。C# 15 需要 .NET 11 SDK 與 `net11.0`。這份筆記的範例專案都已經是 `net11.0`，自己另外建立專案時要確認 `TargetFramework`。
 - **原始字串的縮排對不齊**：結尾 `"""` 所在的欄位決定要去掉多少縮排，內容每一行都至少要縮排到那個位置，否則編譯錯誤。
 - **忘了給 `required` 屬性**：`new Member()` 沒有設定 `Name` 會編譯失敗，必須寫成 `new Member { Name = "小美" }`。
 - **以為主要建構函式的參數會自動變成屬性**：一般 class 的主要建構函式參數不會變成公開屬性（record 才會），要像範例一樣自己寫 `public string Owner { get; } = owner;`。

@@ -13,12 +13,12 @@ README.md                  總覽（英文，主要版本）
 README.zh-TW.md            總覽（繁體中文）
 AGENTS.md                  本檔
 ghlearning-csharp101.slnx  方案檔，串起所有範例專案
-global.json                指定 .NET 10 SDK（rollForward: latestFeature）
+global.json                指定 .NET 11 SDK（rollForward: latestFeature）
 chapters/NN-topic/         每章一個資料夾
   README.md                筆記（英文）
   README.zh-TW.md          筆記（繁體中文）
   Program.cs               範例程式（top-level statements）
-  NN-topic.csproj          主控台專案，net10.0
+  NN-topic.csproj          主控台專案，net11.0
 advanced/NN-topic/         進階篇，每篇一個資料夾，檔案結構與 chapters/ 相同
 benchmarks/NN-xxx-benchmarks/  進階篇第 NN 篇的 BenchmarkDotNet 專案
   README.md / README.zh-TW.md  量測項目與執行方式
@@ -26,7 +26,7 @@ benchmarks/NN-xxx-benchmarks/  進階篇第 NN 篇的 BenchmarkDotNet 專案
   results/                 BenchmarkDotNet 產生的 *-report-github.md
 ```
 
-方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 、`advanced/NN-topic/NN-topic.csproj` 與 `benchmarks/NN-xxx-benchmarks/NN-xxx-benchmarks.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
+方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj`、`advanced/NN-topic/NN-topic.csproj` 與 `benchmarks/NN-xxx-benchmarks/NN-xxx-benchmarks.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
 
 ## 筆記寫法
 
@@ -41,12 +41,12 @@ benchmarks/NN-xxx-benchmarks/  進階篇第 NN 篇的 BenchmarkDotNet 專案
 ## 範例程式慣例
 
 - **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `07-arrays-and-lists/07-arrays-and-lists.csproj`。
-- **框架**：`net10.0`（.NET 10 LTS），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。唯一的例外是 `benchmarks/` 的專案，多一個 `BenchmarkDotNet` 的 `PackageReference`。
+- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。唯一的例外是 `benchmarks/` 的專案，多一個 `BenchmarkDotNet` 的 `PackageReference`。目前用 `0.16.0-preview.2`，因為正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；有支援 .NET 11 的正式版後再換回正式版並重跑量測。
 - **效能數據**：筆記裡的效能比較一律引用 `benchmarks/` 的 BenchmarkDotNet 報告，不寫手動用 `Stopwatch` 量的數字。量測專案放在 `benchmarks/` 而不是 `advanced/NN-topic/` 底下，以免被範例專案的 `.csproj` 一起編譯。改了量測程式要用 `dotnet run -c Release` 重跑，把 `BenchmarkDotNet.Artifacts/results/*-report-github.md`（已被 Git 忽略）複製到 `results/`，再同步更新筆記裡引用的數字。
 - **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
 - **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處。
 - **筆記裡的其他程式片段**（例如「C# 版本小知識」裡的片段）也必須能編譯：優先取自某一章的 `Program.cs`，否則另外建暫存專案編譯確認後再寫進筆記。
-- **C# 15 以後的語法**：範例專案鎖定 .NET 10（C# 14），不要為了新語法改 `TargetFramework` 或 `global.json`。較新版本的功能只寫在筆記裡，標明需要的 SDK，並用對應 SDK 在 repo 外的暫存專案驗證。
+- **.NET 與 C# 版本**：所有專案（chapters、advanced、benchmarks）一律使用同一個 .NET 版本，目前是 .NET 11（C# 15），C# 15 的功能直接寫進範例程式。要升級到新的 .NET 時，一次更新 `global.json`、所有 `.csproj` 的 `TargetFramework`、重跑 `benchmarks/` 並更新 `results/` 與筆記裡引用的數字，再把筆記與 README 裡提到版本的地方一起改掉。還沒正式發行的語言功能（預覽版）不要放進範例專案，只寫在筆記裡、標明需要的 SDK，並在 repo 外的暫存專案驗證。
 
 ## 建置與驗證
 

@@ -2,30 +2,30 @@
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-The goal is simple: get your own computer to run a Hello World you wrote yourself, using .NET 10.
+The goal is simple: get your own computer to run a Hello World you wrote yourself, using .NET 11.
 
 ### At a glance
 
 - How .NET, the SDK and C# relate to each other
-- Installing the .NET 10 SDK and Visual Studio Code, and checking the version from the command line
+- Installing the .NET 11 SDK and Visual Studio Code, and checking the version from the command line
 - Creating and running a console app, then changing the text it prints
 
 ### Concepts
 
 **What are C#, .NET and the SDK?** Think of cooking: C# is the language the recipe is written in; .NET is the whole kitchen (stove, pots, fridge); the SDK is the complete "kitchen + toolbox" package. People who write programs install the SDK.
 
-**Which version:** these notes use **.NET 10**, the current Long Term Support (LTS) release. It shipped on November 11, 2025 and is supported until November 14, 2028. .NET 11, released in November 2026, is a Standard Term Support (STS) release. Sticking with LTS keeps the resources you find later and the versions you meet at work more stable. ([.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core))
+**Which version:** these notes use **.NET 11**, released on November 10, 2026. It is a Standard Term Support (STS) release; STS releases are now supported for two years, so .NET 11 is supported until November 14, 2028, the same date as .NET 10, the current Long Term Support (LTS) release. Using .NET 11 means every example can use the newest language version, C# 15. If your workplace standardizes on LTS, the examples up to C# 14 also run on .NET 10. ([.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core))
 
 ### Installation
 
-1. **Windows**: open "Terminal" and run the command below to install the .NET 10 SDK. You can also download the installer from the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet).
+1. **Windows**: open "Terminal" and run the command below to install the .NET 11 SDK. You can also download the installer from the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet).
 
    ```
-   winget install Microsoft.DotNet.SDK.10
+   winget install Microsoft.DotNet.SDK.11
    ```
-2. **macOS**: on the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet), choose .NET 10.0 and download the SDK installer for your chip (Arm64 or x64).
+2. **macOS**: on the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet), choose .NET 11.0 and download the SDK installer for your chip (Arm64 or x64).
 3. Install [Visual Studio Code](https://code.visualstudio.com/), then install [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) from the extension marketplace. If the computer has no .NET yet, C# Dev Kit can install it for you.
-4. Reopen the terminal and confirm the install (anything starting with 10.0 is fine):
+4. Reopen the terminal and confirm the install (anything starting with 11.0 is fine):
 
    ```
    dotnet --version
@@ -55,7 +55,7 @@ Three points: `Console.WriteLine` means "print one line on the screen"; text mus
 
 ### C# version notes
 
-- **The language version follows .NET**: every .NET version has a default C# version. .NET 10 defaults to C# 14 (used by every example in these notes), and .NET 11 to C# 15. The project file doesn't need a `<LangVersion>` setting.
+- **The language version follows .NET**: every .NET version has a default C# version. .NET 11 defaults to C# 15 (used by every example in these notes), and .NET 10 to C# 14. The project file doesn't need a `<LangVersion>` setting.
 - **A one-line program works thanks to C# 9 "top-level statements"**. Before C# 9, the same Hello World looked like this:
 
   ```csharp

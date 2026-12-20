@@ -73,7 +73,7 @@ Console.WriteLine();
   }
   ```
 
-  這段需要 .NET 11 SDK（C# 15）才能編譯，這份筆記的範例專案使用 .NET 10，所以沒有放進範例程式。說明見 [第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)。
+  這段需要 C# 15（.NET 11 SDK），這份筆記的範例專案就是用它。同樣的程式碼在[第 17 章](../17-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落可以實際執行。
 
 ### 常見錯誤
 

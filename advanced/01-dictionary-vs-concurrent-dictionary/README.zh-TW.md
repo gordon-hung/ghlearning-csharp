@@ -43,7 +43,7 @@
 | `AddOrUpdate(key, addValue, updateFactory)` | 沒有就加入，有就用目前的值算出新值 |
 
 - **列舉不會丟例外，但不是快照**：`foreach` 的同時別人（甚至自己）在新增、刪除都不會出錯，但走訪過程中可能看到、也可能看不到這些變化。需要固定不變的一份資料，就用 `ToArray()`。
-- **`Count`、`Keys`、`Values`、`ToArray` 很貴**：它們要得到一致的結果，必須一次鎖住所有分段，等於讓所有寫入暫停。在迴圈或熱門路徑上反覆呼叫，會拖慢整個程式。量測結果：讀一次 `Count` 約 216 ns，`IsEmpty` 只要約 1.5 ns。
+- **`Count`、`Keys`、`Values`、`ToArray` 很貴**：它們要得到一致的結果，必須一次鎖住所有分段，等於讓所有寫入暫停。在迴圈或熱門路徑上反覆呼叫，會拖慢整個程式。量測結果：讀一次 `Count` 約 231 ns，`IsEmpty` 只要約 2.4 ns。
 
 #### 「先檢查再動作」的競態
 
@@ -71,17 +71,17 @@ string value = lazy.GetOrAdd("config", _ => new Lazy<string>(CreateExpensive)).V
 
 #### 用 BenchmarkDotNet 量測的結果
 
-下面的數字出自 [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態量測的報告：[單執行緒報告](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入報告](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md)。量測用的機器與 .NET 版本記錄在報告開頭；換一台機器絕對時間會不同，重點看倍數。
+下面的數字出自 [`benchmarks/01-dictionary-benchmarks`](../../benchmarks/01-dictionary-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[單執行緒報告](../../benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入報告](../../benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md)。量測用的機器與 .NET 版本記錄在報告開頭；換一台機器絕對時間會不同，重點看倍數。
 
 | 操作 | `Dictionary` | `ConcurrentDictionary` | 說明 |
 | --- | --- | --- | --- |
-| 新增 1,000 筆 | 7.18 μs，配置 73,168 B | 38.29 μs（5.33 倍），配置 149,096 B | 寫入要上鎖，每筆資料也多配置記憶體 |
-| 查詢 1,000 次（`TryGetValue`） | 1.70 μs | 1.29 μs（0.76 倍） | 讀取不上鎖，查詢並不比較慢；`FrozenDictionary` 只要 0.54 μs（0.32 倍） |
-| 讀一次 `Count` | 約 0 ns（只是讀一個欄位，量不出時間） | 216 ns | 要鎖住所有分段；`IsEmpty` 只要 1.5 ns |
-| `ToArray` | 0.79 μs | 1.25 μs（1.58 倍） | 同樣要鎖住所有分段 |
-| 4 條執行緒同時累加（每次） | 47.6 ns（`Dictionary` + `lock`） | 39.2 ns（`AddOrUpdate`，0.83 倍） | 多條執行緒寫入時，分段鎖比一把大鎖更有效率 |
+| 新增 1,000 筆 | 7.11 μs，配置 73,168 B | 38.06 μs（5.37 倍），配置 149,096 B | 寫入要上鎖，每筆資料也多配置記憶體 |
+| 查詢 1,000 次（`TryGetValue`） | 1.64 μs | 1.29 μs（0.79 倍） | 讀取不上鎖，查詢並不比較慢；`FrozenDictionary` 只要 0.53 μs（0.32 倍） |
+| 讀一次 `Count` | 0.97 ns（只是讀一個欄位） | 230.6 ns（237 倍） | 要鎖住所有分段；`IsEmpty` 只要 2.4 ns |
+| `ToArray` | 0.86 μs | 1.30 μs（1.52 倍） | 同樣要鎖住所有分段 |
+| 4 條執行緒同時累加（每次） | 70.7 ns（`Dictionary` + `lock`） | 41.4 ns（`AddOrUpdate`，0.59 倍） | 多條執行緒寫入時，分段鎖比一把大鎖更有效率 |
 
-所以 `Dictionary` 在單執行緒的優勢主要在寫入：快 5 倍多、配置的記憶體少一半。單純查詢時兩者差不多，這份報告裡 `ConcurrentDictionary` 甚至略快；建好後只讀的資料，`FrozenDictionary` 又快了 3 倍。
+所以 `Dictionary` 在單執行緒的優勢主要在寫入：快 5 倍多、配置的記憶體少一半。單純查詢時兩者差不多，這份報告裡 `ConcurrentDictionary` 甚至略快；建好後只讀的資料，`FrozenDictionary` 又快了 2～3 倍。多執行緒寫入的數字受競爭程度影響很大，每次量測會有落差，但 `AddOrUpdate` 都比 `Dictionary` 加 `lock` 快。
 
 #### 怎麼選
 

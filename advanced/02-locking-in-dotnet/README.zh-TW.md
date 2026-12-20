@@ -60,7 +60,7 @@ using (newGate.EnterScope())                  // lock (newGate) 展開後就是�
 }
 ```
 
-- **比 `Monitor` 輕量**：`Monitor` 可以鎖任何物件，所以要靠物件標頭和額外的同步區塊（sync block）記錄鎖的狀態；`Lock` 是專用的型別，狀態直接存在自己身上。實際速度差多少要看情況：下方 BenchmarkDotNet 的量測中，沒有競爭時 `Lock` 快約 8%，4 條執行緒激烈競爭時反而比較慢。最大的好處其實是下一點。
+- **比 `Monitor` 輕量**：`Monitor` 可以鎖任何物件，所以要靠物件標頭和額外的同步區塊（sync block）記錄鎖的狀態；`Lock` 是專用的型別，狀態直接存在自己身上。實際速度差多少要看情況：下方 BenchmarkDotNet 的量測中，沒有競爭時 `Lock` 快約 10%，4 條執行緒激烈競爭時則差不多，而且每次量測落差很大。最大的好處其實是下一點。
 - **意圖清楚**：看到欄位型別是 `Lock`，就知道它只用來當鎖；也不會有人不小心拿它去做別的事。
 - **和 `Monitor` 一樣綁定執行緒、可重入**：別的執行緒呼叫 `Exit` 也會丟出 `SynchronizationLockException`；`IsHeldByCurrentThread` 可以查目前執行緒有沒有持有它。
 - **一樣不能 `await`**：`lock (newGate)` 裡寫 `await` 同樣是 CS1996；自己寫 `using (newGate.EnterScope())` 再 `await` 也不行，因為 `Lock.Scope` 是 `ref struct`，不能跨越 `await`（CS4007）。
@@ -109,15 +109,15 @@ finally
 
 #### 用 BenchmarkDotNet 量測的結果
 
-下面的數字出自 [`benchmarks/02-locking-benchmarks`](../../benchmarks/02-locking-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態量測的報告：[沒有競爭](../../benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[4 條執行緒競爭](../../benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md)。每格是進出臨界區一次的平均時間，括號裡是相對於 `lock (object)` 的倍數；量測用的機器與 .NET 版本記錄在報告開頭。
+下面的數字出自 [`benchmarks/02-locking-benchmarks`](../../benchmarks/02-locking-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[沒有競爭](../../benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[4 條執行緒競爭](../../benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md)。每格是進出臨界區一次的平均時間，括號裡是相對於 `lock (object)` 的倍數；量測用的機器與 .NET 版本記錄在報告開頭。
 
 | | `lock (object)` | `lock (Lock)` | `SemaphoreSlim.Wait` | `await SemaphoreSlim.WaitAsync()` |
 | --- | --- | --- | --- | --- |
-| 沒有競爭 | 14.65 ns | 13.42 ns（0.92 倍） | 32.25 ns（2.20 倍） | 38.32 ns（2.62 倍），每次配置 72 B |
-| 4 條執行緒競爭 | 41.08 ns | 68.03 ns（1.66 倍） | 57.45 ns（1.40 倍） | 399.57 ns（9.75 倍），每次配置 88 B |
+| 沒有競爭 | 16.27 ns | 14.58 ns（0.90 倍） | 34.23 ns（2.10 倍） | 46.77 ns（2.87 倍），每次配置 72 B |
+| 4 條執行緒競爭 | 70.31 ns | 68.76 ns（0.98 倍） | 63.31 ns（0.90 倍） | 392.15 ns（5.58 倍），每次配置 83 B |
 
-- 沒有競爭時，`Lock` 比 `lock (object)` 快約 8%；但在這台機器上 4 條執行緒激烈競爭時，`Lock` 反而慢了約 66%。「輕量」不等於任何情況都比較快。
-- `SemaphoreSlim` 的成本大約是 `lock` 的 2 倍；`WaitAsync` 在競爭時特別貴，換來的是可以 `await`、等待時不佔住執行緒。
+- 沒有競爭時，`Lock` 比 `lock (object)` 快約 10%。有競爭時兩者差不多；不過競爭時的數字每次量測落差很大，同一台機器先前在 .NET 10 上量到的結果是 `Lock` 慢了 1.66 倍。「輕量」不保證任何情況都比較快。
+- 沒有競爭時，`SemaphoreSlim` 的成本大約是 `lock` 的 2 倍；`WaitAsync` 在競爭時特別貴，換來的是可以 `await`、等待時不佔住執行緒。
 - 這些都是奈秒等級的差距。臨界區裡只要做一點實際的工作，鎖本身的成本就不重要了；選擇時優先看「臨界區裡有沒有 `await`」，而不是這張表。
 
 #### 怎麼選
