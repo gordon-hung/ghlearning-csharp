@@ -4,7 +4,7 @@
 
 ## 專案是什麼
 
-「C# 零基礎學習筆記」：17 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。第 1–14 章是基礎觀念與綜合範例，第 15–17 章依 Microsoft Learn〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
+「C# 零基礎學習筆記」：17 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。第 1–14 章是基礎觀念與綜合範例，第 15–17 章依 Microsoft Learn〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進。另有「進階篇」（`advanced/`）收錄基礎之外的主題，例如執行緒安全的集合。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
 
 ## 目錄結構
 
@@ -19,9 +19,10 @@ chapters/NN-topic/         每章一個資料夾
   README.zh-TW.md          筆記（繁體中文）
   Program.cs               範例程式（top-level statements）
   NN-topic.csproj          主控台專案，net10.0
+advanced/NN-topic/         進階篇，每篇一個資料夾，檔案結構與 chapters/ 相同
 ```
 
-方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
+方案檔 `ghlearning-csharp101.slnx` 參照 `chapters/NN-topic/NN-topic.csproj` 與 `advanced/NN-topic/NN-topic.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔與所有 README、AGENTS.md 裡的路徑和連結。
 
 ## 筆記寫法
 
@@ -30,6 +31,7 @@ chapters/NN-topic/         每章一個資料夾
 - **版本功能要兩邊都寫**：第 15–17 章介紹的語言功能如果和第 1–14 章的主題有關，要在那一章的「C# 版本小知識」補上說明並互相連結；反過來，基礎章節提到某個版本的功能，也要在第 15–17 章的表格裡找得到。
 - **用詞**：以「章／Chapter」稱呼各篇。不要出現課程與教學的用語或編排，例如「課」「本課目標」「課堂」「作業」「練習」「考題」「講義」「學生」「老師」「教學提醒」，英文的 lesson、homework、exercise、quiz、exam、student、teacher、handout。範例程式裡的資料（例如 `isStudent`）不受此限。
 - **不放題目**：不要新增練習題、作業、參考解答或挑戰題。
+- **進階篇**：`advanced/` 獨立編號（01、02…），標題用「進階篇 第 N 篇：…」／「Advanced N: …」。結構同各章，但不寫「C# 版本小知識」，改在引言後列出前置章節、在常見錯誤後放「延伸閱讀／Further reading」；導覽列連到前後篇與根目錄 README（第一篇沒有「上一篇」）。相關的基礎章節要在常見錯誤或觀念講解裡連回進階篇。新增一篇時，同步更新方案檔、根目錄兩份 README 的「進階篇」表格與 AGENTS.md。
 
 ## 範例程式慣例
 
@@ -52,7 +54,10 @@ dotnet build ghlearning-csharp101.slnx
 
 ```
 dotnet run --project chapters/NN-topic
+dotnet run --project advanced/NN-topic
 ```
+
+進階篇的多執行緒範例每次執行的數字和例外都可能不同，筆記裡要寫明輸出會隨執行與機器而變。
 
 第 3、4、12、14 章需要從標準輸入餵資料，例如：
 

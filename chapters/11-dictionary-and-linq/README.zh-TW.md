@@ -93,6 +93,7 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **查不存在的鍵**：`stock["西瓜"]` 會丟出 `KeyNotFoundException`。不確定有沒有時，用 `TryGetValue` 或先 `ContainsKey`。
 - **重複 `Add` 同一個鍵**：`stock.Add("蘋果", 1)` 在蘋果已存在時會出錯；用 `stock["蘋果"] = 1` 則是覆蓋。
 - **忘了 LINQ 結果不是 List**：直接 `Console.WriteLine(passed)` 會印出一串型別名稱。用 `string.Join` 或 `.ToList()`。
+- **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[進階篇 第 1 篇：Dictionary 與 ConcurrentDictionary](../../advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
 - **補充：** 入門先掌握上表五種就夠，`GroupBy` 會在第 14 章的記帳本用到。
 
 ### 執行範例

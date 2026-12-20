@@ -93,6 +93,7 @@ Methods such as `Where` and `Select` are themselves "extension methods". C# 14 a
 - **Looking up a missing key**: `stock["西瓜"]` throws `KeyNotFoundException`. When unsure whether a key exists, use `TryGetValue` or check `ContainsKey` first.
 - **Calling `Add` twice with the same key**: `stock.Add("蘋果", 1)` fails when the key already exists; `stock["蘋果"] = 1` overwrites instead.
 - **Forgetting that a LINQ result is not a List**: `Console.WriteLine(passed)` prints a type name. Use `string.Join` or `.ToList()`.
+- **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Advanced 1: Dictionary vs ConcurrentDictionary](../../advanced/01-dictionary-vs-concurrent-dictionary/README.md).
 - **Note:** the five kinds in the table above are enough to start with; `GroupBy` shows up in the Chapter 14 ledger.
 
 ### Run the example

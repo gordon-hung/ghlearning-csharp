@@ -6,7 +6,7 @@ Gordon Hung Learning CSharp 101
 
 ## C# 零基礎學習筆記：給完全新手的 17 章
 
-這份筆記分 17 章，從安裝工具開始，涵蓋 C# 的基礎觀念，一路走到 async/await，再用一個小程式把所有觀念串起來，最後整理 C# 從 1.0 到 15 的版本演進。寫給從沒寫過程式的人。每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記分 17 章，從安裝工具開始，涵蓋 C# 的基礎觀念，一路走到 async/await，再用一個小程式把所有觀念串起來，再整理 C# 從 1.0 到 15 的版本演進，最後另有「進階篇」收錄基礎之外的主題。寫給從沒寫過程式的人。每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
@@ -30,6 +30,14 @@ Gordon Hung Learning CSharp 101
 | 16 | [C# 版本演進（二）：C# 7.0–10](chapters/16-csharp-versions-7-to-10/README.zh-TW.md) |
 | 17 | [C# 版本演進（三）：C# 11–15](chapters/17-csharp-versions-11-to-15/README.zh-TW.md) |
 
+### 進階篇
+
+基礎之外的主題，適合讀完第 1–14 章之後再看。獨立編號，放在 `advanced/` 資料夾。
+
+| 篇 | 主題 |
+| --- | --- |
+| 1 | [Dictionary 與 ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
+
 ## 建議閱讀順序
 
 1. **先能跑，再談概念（第 1 章）**：剛開始最大的門檻是「環境裝不起來」。第 1 章只做一件事：讓螢幕印出自己寫的字。
@@ -38,6 +46,7 @@ Gordon Hung Learning CSharp 101
 4. **集合進階、例外、非同步（第 11–13 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
 5. **綜合範例（第 14 章）**：把前面全部串成一個「記帳本」主控台程式，看各章觀念如何組合。
 6. **C# 版本演進（第 15–17 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及前面各章的寫法來自哪一版。第 1–14 章各有一節「C# 版本小知識」連到這裡。
+7. **進階篇**：建立在基礎之上的主題，例如執行緒安全。熟悉第 1–14 章之後再讀。
 
 ## 每章的結構
 
@@ -86,7 +95,9 @@ dotnet run
 dotnet run --project chapters/05-loops
 ```
 
-一次建置全部 17 個範例（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+進階篇的範例放在 `advanced/` 底下，例如 `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`。
+
+一次建置全部 18 個範例，也就是 17 章加上進階篇（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -111,6 +122,8 @@ ghlearning-csharp101/
     │   └── 01-environment.csproj
     ├── 02-variables-and-types/
     └── …（共 17 章，結構相同）
+└── advanced/
+    └── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
 ```
 
 ## 資料來源

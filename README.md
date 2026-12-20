@@ -6,7 +6,7 @@ English ｜ [繁體中文](README.zh-TW.md)
 
 ## C# from Zero: Learning Notes for Complete Beginners
 
-Seventeen chapters of notes that start from installing the tools, cover the fundamentals of C#, and go all the way to async/await and a small app that ties everything together, followed by a tour of how the language evolved from C# 1.0 to C# 15. They're written for people who have never written a program. Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Seventeen chapters of notes that start from installing the tools, cover the fundamentals of C#, and go all the way to async/await and a small app that ties everything together, followed by a tour of how the language evolved from C# 1.0 to C# 15, plus an Advanced section for topics beyond the basics. They're written for people who have never written a program. Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
@@ -30,6 +30,14 @@ Seventeen chapters of notes that start from installing the tools, cover the fund
 | 16 | [How C# evolved (part 2): C# 7.0–10](chapters/16-csharp-versions-7-to-10/README.md) |
 | 17 | [How C# evolved (part 3): C# 11–15](chapters/17-csharp-versions-11-to-15/README.md) |
 
+### Advanced
+
+Topics that go past the basics, for after Chapters 1–14. Numbered separately, in the `advanced/` folder.
+
+| # | Topic |
+| --- | --- |
+| 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
+
 ## Suggested reading order
 
 1. **Get something running first (Chapter 1)**: the biggest early hurdle is getting the environment installed. Chapter 1 does just one thing: print your own words on the screen.
@@ -38,6 +46,7 @@ Seventeen chapters of notes that start from installing the tools, cover the fund
 4. **Advanced collections, exceptions and async (Chapters 11–13)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 5. **Putting it together (Chapter 14)**: everything is combined into a console "ledger" app, showing how the concepts fit together.
 6. **How C# evolved (Chapters 15–17)**: what each C# version added, from 1.0 to 15, and which version the syntax in earlier chapters comes from. Chapters 1–14 each have a "C# version notes" section that links here.
+7. **Advanced**: topics such as thread safety that build on the fundamentals. Read them once Chapters 1–14 are comfortable.
 
 ## How each chapter is organized
 
@@ -86,7 +95,9 @@ Or name the project from the root:
 dotnet run --project chapters/05-loops
 ```
 
-Build all 17 examples at once (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Advanced examples live under `advanced/`, for example `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`.
+
+Build all 18 examples at once, the 17 chapters plus the Advanced section (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -111,6 +122,8 @@ ghlearning-csharp101/
     │   └── 01-environment.csproj
     ├── 02-variables-and-types/
     └── … (17 chapters, same layout)
+└── advanced/
+    └── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
 ```
 
 ## Sources

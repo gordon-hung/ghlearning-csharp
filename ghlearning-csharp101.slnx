@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="advanced/01-dictionary-vs-concurrent-dictionary/01-dictionary-vs-concurrent-dictionary.csproj" />
   <Project Path="chapters/01-environment/01-environment.csproj" />
   <Project Path="chapters/02-variables-and-types/02-variables-and-types.csproj" />
   <Project Path="chapters/03-input-output/03-input-output.csproj" />
