@@ -21,3 +21,8 @@ for (int i = 0; i < fruits.Count; i++)
 {
     Console.WriteLine($"{i + 1}. {fruits[i]}");
 }
+
+// 自己寫泛型方法：<T> 是型別參數，呼叫時才決定是哪一種型別
+Console.WriteLine($"最後一位：{LastOf(scores)}，最後一種水果：{LastOf(fruits)}");
+
+T LastOf<T>(IReadOnlyList<T> items) => items[items.Count - 1];

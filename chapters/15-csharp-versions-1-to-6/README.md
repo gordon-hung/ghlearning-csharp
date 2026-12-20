@@ -21,7 +21,8 @@ C# has grown from version 1.0 in 2002 into what it is today. This chapter covers
 
 The goal was "a simple, modern, general-purpose object-oriented language", and back then it looked a lot like Java. Main features: classes, structs, interfaces, events, properties, delegates, operators and expressions, statements, and attributes. There were no generics, no LINQ, and no built-in asynchronous syntax yet.
 
-- **`struct`**: much like a class, but a "value"; good for small, lightweight data such as a coordinate point.
+- **`struct`**: much like a class, but a "value"; good for small, lightweight data such as a coordinate point. The difference between value types and reference types is in [Chapter 8](../08-classes-and-objects/README.md).
+- **Enums, `abstract` classes and `sealed`**: also there from the first version; see [Chapter 4](../04-conditionals/README.md) (enums) and [Chapter 10](../10-inheritance-and-interfaces/README.md) (abstract classes and `sealed`).
 - **Delegates and events**: a delegate is "a method you can store and call later"; events build on delegates to announce "something happened".
 
 C# 1.2 (April 2003) was a small update: when a `foreach` loop finishes, it calls `Dispose` on the enumerator if it implements `IDisposable`.

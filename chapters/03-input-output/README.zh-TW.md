@@ -10,6 +10,7 @@
 - 用 `int.Parse`、`double.Parse` 把文字轉成數字
 - `/` 和 `%` 在整數上的結果，以及整數除法陷阱
 - 字串功能：`Length`、`ToUpper`、`Contains`、`Replace`
+- 型別轉換：自動的隱含轉換，以及要自己寫 `(int)` 的明確轉型
 
 ### 觀念講解
 
@@ -18,6 +19,8 @@
 **`?? ""` 是什麼？** `ReadLine()` 在特殊情況下可能拿不到任何東西（null）。`?? ""` 的意思是「如果是空的，就用空字串代替」。現階段可以把它當成固定寫法，第 12 章再細談。
 
 **整數除法：** 兩個整數相除，結果只留整數部分，小數直接丟掉（不是四捨五入）。想要小數，其中一邊要是小數。`%` 取餘數，常用來判斷整除或做時間換算。
+
+**型別轉換：** C# 是強型別語言，每個變數都有固定的型別，例如不能把 `bool` 拿去和 `int` 相加。不會遺失資料的轉換，例如把 `int` 放進 `double`，編譯器會自動做，叫隱含轉換；可能遺失資料的轉換，例如 `double` 變 `int`，要自己寫 `(int)`，叫明確轉換（轉型），小數部分會直接捨去。文字和數字之間不是轉型，要用 `int.Parse`。
 
 ### 範例程式
 
@@ -35,6 +38,12 @@ Console.WriteLine(7 / 2);     // 3
 Console.WriteLine(7 / 2.0);   // 3.5
 Console.WriteLine(7 % 2);     // 1（餘數）
 
+// 型別轉換：不會遺失資料的自動轉，可能遺失資料的要明確轉型
+int apples = 7;
+double average = apples;               // 隱含轉換：int 放進 double 不會遺失資料
+int rounded = (int)3.99;               // 明確轉型：小數部分直接捨去，不是四捨五入
+Console.WriteLine($"{average} {rounded}");   // 7 3
+
 // 字串常用功能
 string s = "Hello C#";
 Console.WriteLine(s.Length);            // 8
@@ -43,7 +52,7 @@ Console.WriteLine(s.Contains("C#"));    // True
 Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 ```
 
-執行前先猜猜 `7 / 2` 的結果。大多數人會猜 3.5，實際是 3，這就是整數除法。
+執行前先猜猜 `7 / 2` 的結果。大多數人會猜 3.5，實際是 3，這就是整數除法。型別轉換那一段印出 `7 3`：`(int)3.99` 是 3，不是 4。
 
 ### C# 版本小知識
 
@@ -60,6 +69,8 @@ Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 - **直接把文字相加**：`"3" + "4"` 得到 `"34"`，不是 7。
 - **`Write` 與 `WriteLine` 搞混**：`Write` 不換行，適合用在提問，讓游標停在問題後面。
 - **不熟悉 `%`**：用生活例子想：23 顆蛋每盒裝 6 顆，裝滿 3 盒，剩 5 顆，`23 / 6` 是 3、`23 % 6` 是 5。
+- **用 `(int)` 轉換文字**：`(int)"25"` 會編譯失敗（CS0030），文字要用 `int.Parse`。
+- **以為 `(int)` 會四捨五入**：`(int)3.99` 是 3。要四捨五入用 `Math.Round`。
 
 ### 資料來源與延伸閱讀
 
@@ -68,6 +79,8 @@ Console.WriteLine(s.Replace("Hello", "Hi")); // Hi C#
 - [Microsoft Learn：算術運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/arithmetic-operators)
 - [Microsoft Learn：字串](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/strings/)
 - [Microsoft Learn：String 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.string)
+- [Microsoft Learn：C# 型別系統](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/)
+- [Microsoft Learn：型別轉換](https://learn.microsoft.com/zh-tw/dotnet/csharp/programming-guide/types/casting-and-type-conversions)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

@@ -12,6 +12,21 @@ foreach (IShape s in shapes)
     Console.WriteLine($"{s.GetType().Name} 面積：{s.GetArea():F2}");
 }
 
+// 宣告的型別是 Animal，實際裝的是 Dog
+Animal pet = new Dog("小黑");
+pet.Speak();                           // 執行時是 Dog，所以叫「汪汪」
+if (pet is Dog dog)                    // 要用 Dog 才有的方法，先用 is 確認
+{
+    dog.Fetch();
+}
+
+// 抽象類別：只能被繼承，不能直接 new
+List<Vehicle> vehicles = [new Bike(), new Car()];
+foreach (Vehicle v in vehicles)
+{
+    Console.WriteLine(v.Describe());
+}
+
 // ---- 繼承 ----
 class Animal
 {
@@ -35,6 +50,11 @@ class Dog : Animal                     // Dog 繼承 Animal
     public override void Speak()       // override：改寫父類別的做法
     {
         Console.WriteLine($"{Name}：汪汪！");
+    }
+
+    public void Fetch()                // 只有 Dog 才有的方法
+    {
+        Console.WriteLine($"{Name} 把球撿回來了");
     }
 }
 
@@ -66,4 +86,22 @@ class Square : IShape
     public double Side { get; }
     public Square(double side) { Side = side; }
     public double GetArea() => Side * Side;
+}
+
+// ---- 抽象類別與 sealed ----
+abstract class Vehicle
+{
+    public abstract int Wheels { get; }          // abstract：子類別一定要實作
+
+    public string Describe() => $"{GetType().Name} 有 {Wheels} 個輪子";
+}
+
+sealed class Bike : Vehicle                      // sealed：不能再被繼承
+{
+    public override int Wheels => 2;
+}
+
+sealed class Car : Vehicle
+{
+    public override int Wheels => 4;
 }

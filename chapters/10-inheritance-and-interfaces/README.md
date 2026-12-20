@@ -10,6 +10,8 @@ Inheritance lets a class "reuse" another class, polymorphism lets the same instr
 - Overriding a parent method with `virtual` and `override`
 - Putting objects of different subclasses into one list and handling them with one loop (polymorphism)
 - Defining and implementing an interface
+- Abstract classes (`abstract`) and classes that can't be inherited further (`sealed`)
+- Declared type vs actual type: check with `is` before using members only the subclass has
 
 ### Concepts
 
@@ -27,6 +29,10 @@ Inheritance lets a class "reuse" another class, polymorphism lets the same instr
 
 The `=> Side * Side` in the example is the "single-line shorthand", the same as `{ return Side * Side; }`.
 
+**Abstract classes, as an analogy:** `abstract class Vehicle` is like a form with only the outline filled in: you can't use it as is, and subclasses fill in the blanks. It is a class that can only be inherited, never created with `new`. It holds shared code (`Describe()`) and requires subclasses to implement certain members (`abstract int Wheels`). It sits between an ordinary class and an interface: it can contain code, or only requirements. `sealed` is the opposite: "this is the end of the line, no further inheritance".
+
+**Declared type vs actual type:** in `Animal pet = new Dog("小黑");` the declared type (the compile-time type) is `Animal` and the actual object (the run-time type) is a `Dog`. Calls to `virtual` methods go by the actual type, so `pet.Speak()` barks; but the compiler only knows the declared type, so `pet.Fetch()` doesn't compile. To use members only `Dog` has, check first with `pet is Dog dog` (pattern matching is in [Chapter 4](../04-conditionals/README.md)).
+
 ### Example code
 
 ```csharp
@@ -42,6 +48,21 @@ List<IShape> shapes = [new Circle(1), new Square(2)];
 foreach (IShape s in shapes)
 {
     Console.WriteLine($"{s.GetType().Name} 面積：{s.GetArea():F2}");
+}
+
+// 宣告的型別是 Animal，實際裝的是 Dog
+Animal pet = new Dog("小黑");
+pet.Speak();                           // 執行時是 Dog，所以叫「汪汪」
+if (pet is Dog dog)                    // 要用 Dog 才有的方法，先用 is 確認
+{
+    dog.Fetch();
+}
+
+// 抽象類別：只能被繼承，不能直接 new
+List<Vehicle> vehicles = [new Bike(), new Car()];
+foreach (Vehicle v in vehicles)
+{
+    Console.WriteLine(v.Describe());
 }
 
 // ---- 繼承 ----
@@ -67,6 +88,11 @@ class Dog : Animal                     // Dog 繼承 Animal
     public override void Speak()       // override：改寫父類別的做法
     {
         Console.WriteLine($"{Name}：汪汪！");
+    }
+
+    public void Fetch()                // 只有 Dog 才有的方法
+    {
+        Console.WriteLine($"{Name} 把球撿回來了");
     }
 }
 
@@ -99,15 +125,33 @@ class Square : IShape
     public Square(double side) { Side = side; }
     public double GetArea() => Side * Side;
 }
+
+// ---- 抽象類別與 sealed ----
+abstract class Vehicle
+{
+    public abstract int Wheels { get; }          // abstract：子類別一定要實作
+
+    public string Describe() => $"{GetType().Name} 有 {Wheels} 個輪子";
+}
+
+sealed class Bike : Vehicle                      // sealed：不能再被繼承
+{
+    public override int Wheels => 2;
+}
+
+sealed class Car : Vehicle
+{
+    public override int Wheels => 4;
+}
 ```
 
-Output: "小白：汪汪！", "咪咪：喵～", "阿黃：汪汪！", "Circle 面積：3.14" and "Square 面積：4.00" (面積 = area).
+Output: "小白：汪汪！", "咪咪：喵～", "阿黃：汪汪！", "Circle 面積：3.14", "Square 面積：4.00" (面積 = area), "小黑：汪汪！", "小黑 把球撿回來了" (小黑 fetched the ball), "Bike 有 2 個輪子" and "Car 有 4 個輪子" (has 2/4 wheels).
 
 The payoff of polymorphism: if you later add a `Bird` class and put one in the list, the existing loop doesn't change at all.
 
 ### C# version notes
 
-- **Inheritance, `virtual`/`override`, interfaces (C# 1.0)**: there from the start.
+- **Inheritance, `virtual`/`override`, `abstract`, `sealed`, interfaces (C# 1.0)**: there from the start.
 - **Default interface members (C# 8)**: an interface can include a default implementation of a method; implementing classes that don't write one get the default.
 - **Records and `with` (C# 9)**: good for types that only hold data; `a with { Age = 21 }` copies an object and changes one value.
 - **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 17](../17-csharp-versions-11-to-15/README.md) example.
@@ -120,12 +164,18 @@ Default interface members and records are in [Chapter 16](../16-csharp-versions-
 - **Forgetting `: base(name)`**: when the parent only has a constructor with parameters, the subclass must pass the arguments up, or it won't compile.
 - **Interface methods without `public`**: methods that implement an interface must be `public`.
 - **Inheriting for the sake of it**: once you learn inheritance it's tempting to use it everywhere. A simple test: use inheritance only if "A is a kind of B" makes sense; otherwise use an interface or simply hold the object as a member.
+- **Creating an abstract class with `new`**: `new Vehicle()` doesn't compile (CS0144); create one of its subclasses instead.
+- **Inheriting from a `sealed` class**: `class Tandem : Bike` doesn't compile (CS0509).
+- **Calling a subclass-only method through a base-class variable**: `pet.Fetch()` doesn't compile (CS1061). Check with `is` first to get a variable of the subclass type.
 
 ### Sources and further reading
 
 - [Microsoft Learn: Inheritance](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance)
 - [Microsoft Learn: Polymorphism](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/polymorphism)
 - [Microsoft Learn: Interfaces](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
+- [Microsoft Learn: Abstract and sealed classes and class members](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)
+- [Microsoft Learn: abstract keyword](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/abstract)
+- [Microsoft Learn: sealed modifier](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/sealed)
 
 All links were opened and checked on 2026-12-20.
 

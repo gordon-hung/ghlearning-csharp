@@ -9,6 +9,8 @@
 - 類別與物件的差別
 - 有欄位和方法的類別
 - 用 `new` 建立多個物件，並分別操作它們
+- 值型別與參考型別：類別的變數指向同一個物件，結構的變數各自一份
+- 類別、結構、record、列舉、介面各自適合的時機
 
 ### 觀念講解
 
@@ -20,6 +22,23 @@
 - `dog1.Name`：用「點」取用這個物件自己的資料。
 
 關鍵觀念：`dog2.HaveBirthday()` 只會讓阿黃長一歲，小白不受影響。每個物件各自保存自己的資料。
+
+**值型別與參考型別：** C# 的每一種型別不是值型別，就是參考型別，差別在「指派時發生什麼事」。
+
+- **類別是參考型別**：變數裡放的是「物件在哪裡」。`Dog sameDog = dog1;` 並沒有做出新的狗，只是多一個名字指向同一隻狗，所以改了 `sameDog.Age`，`dog1.Age` 也跟著變。
+- **結構 `struct` 是值型別**：變數裡放的就是資料本身。`Point copy = start;` 會複製一份，改 `copy.X` 不影響 `start`。`int`、`double`、`bool` 這些內建型別和列舉也都是值型別；`string`、陣列、`List<T>` 則是參考型別。
+
+參考型別像共用的雲端文件：把連結分享出去，大家改的是同一份；值型別像影印本：每人一份，各改各的。
+
+**該用哪一種型別：**
+
+| 型別 | 適合 | 見 |
+| --- | --- | --- |
+| `class` 類別 | 有行為、狀態會改變的物件；大多數自訂型別都是類別 | 這一章、[第 9 章](../09-encapsulation/README.zh-TW.md)、[第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
+| `struct` 結構 | 小而輕的值，例如座標點 | 這一章 |
+| `record` | 主要用來裝資料，用「值」比較是否相等 | [第 16 章](../16-csharp-versions-7-to-10/README.zh-TW.md) |
+| `enum` 列舉 | 一組有名字的固定選項 | [第 4 章](../04-conditionals/README.zh-TW.md) |
+| `interface` 介面 | 不同型別共同遵守的規定 | [第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
 
 ### 範例程式
 
@@ -38,6 +57,17 @@ dog2.Bark();
 dog2.HaveBirthday();
 Console.WriteLine($"{dog2.Name} 現在 {dog2.Age} 歲");
 
+// 類別是參考型別：兩個變數指向同一隻狗
+Dog sameDog = dog1;
+sameDog.Age = 10;
+Console.WriteLine($"{dog1.Name} 現在 {dog1.Age} 歲");    // 10：改到的是同一個物件
+
+// 結構是值型別：指派時複製一份
+Point start = new Point { X = 1, Y = 2 };
+Point copy = start;
+copy.X = 99;
+Console.WriteLine($"start.X = {start.X}，copy.X = {copy.X}");   // 1 和 99：各自一份
+
 // 類別（設計圖）要寫在主程式下方，或放在獨立的 Dog.cs 檔案
 class Dog
 {
@@ -54,13 +84,19 @@ class Dog
         Age++;
     }
 }
+
+struct Point                   // 結構：小而輕的值
+{
+    public int X;
+    public int Y;
+}
 ```
 
-輸出：「小白：汪汪！」「阿黃：汪汪！」「阿黃 現在 6 歲」。
+輸出：「小白：汪汪！」「阿黃：汪汪！」「阿黃 現在 6 歲」，接著是「小白 現在 10 歲」（`sameDog` 和 `dog1` 是同一隻狗）和「start.X = 1，copy.X = 99」（兩個結構變數各自一份）。
 
 ### C# 版本小知識
 
-- **類別、結構（C# 1.0）**：最早就有。結構 `struct` 適合「小而輕的值」，例子見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)。
+- **類別、結構（C# 1.0）**：最早就有。結構 `struct` 適合「小而輕的值」，這一章的範例就有一個，更多例子見 [第 15 章](../15-csharp-versions-1-to-6/README.zh-TW.md)。
 - **物件初始設定式（C# 3.0）**：建立物件時順便設定欄位或屬性，不用一行一行寫。
 - **目標型別 `new`（C# 9）**：左邊已經寫了型別，右邊可以只寫 `new()`。
 
@@ -77,12 +113,17 @@ Dog dog2 = new() { Name = "阿黃", Age = 5 };     // 目標型別 new
 - **忘了 `new`**：只寫 `Dog dog1;` 還沒有真的做出狗，使用前要 `new`。
 - **忘了 `public`**：沒寫 `public` 時外面看不到欄位和方法。下一章會正式解釋。
 - **補充：** 這裡刻意用公開欄位，先體會「誰都能改資料」的方便。下一章會看到它的危險：任何人都能把年齡改成 -5。
+- **以為 `Dog b = a;` 會複製一隻狗**：類別是參考型別，兩個變數指向同一個物件。要兩隻狗就 `new` 兩次。
+- **把大型或常常要改的資料做成 `struct`**：每次指派、傳進方法都會整份複製，改到的也只是複本。不確定時用 `class`。
 
 ### 資料來源與延伸閱讀
 
 - [Microsoft Learn：C# 類別](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/classes)
 - [Microsoft Learn：物件：建立型別的執行個體](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/object-oriented/objects)
 - [Microsoft Learn：new 運算子](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/operators/new-operator)
+- [Microsoft Learn：C# 型別系統（值型別與參考型別）](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/)
+- [Microsoft Learn：C# 結構](https://learn.microsoft.com/zh-tw/dotnet/csharp/fundamentals/types/structs)
+- [Microsoft Learn：參考型別](https://learn.microsoft.com/zh-tw/dotnet/csharp/language-reference/keywords/reference-types)
 
 以上連結皆於 2026-12-20 實際開啟確認。
 

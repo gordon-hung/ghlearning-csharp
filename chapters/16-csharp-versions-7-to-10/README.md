@@ -21,10 +21,10 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 | --- | --- | --- |
 | `out` variables | `int.TryParse("123", out int parsed)` declares it at the call | [Chapter 11](../11-dictionary-and-linq/README.md), [Chapter 12](../12-exception-handling/README.md) |
 | Tuples and deconstruction | `(int min, int max) = MinMax(data);` gets two values back at once | [Chapter 6](../06-methods/README.md) |
-| Pattern matching | `value is int number`: check the type and extract the value together | [Chapter 4](../04-conditionals/README.md) |
+| Pattern matching | `value is int number`: check the type and extract the value together; `x is null` checks for null | [Chapter 4](../04-conditionals/README.md), [Chapter 10](../10-inheritance-and-interfaces/README.md) |
 | Local functions | methods written inside a method (or the main program) | [Chapter 6](../06-methods/README.md) |
 | More expression-bodied members | constructors and accessors can use `=>` too | |
-| Discards `_` | throw away values you don't need, e.g. `out _` | |
+| Discards `_` | throw away values you don't need, e.g. `out _` | [Chapter 4](../04-conditionals/README.md) |
 | Binary literals, digit separators | `0b1010_1010`, `1_000_000` | [Chapter 2](../02-variables-and-types/README.md) |
 | Throw expressions | `input ?? throw new ArgumentNullException(...)` | [Chapter 12](../12-exception-handling/README.md) |
 | Others | `ref` locals, `ref` returns | |

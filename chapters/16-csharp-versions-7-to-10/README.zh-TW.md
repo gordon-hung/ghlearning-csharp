@@ -21,10 +21,10 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | --- | --- | --- |
 | `out` 變數 | `int.TryParse("123", out int parsed)`，在呼叫處宣告 | [第 11 章](../11-dictionary-and-linq/README.zh-TW.md)、[第 12 章](../12-exception-handling/README.zh-TW.md) |
 | 元組與解構 | `(int min, int max) = MinMax(data);` 一次拿回兩個值 | [第 6 章](../06-methods/README.zh-TW.md) |
-| 模式比對 | `value is int number`：判斷型別並同時取出值 | [第 4 章](../04-conditionals/README.zh-TW.md) |
+| 模式比對 | `value is int number`：判斷型別並同時取出值；`x is null` 檢查 null | [第 4 章](../04-conditionals/README.zh-TW.md)、[第 10 章](../10-inheritance-and-interfaces/README.zh-TW.md) |
 | 區域函式 | 寫在方法（或主程式）裡面的方法 | [第 6 章](../06-methods/README.zh-TW.md) |
 | 擴充的運算式主體成員 | 建構函式、存取子也能用 `=>` | |
-| 捨棄 `_` | 不需要的值丟掉，例如 `out _` | |
+| 捨棄 `_` | 不需要的值丟掉，例如 `out _` | [第 4 章](../04-conditionals/README.zh-TW.md) |
 | 二進位常值、數字分隔符號 | `0b1010_1010`、`1_000_000` | [第 2 章](../02-variables-and-types/README.zh-TW.md) |
 | throw 運算式 | `input ?? throw new ArgumentNullException(...)` | [第 12 章](../12-exception-handling/README.zh-TW.md) |
 | 其他 | `ref` 區域變數、`ref` 傳回 | |
