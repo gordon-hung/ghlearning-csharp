@@ -12,6 +12,8 @@
 README.md                  總覽（英文，主要版本）
 README.zh-TW.md            總覽（繁體中文）
 AGENTS.md                  本檔
+CLAUDE.md                  給 Claude Code 讀的入口，只用 @AGENTS.md 引入本檔
+.github/copilot-instructions.md  給 GitHub Copilot 讀的入口，指向本檔
 ghlearning-csharp101.slnx  方案檔，串起所有範例專案
 global.json                指定 .NET 11 SDK（rollForward: latestFeature）
 chapters/NN-topic/         每章一個資料夾
@@ -41,7 +43,7 @@ benchmarks/NN-xxx-benchmarks/  進階篇第 NN 篇的 BenchmarkDotNet 專案（�
 ## 範例程式慣例
 
 - **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `07-arrays-and-lists/07-arrays-and-lists.csproj`。
-- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有三種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`advanced/08-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`advanced/09-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`。目前用 `0.16.0-preview.2`，因為正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；有支援 .NET 11 的正式版後再換回正式版並重跑量測。
+- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有三種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`advanced/08-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`advanced/09-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`。BenchmarkDotNet 目前用 `0.16.0-preview.2`，因為 BenchmarkDotNet 的正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；等 BenchmarkDotNet 有支援 .NET 11 的正式版後，再換回正式版並重跑量測。
 - **效能數據**：筆記裡的效能比較一律引用 `benchmarks/` 的 BenchmarkDotNet 報告，不寫手動用 `Stopwatch` 量的數字。量測專案放在 `benchmarks/` 而不是 `advanced/NN-topic/` 底下，以免被範例專案的 `.csproj` 一起編譯。改了量測程式要用 `dotnet run -c Release` 重跑，把 `BenchmarkDotNet.Artifacts/results/*-report-github.md`（已被 Git 忽略）複製到 `results/`，再同步更新筆記裡引用的數字。
 - **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
 - **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處。
