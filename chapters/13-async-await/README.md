@@ -87,6 +87,7 @@ See the full example in [Chapter 16](../16-csharp-versions-7-to-10/README.md).
 
 - **Forgetting `await`**: calling `BoilWaterAsync();` without waiting may let the program end before the water boils, and the compiler only gives a warning. Treat yellow warnings like red errors.
 - **Trying to `await` inside a `lock`**: the compiler rejects it (CS1996). When code that awaits needs to run one caller at a time, use `SemaphoreSlim`; see [Advanced 2: Locking in .NET](../../advanced/02-locking-in-dotnet/README.md).
+- **Passing data across `await` in a `ThreadLocal<T>` or `[ThreadStatic]` field**: code after `await` may continue on another thread and then reads that thread's value. To make data follow the async flow, use `AsyncLocal<T>`; see [Advanced 3: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](../../advanced/03-lazy-and-thread-local/README.md).
 - **Using `Thread.Sleep` instead of `Task.Delay`**: `Thread.Sleep` really blocks the whole thread; that's "standing at the stove doing nothing".
 - **Thinking `async` means "start a new thread"**: there's no need to dig into threads at this stage. Get the idea "don't hold up the program while waiting" solid first.
 - **`Stopwatch` not found**: add `using System.Diagnostics;` as the first line. `using` means "tell the compiler which toolbox to look in".

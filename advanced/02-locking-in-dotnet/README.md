@@ -501,4 +501,4 @@ The whole run takes about 3 to 5 seconds. Multithreaded results can differ on ev
 
 ---
 
-[← Previous](../01-dictionary-vs-concurrent-dictionary/README.md) ｜ [Contents](../../README.md)
+[← Previous](../01-dictionary-vs-concurrent-dictionary/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../03-lazy-and-thread-local/README.md)

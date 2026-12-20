@@ -38,6 +38,7 @@ Gordon Hung Learning CSharp 101
 | --- | --- |
 | 1 | [Dictionary 與 ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
 | 2 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](advanced/02-locking-in-dotnet/README.zh-TW.md) |
+| 3 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](advanced/03-lazy-and-thread-local/README.zh-TW.md) |
 
 進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。每篇在 `benchmarks/` 有自己的量測專案，產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
@@ -45,6 +46,7 @@ Gordon Hung Learning CSharp 101
 | --- | --- | --- |
 | 1 | [Dictionary 與 ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.zh-TW.md) | [單執行緒](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
 | 2 | [lock、Lock 與 SemaphoreSlim](benchmarks/02-locking-benchmarks/README.zh-TW.md) | [沒有競爭](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[有競爭](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+| 3 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.zh-TW.md) | [初始化後讀取](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[第一次取值](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 
 ## 建議閱讀順序
 
@@ -112,7 +114,7 @@ dotnet run --project chapters/05-loops
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-一次建置全部 21 個專案，也就是 17 章、進階篇 2 篇，以及進階篇的 2 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 23 個專案，也就是 17 章、進階篇 3 篇，以及進階篇的 3 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -139,11 +141,13 @@ ghlearning-csharp101/
 │   └── …（共 17 章，結構相同）
 ├── advanced/
 │   ├── 01-dictionary-vs-concurrent-dictionary/   進階篇，結構相同
-│   └── 02-locking-in-dotnet/
+│   ├── 02-locking-in-dotnet/
+│   └── 03-lazy-and-thread-local/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   進階篇第 1 篇的 BenchmarkDotNet 專案
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）
-    └── 02-locking-benchmarks/
+    ├── 02-locking-benchmarks/
+    └── 03-lazy-benchmarks/
 ```
 
 ## 資料來源

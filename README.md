@@ -38,6 +38,7 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 | --- | --- |
 | 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
 | 2 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](advanced/02-locking-in-dotnet/README.md) |
+| 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](advanced/03-lazy-and-thread-local/README.md) |
 
 The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic has its own benchmark project under `benchmarks/`, and the generated reports (with the machine and .NET version) are kept in the repository:
 
@@ -45,6 +46,7 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
 | --- | --- | --- |
 | 1 | [Dictionary vs ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.md) | [single thread](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
 | 2 | [lock vs Lock vs SemaphoreSlim](benchmarks/02-locking-benchmarks/README.md) | [uncontended](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+| 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.md) | [read after initialization](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 
 ## Suggested reading order
 
@@ -112,7 +114,7 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-Build all 21 projects at once: the 17 chapters, the 2 Advanced topics and their 2 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 23 projects at once: the 17 chapters, the 3 Advanced topics and their 3 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -139,11 +141,13 @@ ghlearning-csharp101/
 │   └── … (17 chapters, same layout)
 ├── advanced/
 │   ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
-│   └── 02-locking-in-dotnet/
+│   ├── 02-locking-in-dotnet/
+│   └── 03-lazy-and-thread-local/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   BenchmarkDotNet project for Advanced 1
     │   └── results/                BenchmarkDotNet reports (Markdown)
-    └── 02-locking-benchmarks/
+    ├── 02-locking-benchmarks/
+    └── 03-lazy-benchmarks/
 ```
 
 ## Sources
