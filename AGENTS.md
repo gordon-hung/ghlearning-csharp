@@ -4,53 +4,62 @@
 
 ## 專案是什麼
 
-「C# 零基礎教學講義：給完全新手的 14 堂課」的講義與範例程式。目標讀者是從沒寫過程式的完全新手。內容來源是一份 Claude Doc 講義，搬進 repo 時**只保留講義和示範程式，刻意拿掉課堂練習、課後作業與參考解答**。
+「C# 零基礎學習筆記」：14 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
 
 ## 目錄結構
 
 ```
-README.md                  課程總覽（繁體中文 + English）
+README.md                  總覽（英文，主要版本）
+README.zh-TW.md            總覽（繁體中文）
 AGENTS.md                  本檔
 ghlearning-csharp101.slnx  方案檔，串起所有範例專案
 global.json                指定 .NET 10 SDK（rollForward: latestFeature）
-lessons/NN-topic/          每課一個資料夾
-  README.md                講義（繁體中文 + English）
-  Program.cs               示範程式（top-level statements）
+lessons/NN-topic/          每章一個資料夾
+  README.md                筆記（英文）
+  README.zh-TW.md          筆記（繁體中文）
+  Program.cs               範例程式（top-level statements）
   NN-topic.csproj          主控台專案，net10.0
 ```
 
-## 慣例
+資料夾名稱 `lessons/` 和各章資料夾名稱沿用既有命名（方案檔參照這些路徑），不要只為了用詞而改名。
 
-- **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數課號，例如 `07-arrays-and-lists/07-arrays-and-lists.csproj`。
-- **框架**：`net10.0`（.NET 10 LTS），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`，讓新手打開就看得懂。
-- **示範程式**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。`Program.cs` 必須和講義裡「示範程式」的程式碼區塊一致，改一邊就要同步另一邊（中英兩段都有同一份程式碼）。
-- **講義 README 結構**：標題（中文）→ 英文標題 → 語言切換連結 → `## 繁體中文` → `## English` → 上一課／目錄／下一課導覽。每個語言段落依序包含：本課目標、講解重點（含比喻）、示範程式、常見錯誤與教學提醒、執行本課範例。
-- **不放作業**：不要新增課堂練習、課後作業、參考解答或加分挑戰。第 14 課的記帳本完整程式屬於「範例程式」，保留。
-- **語言**：說明文字使用繁體中文（zh-TW）並附英文版；技術名詞與程式識別字保留原文。
+## 筆記寫法
+
+- **語言**：`README.md` 只放英文，`README.zh-TW.md` 只放繁體中文（zh-TW）。兩個檔案的內容要同步，標題下方第一行互相連結（`English ｜ [繁體中文](README.zh-TW.md)` 與 `[English](README.md) ｜ 繁體中文`）。技術名詞與程式識別字保留原文。
+- **每章結構**（兩種語言相同）：標題 → 語言切換 → 一句話引言 → 重點摘要／At a glance → 觀念講解／Concepts（含比喻）→ 範例程式／Example code → 常見錯誤／Common mistakes → 執行範例／Run the example → 上一章／目錄／下一章導覽（中文版連到 `README.zh-TW.md`，英文版連到 `README.md`）。
+- **用詞**：以「章／Chapter」稱呼各篇。不要出現課程與教學的用語或編排，例如「課」「本課目標」「課堂」「作業」「練習」「考題」「講義」「學生」「老師」「教學提醒」，英文的 lesson、homework、exercise、quiz、exam、student、teacher、handout。範例程式裡的資料（例如 `isStudent`）不受此限。
+- **不放題目**：不要新增練習題、作業、參考解答或挑戰題。
+
+## 範例程式慣例
+
+- **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `07-arrays-and-lists/07-arrays-and-lists.csproj`。
+- **框架**：`net10.0`（.NET 10 LTS），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。
+- **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
+- **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處。
 
 ## 建置與驗證
 
-改動任何範例或講義中的程式碼後，在根目錄執行：
+改動任何範例或筆記中的程式碼後，在根目錄執行：
 
 ```
 dotnet build ghlearning-csharp101.slnx
 ```
 
-應為 0 個警告、0 個錯誤。再逐課執行確認輸出與講義描述一致：
+應為 0 個警告、0 個錯誤。再逐章執行，確認輸出與筆記描述一致：
 
 ```
 dotnet run --project lessons/NN-topic
 ```
 
-第 3、4、12、14 課需要從標準輸入餵資料，例如：
+第 3、4、12、14 章需要從標準輸入餵資料，例如：
 
 ```
 printf '95\n' | dotnet run --project lessons/04-conditionals
 ```
 
-第 14 課會在目前工作目錄寫出 `ledger.csv`（已列入 `.gitignore`），測試時請在暫存資料夾執行或測完刪除。
+第 14 章會在目前工作目錄寫出 `ledger.csv`（已列入 `.gitignore`），測試時請在暫存資料夾執行或測完刪除。
 
 ## 版本控制
 
-- 不要自動 commit 或 push，完成後回報變更與測試結果，由維護者決定是否提交。
+- 除非維護者明確要求，否則不要自動 commit 或 push；完成後回報變更與測試結果。
 - 不要提交 `bin/`、`obj/`、`ledger.csv` 等建置或執行產物（`.gitignore` 已涵蓋）。

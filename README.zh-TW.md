@@ -1,0 +1,117 @@
+# ghlearning-csharp101
+
+Gordon Hung Learning CSharp 101
+
+[English](README.md) ｜ 繁體中文
+
+## C# 零基礎學習筆記：給完全新手的 14 章
+
+這份筆記分 14 章，從安裝工具開始，涵蓋 C# 的基礎觀念，一路走到 async/await，最後用一個小程式把所有觀念串起來。寫給從沒寫過程式的人。每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+
+## 目錄
+
+| 章 | 主題 |
+| --- | --- |
+| 1 | [開發環境建置與第一個程式](lessons/01-environment/README.zh-TW.md) |
+| 2 | [變數與資料型別](lessons/02-variables-and-types/README.zh-TW.md) |
+| 3 | [輸入輸出、運算與字串](lessons/03-input-output/README.zh-TW.md) |
+| 4 | [條件判斷](lessons/04-conditionals/README.zh-TW.md) |
+| 5 | [迴圈](lessons/05-loops/README.zh-TW.md) |
+| 6 | [方法](lessons/06-methods/README.zh-TW.md) |
+| 7 | [陣列與 List](lessons/07-arrays-and-lists/README.zh-TW.md) |
+| 8 | [類別與物件](lessons/08-classes-and-objects/README.zh-TW.md) |
+| 9 | [封裝、屬性與建構函式](lessons/09-encapsulation/README.zh-TW.md) |
+| 10 | [繼承、多型與介面](lessons/10-inheritance-and-interfaces/README.zh-TW.md) |
+| 11 | [Dictionary 與 LINQ 入門](lessons/11-dictionary-and-linq/README.zh-TW.md) |
+| 12 | [例外處理](lessons/12-exception-handling/README.zh-TW.md) |
+| 13 | [非同步 async/await 基礎](lessons/13-async-await/README.zh-TW.md) |
+| 14 | [綜合範例：記帳本與延伸方向](lessons/14-final-project-ledger/README.zh-TW.md) |
+
+## 建議閱讀順序
+
+1. **先能跑，再談概念（第 1 章）**：剛開始最大的門檻是「環境裝不起來」。第 1 章只做一件事：讓螢幕印出自己寫的字。
+2. **程序式基礎（第 2–7 章）**：變數、判斷、迴圈、方法、集合是所有語言共通的地基。太早跳進 OOP，會連「物件裡在跑什麼」都看不懂。
+3. **OOP 分三步（第 8–10 章）**：類別與物件 → 封裝 → 繼承與介面，一次只加一個觀念，沿用同一個「寵物」和「銀行帳戶」例子往上疊。
+4. **集合進階、例外、非同步（第 11–13 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
+5. **綜合範例（第 14 章）**：把前面全部串成一個「記帳本」主控台程式，看各章觀念如何組合。
+
+## 每章的結構
+
+- **重點摘要**：這一章涵蓋的觀念，一份簡短清單。
+- **觀念講解**：一次一個觀念，先給生活比喻，再給程式碼。
+- **範例程式**：就是該章資料夾裡的 `Program.cs`，可以直接執行。
+- **常見錯誤**：新手最常卡住的地方，以及怎麼排除。
+
+## 學習建議
+
+- **親手打字**，不要複製貼上。打錯字、看到紅線，正是學會的過程。
+- 每段新程式碼先問自己「我猜它會印出什麼？」再按執行。猜錯比直接看答案記得更牢。
+- **讀錯誤訊息**。看到紅字不用慌，找出行號和關鍵字，養成讀錯誤的習慣。
+- 範例變數名稱用英文，註解用中文，習慣業界寫法又不被英文卡住。
+
+## 環境需求
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)（長期支援版本 LTS）。Windows 可在終端機執行：
+
+  ```
+  winget install Microsoft.DotNet.SDK.10
+  ```
+
+- [Visual Studio Code](https://code.visualstudio.com/) 加上擴充功能 [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
+- 安裝後確認版本（看到 10.0 開頭即可）：
+
+  ```
+  dotnet --version
+  ```
+
+根目錄的 `global.json` 指定使用 .NET 10 SDK（10.0.100 以上的 10.0 版本），電腦同時裝了較新的 SDK 時也會用 .NET 10 執行範例。詳細安裝步驟見[第 1 章](lessons/01-environment/README.zh-TW.md)。
+
+## 如何執行範例
+
+執行單一章的範例：
+
+```
+cd lessons/05-loops
+dotnet run
+```
+
+或在根目錄指定專案：
+
+```
+dotnet run --project lessons/05-loops
+```
+
+一次建置全部 14 個範例（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+
+```
+dotnet build ghlearning-csharp101.slnx
+```
+
+第 3、4、12、14 章的範例會等你在終端機輸入資料。
+
+## 專案結構
+
+```
+ghlearning-csharp101/
+├── README.md                  英文版總覽
+├── README.zh-TW.md            本檔：繁體中文版總覽
+├── AGENTS.md                  給 AI 程式助理的協作說明
+├── ghlearning-csharp101.slnx  方案檔，包含所有範例專案
+├── global.json                指定 .NET 10 SDK
+└── lessons/
+    ├── 01-environment/
+    │   ├── README.md          筆記（英文）
+    │   ├── README.zh-TW.md    筆記（繁體中文）
+    │   ├── Program.cs         範例程式
+    │   └── 01-environment.csproj
+    ├── 02-variables-and-types/
+    └── …（共 14 章，結構相同）
+```
+
+## 資料來源
+
+- [.NET 支援政策（版本與支援期限）](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+- [.NET 下載頁](https://dotnet.microsoft.com/en-us/download/dotnet)
+- [Microsoft Learn：在 Windows 安裝 .NET](https://learn.microsoft.com/dotnet/core/install/windows)
+
+所有範例程式皆已用 .NET SDK 10.0.405 實際編譯執行。
