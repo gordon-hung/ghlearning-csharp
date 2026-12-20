@@ -42,8 +42,11 @@ Topics that go past the basics, for after Chapters 1–14. Numbered separately, 
 | 4 | [Reflection and attributes](advanced/04-reflection-and-attributes/README.md) |
 | 5 | [Interface implementation, default interface methods, covariance and contravariance](advanced/05-interfaces-and-variance/README.md) |
 | 6 | [Expression trees](advanced/06-expression-trees/README.md) |
+| 7 | [`Span<T>`, `ref struct` and `stackalloc` (with `ArrayPool<T>`)](advanced/07-span-and-stackalloc/README.md) |
+| 8 | [Native interop: P/Invoke, `LibraryImport` and `unsafe` code](advanced/08-native-interop/README.md) |
+| 9 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](advanced/09-roslyn-sdk/README.md) |
 
-The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic with a performance comparison has its own benchmark project under `benchmarks/` (Advanced 5 has none, so it has no project), and the generated reports (with the machine and .NET version) are kept in the repository:
+The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic with a performance comparison has its own benchmark project under `benchmarks/` (Advanced 5, 8 and 9 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
@@ -52,6 +55,7 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
 | 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.md) | [read after initialization](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 | 4 | [Reflection and attributes](benchmarks/04-reflection-benchmarks/README.md) | [property reads](benchmarks/04-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/04-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
 | 6 | [Expression trees](benchmarks/06-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/06-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
+| 7 | [Span<T> and temporary buffers](benchmarks/07-span-benchmarks/README.md) | [string-splitting sum](benchmarks/07-span-benchmarks/results/CsvSumBenchmarks-report-github.md), [temporary buffers](benchmarks/07-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
 
 ## Suggested reading order
 
@@ -61,7 +65,7 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
 4. **Advanced collections, exceptions and async (Chapters 11–13)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 5. **Putting it together (Chapter 14)**: everything is combined into a console "ledger" app, showing how the concepts fit together.
 6. **How C# evolved (Chapters 15–17)**: what each C# version added, from 1.0 to 15, and which version the syntax in earlier chapters comes from. Chapters 1–14 each have a "C# version notes" section that links here.
-7. **Advanced**: topics that build on the fundamentals, such as thread safety, reflection, advanced interface techniques and expression trees. Read them once Chapters 1–14 are comfortable.
+7. **Advanced**: topics that build on the fundamentals, such as thread safety, reflection, advanced interface techniques, expression trees, `Span<T>` and performance, native interop and the Roslyn SDK. Read them once Chapters 1–14 are comfortable.
 
 ## How each chapter is organized
 
@@ -119,7 +123,7 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-Build all 28 projects at once: the 17 chapters, the 6 Advanced topics and their 5 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 32 projects at once: the 17 chapters, the 9 Advanced topics and their 6 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -150,14 +154,18 @@ ghlearning-csharp101/
 │   ├── 03-lazy-and-thread-local/
 │   ├── 04-reflection-and-attributes/
 │   ├── 05-interfaces-and-variance/
-│   └── 06-expression-trees/
+│   ├── 06-expression-trees/
+│   ├── 07-span-and-stackalloc/
+│   ├── 08-native-interop/
+│   └── 09-roslyn-sdk/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   BenchmarkDotNet project for Advanced 1
     │   └── results/                BenchmarkDotNet reports (Markdown)
     ├── 02-locking-benchmarks/
     ├── 03-lazy-benchmarks/
     ├── 04-reflection-benchmarks/
-    └── 06-expression-tree-benchmarks/
+    ├── 06-expression-tree-benchmarks/
+    └── 07-span-benchmarks/
 ```
 
 ## Sources

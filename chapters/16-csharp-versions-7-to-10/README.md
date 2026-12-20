@@ -35,7 +35,7 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 - **7.2**: non-trailing named arguments (`Describe(name: "小明", 20)`), leading underscores in numeric literals (`0x_FF`), `private protected`, `in` parameters, `readonly struct`, `ref struct`.
 - **7.3**: tuples can be compared with `==` and `!=`, plus more improvements that let safe code run as fast as unsafe code.
 
-Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough.
+Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Advanced 7](../../advanced/07-span-and-stackalloc/README.md).
 
 #### C# 8 (September 2019, .NET Core 3.0)
 
@@ -51,7 +51,7 @@ The first major version aimed specifically at .NET Core; some features need newe
 | `using` declarations | `using var sw = ...;` releases automatically at the end of the scope | [Chapter 12](../12-exception-handling/README.md) |
 | Default interface members | interfaces can contain a default implementation | [Chapter 10](../10-inheritance-and-interfaces/README.md), [Advanced 5](../../advanced/05-interfaces-and-variance/README.md) |
 | Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 13](../13-async-await/README.md) |
-| Others | readonly members, static local functions, disposable `ref struct` | |
+| Others | readonly members, static local functions, disposable `ref struct` | [Advanced 7](../../advanced/07-span-and-stackalloc/README.md) |
 
 #### C# 9 (November 2020, .NET 5)
 
@@ -65,7 +65,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 | Top-level statements | no `namespace`, `class Program` or `static void Main` needed | [Chapter 1](../01-environment/README.md) |
 | Relational and logical patterns | `>= 15 and < 26`, `is not null` | [Chapter 4](../04-conditionals/README.md) |
 | Target-typed `new` | `Person a = new("小明", 20);` | [Chapter 8](../08-classes-and-objects/README.md) |
-| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | |
+| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Advanced 8](../../advanced/08-native-interop/README.md) (function pointers) |
 
 #### C# 10 (November 2021, .NET 6)
 

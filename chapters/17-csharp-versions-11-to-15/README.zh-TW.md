@@ -46,7 +46,7 @@
 | 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [進階篇 第 2 篇](../../advanced/02-locking-in-dotnet/README.zh-TW.md) |
 | `\e` 跳脫字元 | 代表 ESC 字元（U+001B） | |
 | 物件初始設定式裡的 `^` | `Slots = { [^1] = 1 }` 從尾端算位置 | |
-| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | |
+| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | [進階篇 第 7 篇](../../advanced/07-span-and-stackalloc/README.zh-TW.md)（`ref struct`） |
 
 #### C# 14（2025 年 11 月，.NET 10）
 
@@ -59,7 +59,7 @@ C# 14 是 .NET 10 的預設語言版本；這份筆記的範例專案使用 .NET
 | null 條件式指派 | `profile?.Nickname = "小明";`，左邊是 null 就整句略過 | [第 3 章](../03-input-output/README.zh-TW.md) |
 | `nameof` 未繫結泛型 | `nameof(List<>)` 得到 `"List"` | |
 | 簡單 Lambda 參數修飾詞 | `(text, out result) => ...`，不寫型別也能加 `out` | |
-| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | |
+| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | [進階篇 第 7 篇](../../advanced/07-span-and-stackalloc/README.zh-TW.md)（`Span<T>`） |
 
 擴充成員的寫法：在靜態類別裡寫 `extension(接收者)` 區塊，裡面的成員就像接收者型別本身的成員。只寫型別、不寫參數名稱時，裡面放的是靜態擴充成員：
 

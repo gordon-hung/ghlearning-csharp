@@ -42,8 +42,11 @@ Gordon Hung Learning CSharp 101
 | 4 | [反射與屬性標記（attribute）](advanced/04-reflection-and-attributes/README.zh-TW.md) |
 | 5 | [介面實作、預設介面方法與共變數／反變數](advanced/05-interfaces-and-variance/README.zh-TW.md) |
 | 6 | [表達式樹（expression tree）](advanced/06-expression-trees/README.zh-TW.md) |
+| 7 | [`Span<T>`、`ref struct` 與 `stackalloc`（含 `ArrayPool<T>`）](advanced/07-span-and-stackalloc/README.zh-TW.md) |
+| 8 | [原生互通性：P/Invoke、`LibraryImport` 與 `unsafe` 程式碼](advanced/08-native-interop/README.zh-TW.md) |
+| 9 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](advanced/09-roslyn-sdk/README.zh-TW.md) |
 
-進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的篇在 `benchmarks/` 有自己的量測專案（第 5 篇沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+進階篇裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的篇在 `benchmarks/` 有自己的量測專案（第 5、8、9 篇沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
 | 篇 | 量測專案 | 報告 |
 | --- | --- | --- |
@@ -52,6 +55,7 @@ Gordon Hung Learning CSharp 101
 | 3 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.zh-TW.md) | [初始化後讀取](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[第一次取值](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 | 4 | [反射與屬性標記](benchmarks/04-reflection-benchmarks/README.zh-TW.md) | [讀屬性](benchmarks/04-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md)、[讀屬性標記](benchmarks/04-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
 | 6 | [表達式樹](benchmarks/06-expression-tree-benchmarks/README.zh-TW.md) | [執行與編譯](benchmarks/06-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
+| 7 | [Span<T> 與暫存緩衝區](benchmarks/07-span-benchmarks/README.zh-TW.md) | [切字串加總](benchmarks/07-span-benchmarks/results/CsvSumBenchmarks-report-github.md)、[暫存緩衝區](benchmarks/07-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
 
 ## 建議閱讀順序
 
@@ -61,7 +65,7 @@ Gordon Hung Learning CSharp 101
 4. **集合進階、例外、非同步（第 11–13 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
 5. **綜合範例（第 14 章）**：把前面全部串成一個「記帳本」主控台程式，看各章觀念如何組合。
 6. **C# 版本演進（第 15–17 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及前面各章的寫法來自哪一版。第 1–14 章各有一節「C# 版本小知識」連到這裡。
-7. **進階篇**：建立在基礎之上的主題，例如執行緒安全、反射、介面的進階寫法與表達式樹。熟悉第 1–14 章之後再讀。
+7. **進階篇**：建立在基礎之上的主題，例如執行緒安全、反射、介面的進階寫法、表達式樹、`Span<T>` 與效能、原生互通性與 Roslyn SDK。熟悉第 1–14 章之後再讀。
 
 ## 每章的結構
 
@@ -119,7 +123,7 @@ dotnet run --project chapters/05-loops
 dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
 ```
 
-一次建置全部 28 個專案，也就是 17 章、進階篇 6 篇，以及進階篇的 5 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 32 個專案，也就是 17 章、進階篇 9 篇，以及進階篇的 6 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp101.slnx
@@ -150,14 +154,18 @@ ghlearning-csharp101/
 │   ├── 03-lazy-and-thread-local/
 │   ├── 04-reflection-and-attributes/
 │   ├── 05-interfaces-and-variance/
-│   └── 06-expression-trees/
+│   ├── 06-expression-trees/
+│   ├── 07-span-and-stackalloc/
+│   ├── 08-native-interop/
+│   └── 09-roslyn-sdk/
 └── benchmarks/
     ├── 01-dictionary-benchmarks/   進階篇第 1 篇的 BenchmarkDotNet 專案
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）
     ├── 02-locking-benchmarks/
     ├── 03-lazy-benchmarks/
     ├── 04-reflection-benchmarks/
-    └── 06-expression-tree-benchmarks/
+    ├── 06-expression-tree-benchmarks/
+    └── 07-span-benchmarks/
 ```
 
 ## 資料來源

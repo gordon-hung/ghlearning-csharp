@@ -170,4 +170,4 @@ dotnet run
 
 ---
 
-[← 上一篇](../05-interfaces-and-variance/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)
+[← 上一篇](../05-interfaces-and-variance/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一篇 →](../07-span-and-stackalloc/README.zh-TW.md)

@@ -170,4 +170,4 @@ dotnet run
 
 ---
 
-[← Previous](../05-interfaces-and-variance/README.md) ｜ [Contents](../../README.md)
+[← Previous](../05-interfaces-and-variance/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../07-span-and-stackalloc/README.md)

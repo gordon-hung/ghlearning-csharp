@@ -81,7 +81,7 @@ Almost all the effort in this version went into `async`/`await`, making asynchro
 
 #### C# 6.0 (July 2015, Visual Studio 2015)
 
-This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#.
+This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#. Roslyn exposes every step of compilation as an API, and analyzers and source generators are built on it; see [Advanced 9](../../advanced/09-roslyn-sdk/README.md).
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |

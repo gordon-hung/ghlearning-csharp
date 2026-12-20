@@ -46,7 +46,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Advanced 2](../../advanced/02-locking-in-dotnet/README.md) |
 | The `\e` escape | stands for the ESC character (U+001B) | |
 | `^` in object initializers | `Slots = { [^1] = 1 }` counts from the end | |
-| Others | partial properties and indexers, `ref struct` types can implement interfaces, overload resolution priority | |
+| Others | partial properties and indexers, `ref struct` types can implement interfaces, overload resolution priority | [Advanced 7](../../advanced/07-span-and-stackalloc/README.md) (`ref struct`) |
 
 #### C# 14 (November 2025, .NET 10)
 
@@ -59,7 +59,7 @@ C# 14 is the default language version for .NET 10; the example projects in these
 | Null-conditional assignment | `profile?.Nickname = "小明";` skips the whole statement when the left side is null | [Chapter 3](../03-input-output/README.md) |
 | `nameof` with unbound generics | `nameof(List<>)` gives `"List"` | |
 | Modifiers on simple lambda parameters | `(text, out result) => ...` adds `out` without writing the types | |
-| Others | more implicit `Span<T>` conversions, partial constructors and events, user-defined compound assignment operators | |
+| Others | more implicit `Span<T>` conversions, partial constructors and events, user-defined compound assignment operators | [Advanced 7](../../advanced/07-span-and-stackalloc/README.md) (`Span<T>`) |
 
 How extension members are written: inside a static class, write an `extension(receiver)` block, and its members behave as if they belonged to the receiver type. With only a type and no parameter name, the block holds static extension members:
 
