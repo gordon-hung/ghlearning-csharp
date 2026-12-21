@@ -1,12 +1,12 @@
 # ghlearning-csharp
 
-Gordon Hung Learning CSharp 101
+Gordon Hung Learning CSharp
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-## C# from Zero: Learning Notes for Complete Beginners
+## C# Learning Notes: 33 Chapters from Zero to Advanced
 
-Thirty-three chapters of notes for people who have never written a program. They start from installing the tools, cover the fundamentals of C#, the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), LINQ and async, trace how the language evolved from C# 1.0 to C# 15, and go on to advanced topics such as reflection, garbage collection, performance, native interop and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Thirty-three chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ and async, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, garbage collection, performance, native interop and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 

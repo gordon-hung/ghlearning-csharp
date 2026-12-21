@@ -1,12 +1,12 @@
 # ghlearning-csharp
 
-Gordon Hung Learning CSharp 101
+Gordon Hung Learning CSharp
 
 [English](README.md) ｜ 繁體中文
 
-## C# 零基礎學習筆記：給完全新手的 33 章
+## C# 學習筆記：從零基礎到進階的 33 章
 
-這份筆記共 33 章，寫給從沒寫過程式的人：從安裝工具開始，涵蓋 C# 的基礎觀念、SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice）、LINQ、非同步，整理 C# 從 1.0 到 15 的版本演進，再延伸到反射、記憶體回收、效能、原生互通性與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記共 33 章，從沒寫過程式的人也能從頭讀起：從安裝工具開始，打好 C# 的基礎觀念，認識 LINQ 與非同步，並整理 C# 從 1.0 到 15 的版本演進。基礎打穩之後，再延伸到 SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice），以及反射、記憶體回收、效能、原生互通性與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
