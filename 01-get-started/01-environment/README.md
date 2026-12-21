@@ -75,7 +75,7 @@ Three points: `Console.WriteLine` means "print one line on the screen"; text mus
 
   Older material online often uses this form. Both do the same thing; the compiler wraps top-level statements in a `Main` for you.
 - **No `using System;` needed**: the project enables `ImplicitUsings`, which relies on C# 10 `global using`, so common namespaces are imported automatically.
-- For the full version-by-version overview, see [Chapter 12](../../03-whats-new/12-csharp-versions-1-to-6/README.md), [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md) and [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
+- For the full version-by-version overview, see [Chapter 17](../../03-whats-new/17-csharp-versions-1-to-6/README.md), [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md) and [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 

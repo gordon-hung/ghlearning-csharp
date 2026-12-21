@@ -154,9 +154,9 @@ sealed class Car : Vehicle
 - **繼承、`virtual`／`override`、`abstract`、`sealed`、介面（C# 1.0）**：最早就有。
 - **預設介面成員（C# 8）**：介面裡可以直接寫方法的預設做法，實作的類別不寫就用預設。
 - **record 與 `with`（C# 9）**：適合只裝資料的型別，`a with { Age = 21 }` 複製一份並改掉一個值。
-- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。兩者都可以在[第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落實際執行。
+- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。兩者都可以在[第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落實際執行。
 
-預設介面成員與 record 見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)，聯集型別與封閉階層見 [第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)。
+預設介面成員與 record 見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，聯集型別與封閉階層見 [第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
@@ -168,8 +168,8 @@ sealed class Car : Vehicle
 - **`new` 一個抽象類別**：`new Vehicle()` 會編譯失敗（CS0144），要 `new` 它的子類別。
 - **繼承 `sealed` 類別**：`class Tandem : Bike` 會編譯失敗（CS0509）。
 - **用父類別型別的變數呼叫子類別才有的方法**：`pet.Fetch()` 會編譯失敗（CS1061）。先用 `is` 確認並取得子類別型別的變數。
-- **兩個介面有同名的方法，不知道怎麼分別實作**：用明確介面實作。介面的進階寫法（明確實作、預設介面方法、靜態抽象成員、共變數與反變數）見[第 19 章](../../07-advanced-topics/19-interfaces-and-variance/README.zh-TW.md)。
-- **補充：** `Vehicle.Describe()` 用的 `GetType().Name` 是反射：在執行時查出物件實際的型別。反射與屬性標記見[第 18 章](../../07-advanced-topics/18-reflection-and-attributes/README.zh-TW.md)。
+- **兩個介面有同名的方法，不知道怎麼分別實作**：用明確介面實作。介面的進階寫法（明確實作、預設介面方法、靜態抽象成員、共變數與反變數）見[第 24 章](../../07-advanced-topics/24-interfaces-and-variance/README.zh-TW.md)。
+- **補充：** `Vehicle.Describe()` 用的 `GetType().Name` 是反射：在執行時查出物件實際的型別。反射與屬性標記見[第 23 章](../../07-advanced-topics/23-reflection-and-attributes/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 

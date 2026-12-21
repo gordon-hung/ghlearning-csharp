@@ -16,7 +16,7 @@ This chapter is where the program first "understands the user": it reads input, 
 
 **Analogy:** the program is a front-desk clerk. `Console.Write` is asking a question, `Console.ReadLine` is listening to the answer. What the customer says is always "a piece of text"; even if they say "25", it has to go through `int.Parse` before it becomes a number you can add to.
 
-**What is `?? ""`?** In special cases `ReadLine()` may get nothing at all (null). `?? ""` means "if it's empty, use an empty string instead". For now, treat it as a fixed pattern; Chapter 11 comes back to it.
+**What is `?? ""`?** In special cases `ReadLine()` may get nothing at all (null). `?? ""` means "if it's empty, use an empty string instead". For now, treat it as a fixed pattern; Chapter 16 comes back to it.
 
 **Integer division:** dividing two integers keeps only the whole part; the fraction is simply dropped (not rounded). To get decimals, one side must be a decimal. `%` gives the remainder, often used to test divisibility or convert time units.
 
@@ -61,11 +61,11 @@ Before running it, guess the result of `7 / 2`. Most people guess 3.5, but it's 
 - **`string?` nullable reference types (C# 8)**: the project enables `Nullable`, so the compiler tracks "could this variable be null?". `Console.ReadLine()` returns `string?`, so writing `string name = Console.ReadLine();` produces warning CS8600 (converting null literal or possible null value to non-nullable type). The `?? ""` in the example code handles exactly that.
 - **`??=` (C# 8)**: `nickname ??= "無名氏";` assigns only when `nickname` is null.
 
-Examples of these operators are in [Chapter 12](../../03-whats-new/12-csharp-versions-1-to-6/README.md) and [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md).
+Examples of these operators are in [Chapter 17](../../03-whats-new/17-csharp-versions-1-to-6/README.md) and [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md).
 
 ### Common mistakes
 
-- **Typing something that is not a number**: typing "二十" (twenty, in words) for the age makes the program throw a `FormatException` and stop. This is expected; Chapter 11 shows how to catch it.
+- **Typing something that is not a number**: typing "二十" (twenty, in words) for the age makes the program throw a `FormatException` and stop. This is expected; Chapter 16 shows how to catch it.
 - **Adding text directly**: `"3" + "4"` gives `"34"`, not 7.
 - **Mixing up `Write` and `WriteLine`**: `Write` does not start a new line, which suits prompts because the cursor stays right after the question.
 - **`%` feels unfamiliar**: think of an everyday example: 23 eggs packed 6 to a box fill 3 boxes with 5 left over; `23 / 6` is 3 and `23 % 6` is 5.

@@ -80,6 +80,10 @@ When registering, you choose a **lifetime**:
 
 ASP.NET Core, Worker Service and other .NET apps have this container built in: you register services with `builder.Services.Add...` in `Program.cs`, the same way as here.
 
+#### From classes to whole programs
+
+All five principles are about how to divide a class or an interface. Scale the same ideas up to a whole program and you get application architecture: [Chapter 11](../11-three-tier-architecture/README.md) starts with the original three-tier architecture and the problems it runs into without dependency inversion; dependency inversion grows into Clean Architecture in [Chapter 12](../12-clean-architecture/README.md), single responsibility and encapsulation extend into the DDD domain model in [Chapter 13](../13-ddd-domain-model/README.md), the open/closed principle maps onto Vertical Slice in [Chapter 14](../14-vertical-slice-architecture/README.md) (a new feature is just another slice), and [Chapter 15](../15-architecture-comparison/README.md) compares them side by side.
+
 ### Example code
 
 This chapter's project references one NuGet package, `Microsoft.Extensions.DependencyInjection`, to demonstrate the DI container; see [`10-solid-principles.csproj`](10-solid-principles.csproj).
@@ -400,7 +404,7 @@ The output is in Traditional Chinese: 違反 means "violation" and 改善 means 
 - **Primary constructors (C# 12)**: `class OrderService(INotifier notifier)` puts the constructor parameters right after the class name, and `notifier` can be used throughout the class. A class that receives dependencies usually just stores them, so a primary constructor is the shortest way to write it, and the DI container understands it too.
 - **Collection expressions (C# 12)**: `[new NoDiscount(), new VipDiscount(), ...]` creates the list.
 
-For records see [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md); for primary constructors and collection expressions see [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
+For records see [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md); for primary constructors and collection expressions see [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 
@@ -410,7 +414,7 @@ For records see [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/READM
 - **A subclass that throws `NotSupportedException` or ignores the base class's settings**: this breaks Liskov substitution, and callers can only avoid it by remembering which subclasses not to use.
 - **Thinking that using a DI container means you follow dependency inversion**: if a class still `new`s concrete classes inside its methods, or pulls services from the container by hand (`provider.GetService` inside business logic), the dependencies are still hidden. Dependencies should be constructor parameters, visible at a glance.
 - **Mismatched lifetimes**: if a `Singleton` service depends on a `Scoped` service, the scoped one is held forever and ends up shared by the whole program. The rule: a long-lived service shouldn't depend on a short-lived one.
-- **Forgetting to dispose the container**: `ServiceProvider` disposes the services it created that implement `IDisposable`. The example uses `using` so they're released at the end (for `Dispose` and `using`, see [Chapter 11](../11-exception-handling/README.md) and [Chapter 21](../../07-advanced-topics/21-garbage-collection/README.md)).
+- **Forgetting to dispose the container**: `ServiceProvider` disposes the services it created that implement `IDisposable`. The example uses `using` so they're released at the end (for `Dispose` and `using`, see [Chapter 16](../16-exception-handling/README.md) and [Chapter 26](../../07-advanced-topics/26-garbage-collection/README.md)).
 
 ### Sources and further reading
 
@@ -435,4 +439,4 @@ dotnet run
 
 ---
 
-[← Previous](../09-inheritance-and-interfaces/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../11-exception-handling/README.md)
+[← Previous](../09-inheritance-and-interfaces/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../11-three-tier-architecture/README.md)

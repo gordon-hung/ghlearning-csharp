@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | `class` 類別 | 有行為、狀態會改變的物件；大多數自訂型別都是類別 | 這一章、[第 8 章](../08-encapsulation/README.zh-TW.md)、[第 9 章](../09-inheritance-and-interfaces/README.zh-TW.md) |
 | `struct` 結構 | 小而輕的值，例如座標點 | 這一章 |
-| `record` | 主要用來裝資料，用「值」比較是否相等 | [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md) |
+| `record` | 主要用來裝資料，用「值」比較是否相等 | [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md) |
 | `enum` 列舉 | 一組有名字的固定選項 | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
 | `interface` 介面 | 不同型別共同遵守的規定 | [第 9 章](../09-inheritance-and-interfaces/README.zh-TW.md) |
 
@@ -96,7 +96,7 @@ struct Point                   // 結構：小而輕的值
 
 ### C# 版本小知識
 
-- **類別、結構（C# 1.0）**：最早就有。結構 `struct` 適合「小而輕的值」，這一章的範例就有一個，更多例子見 [第 12 章](../../03-whats-new/12-csharp-versions-1-to-6/README.zh-TW.md)。
+- **類別、結構（C# 1.0）**：最早就有。結構 `struct` 適合「小而輕的值」，這一章的範例就有一個，更多例子見 [第 17 章](../../03-whats-new/17-csharp-versions-1-to-6/README.zh-TW.md)。
 - **物件初始設定式（C# 3.0）**：建立物件時順便設定欄位或屬性，不用一行一行寫。
 - **目標型別 `new`（C# 9）**：左邊已經寫了型別，右邊可以只寫 `new()`。
 
@@ -105,7 +105,7 @@ Dog dog1 = new Dog { Name = "小白", Age = 3 };   // 物件初始設定式
 Dog dog2 = new() { Name = "阿黃", Age = 5 };     // 目標型別 new
 ```
 
-- **record（C# 9）**：只用來裝資料的類別，可以改用 record，一行就能宣告，還會自動用「值」比較兩個物件是否相等。見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)。
+- **record（C# 9）**：只用來裝資料的類別，可以改用 record，一行就能宣告，還會自動用「值」比較兩個物件是否相等。見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)。
 
 ### 常見錯誤
 

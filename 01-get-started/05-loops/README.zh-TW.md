@@ -75,8 +75,8 @@ IEnumerable<int> Countdown(int from)
 ### C# 版本小知識
 
 - **`for`、`while`、`foreach`（C# 1.0）**：最早就有。
-- **迭代器 `yield return`（C# 2.0）**：自己寫一個能被 `foreach` 走訪的序列，一次給一個值，範例最後一段就是。更多例子見 [第 12 章](../../03-whats-new/12-csharp-versions-1-to-6/README.zh-TW.md)。
-- **`await foreach`（C# 8）**：走訪「每個值都要等一下才拿得到」的非同步串流。見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)。
+- **迭代器 `yield return`（C# 2.0）**：自己寫一個能被 `foreach` 走訪的序列，一次給一個值，範例最後一段就是。更多例子見 [第 17 章](../../03-whats-new/17-csharp-versions-1-to-6/README.zh-TW.md)。
+- **`await foreach`（C# 8）**：走訪「每個值都要等一下才拿得到」的非同步串流。見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)。
 - **標籤 `break`／`continue`（C# 15）**：巢狀迴圈裡，`break` 只會離開最內層。C# 15 起可以替外層迴圈取名字，直接跳出外層：
 
   ```csharp
@@ -93,7 +93,7 @@ IEnumerable<int> Countdown(int from)
   }
   ```
 
-  這段需要 C# 15（.NET 11 SDK），這份筆記的範例專案就是用它。同樣的程式碼在[第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落可以實際執行。
+  這段需要 C# 15（.NET 11 SDK），這份筆記的範例專案就是用它。同樣的程式碼在[第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落可以實際執行。
 
 ### 常見錯誤
 

@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp 101
 
 [English](README.md) ｜ 繁體中文
 
-## C# 零基礎學習筆記：給完全新手的 28 章
+## C# 零基礎學習筆記：給完全新手的 33 章
 
-這份筆記共 28 章，寫給從沒寫過程式的人：從安裝工具開始，涵蓋 C# 的基礎觀念、SOLID 設計原則、LINQ、非同步，整理 C# 從 1.0 到 15 的版本演進，再延伸到反射、記憶體回收、效能、原生互通性與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記共 33 章，寫給從沒寫過程式的人：從安裝工具開始，涵蓋 C# 的基礎觀念、SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice）、LINQ、非同步，整理 C# 從 1.0 到 15 的版本演進，再延伸到反射、記憶體回收、效能、原生互通性與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
-章號在全 repo 連續編號（1–28），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
+章號在全 repo 連續編號（1–33），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
 
 ### 入門（`01-get-started/`）
 
@@ -25,95 +25,103 @@ Gordon Hung Learning CSharp 101
 
 ### 基礎（`02-fundamentals/`）
 
+第 11–15 章（三層架構、Clean Architecture、DDD、Vertical Slice 與架構比較）在 C# 目錄裡沒有，內容取自 .NET 架構指南（[常見的 Web 應用程式架構](https://learn.microsoft.com/zh-tw/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures)、[微服務領域模型](https://learn.microsoft.com/zh-tw/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model)）與微軟 MVP 的文章；放在第 10 章 SOLID 之後，因為它們是同一組設計原則放大到整個程式。
+
 | 章 | 主題 |
 | --- | --- |
 | 7 | [類別與物件](02-fundamentals/07-classes-and-objects/README.zh-TW.md) |
 | 8 | [封裝、屬性與建構函式](02-fundamentals/08-encapsulation/README.zh-TW.md) |
 | 9 | [繼承、多型與介面](02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md) |
 | 10 | [SOLID 五大原則與依賴注入](02-fundamentals/10-solid-principles/README.zh-TW.md) |
-| 11 | [例外處理](02-fundamentals/11-exception-handling/README.zh-TW.md) |
+| 11 | [三層架構：展示層、商業邏輯層與資料存取層](02-fundamentals/11-three-tier-architecture/README.zh-TW.md) |
+| 12 | [Clean Architecture：依賴朝內的分層](02-fundamentals/12-clean-architecture/README.zh-TW.md) |
+| 13 | [DDD 領域模型：實體、值物件、聚合根與領域事件](02-fundamentals/13-ddd-domain-model/README.zh-TW.md) |
+| 14 | [Vertical Slice Architecture：依功能切片](02-fundamentals/14-vertical-slice-architecture/README.zh-TW.md) |
+| 15 | [架構比較：傳統分層、Clean Architecture、DDD 與 Vertical Slice](02-fundamentals/15-architecture-comparison/README.zh-TW.md) |
+| 16 | [例外處理](02-fundamentals/16-exception-handling/README.zh-TW.md) |
 
 ### 新功能（`03-whats-new/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 12 | [C# 版本演進（一）：C# 1.0–6.0](03-whats-new/12-csharp-versions-1-to-6/README.zh-TW.md) |
-| 13 | [C# 版本演進（二）：C# 7.0–10](03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md) |
-| 14 | [C# 版本演進（三）：C# 11–15](03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md) |
+| 17 | [C# 版本演進（一）：C# 1.0–6.0](03-whats-new/17-csharp-versions-1-to-6/README.zh-TW.md) |
+| 18 | [C# 版本演進（二）：C# 7.0–10](03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md) |
+| 19 | [C# 版本演進（三）：C# 11–15](03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md) |
 
 ### LINQ（`04-linq/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 15 | [Dictionary 與 LINQ 入門](04-linq/15-dictionary-and-linq/README.zh-TW.md) |
+| 20 | [Dictionary 與 LINQ 入門](04-linq/20-dictionary-and-linq/README.zh-TW.md) |
 
 ### 非同步程式設計（`05-asynchronous-programming/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 16 | [非同步 async/await 基礎](05-asynchronous-programming/16-async-await/README.zh-TW.md) |
+| 21 | [非同步 async/await 基礎](05-asynchronous-programming/21-async-await/README.zh-TW.md) |
 
 ### 語言概念（`06-csharp-concepts/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 17 | [方法](06-csharp-concepts/17-methods/README.zh-TW.md) |
+| 22 | [方法](06-csharp-concepts/22-methods/README.zh-TW.md) |
 
 ### 進階主題（`07-advanced-topics/`）
 
-第 21 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 24–27 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的最後。
+第 26 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 29–32 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的最後。
 
 | 章 | 主題 |
 | --- | --- |
-| 18 | [反射與屬性標記（attribute）](07-advanced-topics/18-reflection-and-attributes/README.zh-TW.md) |
-| 19 | [介面實作、預設介面方法與共變數／反變數](07-advanced-topics/19-interfaces-and-variance/README.zh-TW.md) |
-| 20 | [表達式樹（expression tree）](07-advanced-topics/20-expression-trees/README.zh-TW.md) |
-| 21 | [記憶體回收（GC）：受控堆積、世代、LOH／POH、Dispose 模式與觀察工具](07-advanced-topics/21-garbage-collection/README.zh-TW.md) |
-| 22 | [原生互通性：P/Invoke、`LibraryImport` 與 `unsafe` 程式碼](07-advanced-topics/22-native-interop/README.zh-TW.md) |
-| 23 | [`Span<T>`、`ref struct` 與 `stackalloc`（含 `ArrayPool<T>`）](07-advanced-topics/23-span-and-stackalloc/README.zh-TW.md) |
-| 24 | [Dictionary 與 ConcurrentDictionary](07-advanced-topics/24-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
-| 25 | [生產者／消費者佇列：`Channel<T>`、`ConcurrentQueue<T>`、`BlockingCollection<T>` 與 TPL Dataflow](07-advanced-topics/25-producer-consumer-queues/README.zh-TW.md) |
-| 26 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](07-advanced-topics/26-locking-in-dotnet/README.zh-TW.md) |
-| 27 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](07-advanced-topics/27-lazy-and-thread-local/README.zh-TW.md) |
+| 23 | [反射與屬性標記（attribute）](07-advanced-topics/23-reflection-and-attributes/README.zh-TW.md) |
+| 24 | [介面實作、預設介面方法與共變數／反變數](07-advanced-topics/24-interfaces-and-variance/README.zh-TW.md) |
+| 25 | [表達式樹（expression tree）](07-advanced-topics/25-expression-trees/README.zh-TW.md) |
+| 26 | [記憶體回收（GC）：受控堆積、世代、LOH／POH、Dispose 模式與觀察工具](07-advanced-topics/26-garbage-collection/README.zh-TW.md) |
+| 27 | [原生互通性：P/Invoke、`LibraryImport` 與 `unsafe` 程式碼](07-advanced-topics/27-native-interop/README.zh-TW.md) |
+| 28 | [`Span<T>`、`ref struct` 與 `stackalloc`（含 `ArrayPool<T>`）](07-advanced-topics/28-span-and-stackalloc/README.zh-TW.md) |
+| 29 | [Dictionary 與 ConcurrentDictionary](07-advanced-topics/29-dictionary-vs-concurrent-dictionary/README.zh-TW.md) |
+| 30 | [生產者／消費者佇列：`Channel<T>`、`ConcurrentQueue<T>`、`BlockingCollection<T>` 與 TPL Dataflow](07-advanced-topics/30-producer-consumer-queues/README.zh-TW.md) |
+| 31 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](07-advanced-topics/31-locking-in-dotnet/README.zh-TW.md) |
+| 32 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](07-advanced-topics/32-lazy-and-thread-local/README.zh-TW.md) |
 
 ### Roslyn SDK（`08-roslyn-sdk/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 28 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/28-roslyn-sdk/README.zh-TW.md) |
+| 33 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/33-roslyn-sdk/README.zh-TW.md) |
 
 ### 效能量測
 
-進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 19、22、28 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 24、27、33 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
 | 章 | 量測專案 | 報告 |
 | --- | --- | --- |
-| 18 | [反射與屬性標記](benchmarks/18-reflection-benchmarks/README.zh-TW.md) | [讀屬性](benchmarks/18-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md)、[讀屬性標記](benchmarks/18-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
-| 20 | [表達式樹](benchmarks/20-expression-tree-benchmarks/README.zh-TW.md) | [執行與編譯](benchmarks/20-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
-| 21 | [記憶體回收](benchmarks/21-gc-benchmarks/README.zh-TW.md) | [物件配置](benchmarks/21-gc-benchmarks/results/ObjectAllocationBenchmarks-report-github.md)、[陣列與 LOH](benchmarks/21-gc-benchmarks/results/ArrayAllocationBenchmarks-report-github.md)、[工作站與伺服器 GC](benchmarks/21-gc-benchmarks/results/GcFlavorBenchmarks-report-github.md) |
-| 23 | [Span<T> 與暫存緩衝區](benchmarks/23-span-benchmarks/README.zh-TW.md) | [切字串加總](benchmarks/23-span-benchmarks/results/CsvSumBenchmarks-report-github.md)、[暫存緩衝區](benchmarks/23-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
-| 24 | [Dictionary 與 ConcurrentDictionary](benchmarks/24-dictionary-benchmarks/README.zh-TW.md) | [單執行緒](benchmarks/24-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入](benchmarks/24-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
-| 25 | [生產者／消費者佇列](benchmarks/25-producer-consumer-benchmarks/README.zh-TW.md) | [沒有容量上限](benchmarks/25-producer-consumer-benchmarks/results/UnboundedQueueBenchmarks-report-github.md)、[有容量上限](benchmarks/25-producer-consumer-benchmarks/results/BoundedQueueBenchmarks-report-github.md) |
-| 26 | [lock、Lock 與 SemaphoreSlim](benchmarks/26-locking-benchmarks/README.zh-TW.md) | [沒有競爭](benchmarks/26-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[有競爭](benchmarks/26-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
-| 27 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](benchmarks/27-lazy-benchmarks/README.zh-TW.md) | [初始化後讀取](benchmarks/27-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[第一次取值](benchmarks/27-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
+| 23 | [反射與屬性標記](benchmarks/23-reflection-benchmarks/README.zh-TW.md) | [讀屬性](benchmarks/23-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md)、[讀屬性標記](benchmarks/23-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
+| 25 | [表達式樹](benchmarks/25-expression-tree-benchmarks/README.zh-TW.md) | [執行與編譯](benchmarks/25-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
+| 26 | [記憶體回收](benchmarks/26-gc-benchmarks/README.zh-TW.md) | [物件配置](benchmarks/26-gc-benchmarks/results/ObjectAllocationBenchmarks-report-github.md)、[陣列與 LOH](benchmarks/26-gc-benchmarks/results/ArrayAllocationBenchmarks-report-github.md)、[工作站與伺服器 GC](benchmarks/26-gc-benchmarks/results/GcFlavorBenchmarks-report-github.md) |
+| 28 | [Span<T> 與暫存緩衝區](benchmarks/28-span-benchmarks/README.zh-TW.md) | [切字串加總](benchmarks/28-span-benchmarks/results/CsvSumBenchmarks-report-github.md)、[暫存緩衝區](benchmarks/28-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
+| 29 | [Dictionary 與 ConcurrentDictionary](benchmarks/29-dictionary-benchmarks/README.zh-TW.md) | [單執行緒](benchmarks/29-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md)、[多執行緒寫入](benchmarks/29-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
+| 30 | [生產者／消費者佇列](benchmarks/30-producer-consumer-benchmarks/README.zh-TW.md) | [沒有容量上限](benchmarks/30-producer-consumer-benchmarks/results/UnboundedQueueBenchmarks-report-github.md)、[有容量上限](benchmarks/30-producer-consumer-benchmarks/results/BoundedQueueBenchmarks-report-github.md) |
+| 31 | [lock、Lock 與 SemaphoreSlim](benchmarks/31-locking-benchmarks/README.zh-TW.md) | [沒有競爭](benchmarks/31-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[有競爭](benchmarks/31-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+| 32 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](benchmarks/32-lazy-benchmarks/README.zh-TW.md) | [初始化後讀取](benchmarks/32-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[第一次取值](benchmarks/32-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 
 ## 建議閱讀順序
 
 章號跟著官方目錄的分區走，不是由淺入深的順序。從零開始的話，建議照下面的順序讀：
 
 1. **先能跑，再談概念（第 1 章）**：剛開始最大的門檻是「環境裝不起來」。第 1 章只做一件事：讓螢幕印出自己寫的字。
-2. **程序式基礎（第 2–5、17、6 章）**：變數、判斷、迴圈、方法、集合是所有語言共通的地基。第 17 章「方法」在官方目錄歸在「語言概念」，但建議讀完迴圈就接著讀。太早跳進 OOP，會連「物件裡在跑什麼」都看不懂。
+2. **程序式基礎（第 2–5、22、6 章）**：變數、判斷、迴圈、方法、集合是所有語言共通的地基。第 22 章「方法」在官方目錄歸在「語言概念」，但建議讀完迴圈就接著讀。太早跳進 OOP，會連「物件裡在跑什麼」都看不懂。
 3. **OOP 分三步，再談設計原則（第 7–10 章）**：類別與物件 → 封裝 → 繼承與介面，一次只加一個觀念，沿用同一個「寵物」和「銀行帳戶」例子往上疊。接著用第 10 章的 SOLID 原則，看類別和介面怎麼切分，程式才好改。
-4. **集合進階、例外、非同步（第 15、11、16 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
-5. **C# 版本演進（第 12–14 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及其他各章的寫法來自哪一版。第 1–11、15–17 章各有一節「C# 版本小知識」連到這裡。
-6. **進階主題與 Roslyn SDK（第 18–28 章）**：建立在基礎之上的主題，例如反射、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列與 Roslyn SDK。熟悉前面的基礎之後再讀。
+4. **應用程式架構（第 11–15 章）**：把 SOLID 的想法放大到整個程式：先看最早的三層架構和它的問題，再看 Clean Architecture 怎麼讓依賴朝內、DDD 把規則寫進物件、Vertical Slice 依功能切片，最後一章比較它們並給選擇建議。寫過幾個比較大的程式、開始覺得「改一處要動很多地方」時再讀，體會會更深。
+5. **集合進階、例外、非同步（第 20、16、21 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
+6. **C# 版本演進（第 17–19 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及其他各章的寫法來自哪一版。第 1–16、20–22 章各有一節「C# 版本小知識」連到這裡。
+7. **進階主題與 Roslyn SDK（第 23–33 章）**：建立在基礎之上的主題，例如反射、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列與 Roslyn SDK。熟悉前面的基礎之後再讀。
 
 ## 每章的結構
 
 - **重點摘要**：這一章涵蓋的觀念，一份簡短清單。
 - **觀念講解**：一次一個觀念，先給生活比喻，再給程式碼。
 - **範例程式**：就是該章資料夾裡的 `Program.cs`，可以直接執行。
-- **C# 版本小知識**（第 1–11、15–17 章）：這一章的寫法來自哪個 C# 版本，並連到第 12–14 章。
+- **C# 版本小知識**（第 1–16、20–22 章）：這一章的寫法來自哪個 C# 版本，並連到第 17–19 章。
 - **常見錯誤**：新手最常卡住的地方，以及怎麼排除。
 - **資料來源與延伸閱讀**：這一章依據的官方文件（Microsoft Learn、.NET 官方部落格、dotnet GitHub），每個連結都實際打開確認過。
 
@@ -156,21 +164,21 @@ dotnet run
 dotnet run --project 01-get-started/05-loops
 ```
 
-其他區塊的範例用法相同，例如 `dotnet run --project 07-advanced-topics/24-dictionary-vs-concurrent-dictionary`。
+其他區塊的範例用法相同，例如 `dotnet run --project 07-advanced-topics/29-dictionary-vs-concurrent-dictionary`。
 
 效能量測放在 `benchmarks/` 底下，一定要用 Release 組態執行（全部跑完需要幾分鐘）：
 
 ```
-dotnet run -c Release --project benchmarks/24-dictionary-benchmarks
+dotnet run -c Release --project benchmarks/29-dictionary-benchmarks
 ```
 
-一次建置全部 36 個專案，也就是 28 章的範例，以及 8 個量測專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 41 個專案，也就是 33 章的範例，以及 8 個量測專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp.slnx
 ```
 
-第 3、4、11 章的範例會等你在終端機輸入資料。
+第 3、4、16 章的範例會等你在終端機輸入資料。
 
 ## 專案結構
 
@@ -191,23 +199,23 @@ ghlearning-csharp/
 │   │   └── 01-environment.csproj
 │   ├── 02-variables-and-types/
 │   └── …（第 1–6 章，結構相同）
-├── 02-fundamentals/           基礎：第 7–11 章
-├── 03-whats-new/              新功能：第 12–14 章
-├── 04-linq/                   LINQ：第 15 章
-├── 05-asynchronous-programming/  非同步程式設計：第 16 章
-├── 06-csharp-concepts/        語言概念：第 17 章
-├── 07-advanced-topics/        進階主題：第 18–27 章
-├── 08-roslyn-sdk/             Roslyn SDK：第 28 章
+├── 02-fundamentals/           基礎：第 7–16 章
+├── 03-whats-new/              新功能：第 17–19 章
+├── 04-linq/                   LINQ：第 20 章
+├── 05-asynchronous-programming/  非同步程式設計：第 21 章
+├── 06-csharp-concepts/        語言概念：第 22 章
+├── 07-advanced-topics/        進階主題：第 23–32 章
+├── 08-roslyn-sdk/             Roslyn SDK：第 33 章
 └── benchmarks/
-    ├── 18-reflection-benchmarks/   第 18 章的 BenchmarkDotNet 專案（編號與章號相同）
+    ├── 23-reflection-benchmarks/   第 23 章的 BenchmarkDotNet 專案（編號與章號相同）
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）
-    ├── 20-expression-tree-benchmarks/
-    ├── 21-gc-benchmarks/
-    ├── 23-span-benchmarks/
-    ├── 24-dictionary-benchmarks/
-    ├── 25-producer-consumer-benchmarks/
-    ├── 26-locking-benchmarks/
-    └── 27-lazy-benchmarks/
+    ├── 25-expression-tree-benchmarks/
+    ├── 26-gc-benchmarks/
+    ├── 28-span-benchmarks/
+    ├── 29-dictionary-benchmarks/
+    ├── 30-producer-consumer-benchmarks/
+    ├── 31-locking-benchmarks/
+    └── 32-lazy-benchmarks/
 ```
 
 ## 資料來源
@@ -217,4 +225,4 @@ ghlearning-csharp/
 - [Microsoft Learn：在 Windows 安裝 .NET](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn：C# 的歷史](https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-version-history)
 
-所有範例程式（包含第 14 章的 C# 15 功能）皆已用 .NET SDK 11.0.101（.NET 11.0.1）實際編譯執行。效能報告在 .NET 11.0.1 上產生，使用 BenchmarkDotNet 0.16.0-preview.2，因為最新的正式版 0.15.8 還不認得 .NET 11；完整環境見各份報告。
+所有範例程式（包含第 19 章的 C# 15 功能）皆已用 .NET SDK 11.0.101（.NET 11.0.1）實際編譯執行。效能報告在 .NET 11.0.1 上產生，使用 BenchmarkDotNet 0.16.0-preview.2，因為最新的正式版 0.15.8 還不認得 .NET 11；完整環境見各份報告。

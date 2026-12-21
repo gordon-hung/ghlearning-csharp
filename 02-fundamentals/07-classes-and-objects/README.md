@@ -36,7 +36,7 @@ A reference type is like a shared online document: share the link and everyone e
 | --- | --- | --- |
 | `class` | objects with behavior and changing state; most custom types are classes | this chapter, [Chapter 8](../08-encapsulation/README.md), [Chapter 9](../09-inheritance-and-interfaces/README.md) |
 | `struct` | small, lightweight values such as a coordinate point | this chapter |
-| `record` | mainly holding data, compared by value | [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md) |
+| `record` | mainly holding data, compared by value | [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md) |
 | `enum` | a fixed set of named options | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
 | `interface` | a contract that different types follow | [Chapter 9](../09-inheritance-and-interfaces/README.md) |
 
@@ -96,7 +96,7 @@ Output: "小白：汪汪！", "阿黃：汪汪！" (Woof!) and "阿黃 現在 6 
 
 ### C# version notes
 
-- **Classes and structs (C# 1.0)**: there from the start. A `struct` suits "small, lightweight values"; this chapter's example has one, and there are more in [Chapter 12](../../03-whats-new/12-csharp-versions-1-to-6/README.md).
+- **Classes and structs (C# 1.0)**: there from the start. A `struct` suits "small, lightweight values"; this chapter's example has one, and there are more in [Chapter 17](../../03-whats-new/17-csharp-versions-1-to-6/README.md).
 - **Object initializers (C# 3.0)**: set fields or properties while creating the object, instead of one line each.
 - **Target-typed `new` (C# 9)**: when the left side already names the type, the right side can be just `new()`.
 
@@ -105,7 +105,7 @@ Dog dog1 = new Dog { Name = "小白", Age = 3 };   // object initializer
 Dog dog2 = new() { Name = "阿黃", Age = 5 };     // target-typed new
 ```
 
-- **Records (C# 9)**: a class that only holds data can be a record instead: one line to declare, and two objects are compared by "value". See [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md).
+- **Records (C# 9)**: a class that only holds data can be a record instead: one line to declare, and two objects are compared by "value". See [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md).
 
 ### Common mistakes
 

@@ -80,6 +80,10 @@ SOLID 是五條物件導向設計原則的字首，目的都一樣：需求改�
 
 ASP.NET Core、Worker Service 等 .NET 應用程式內建的就是這個容器，在 `Program.cs` 用 `builder.Services.Add...` 登記服務，寫法和這裡相同。
 
+#### 從類別到整個程式
+
+這五條原則都是在談「一個類別、一個介面」怎麼切。把同樣的想法放大到整個程式，就是應用程式架構：[第 11 章](../11-three-tier-architecture/README.zh-TW.md)先看最早的三層架構，以及它少了依賴反轉會遇到的問題；依賴反轉放大成 [第 12 章](../12-clean-architecture/README.zh-TW.md)的 Clean Architecture，單一職責與封裝延伸到 [第 13 章](../13-ddd-domain-model/README.zh-TW.md)的 DDD 領域模型，開放封閉原則對應到 [第 14 章](../14-vertical-slice-architecture/README.zh-TW.md)的 Vertical Slice（新增功能就是多一個切片），[第 15 章](../15-architecture-comparison/README.zh-TW.md)再把它們放在一起比較。
+
 ### 範例程式
 
 這一章的專案多參考了一個 NuGet 套件 `Microsoft.Extensions.DependencyInjection`，用來示範 DI 容器，見 [`10-solid-principles.csproj`](10-solid-principles.csproj)。
@@ -398,7 +402,7 @@ INotifier 是同一個物件？True
 - **主要建構函式（C# 12）**：`class OrderService(INotifier notifier)` 把建構函式參數直接寫在類別名稱後面，整個類別都能使用 `notifier`。依賴注入的類別通常只是「收下依賴、存起來」，用主要建構函式最精簡；DI 容器一樣看得懂。
 - **集合運算式（C# 12）**：`[new NoDiscount(), new VipDiscount(), ...]` 建立清單。
 
-record 見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)，主要建構函式與集合運算式見 [第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)。
+record 見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，主要建構函式與集合運算式見 [第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
@@ -408,7 +412,7 @@ record 見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-
 - **子類別丟出 `NotSupportedException` 或忽略父類別的設定**：違反里氏替換，呼叫端只能靠「記得哪些子類別不能用」來避開。
 - **以為用了 DI 容器就符合依賴反轉**：如果類別在方法裡又 `new` 具體類別，或從容器手動拿服務（`provider.GetService` 寫在商業邏輯裡），依賴還是藏在裡面。依賴應該寫在建構函式參數上，一眼就看得出來。
 - **生命週期搭配錯誤**：`Singleton` 的服務依賴 `Scoped` 的服務，`Scoped` 會被一直留著，變成整個程式共用。原則是長壽的服務不要依賴短命的服務。
-- **忘了 `Dispose` 容器**：`ServiceProvider` 會負責釋放它建立、實作了 `IDisposable` 的服務，範例用 `using` 確保結束時釋放（`Dispose` 與 `using` 見[第 11 章](../11-exception-handling/README.zh-TW.md)與[第 21 章](../../07-advanced-topics/21-garbage-collection/README.zh-TW.md)）。
+- **忘了 `Dispose` 容器**：`ServiceProvider` 會負責釋放它建立、實作了 `IDisposable` 的服務，範例用 `using` 確保結束時釋放（`Dispose` 與 `using` 見[第 16 章](../16-exception-handling/README.zh-TW.md)與[第 26 章](../../07-advanced-topics/26-garbage-collection/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 
@@ -433,4 +437,4 @@ dotnet run
 
 ---
 
-[← 上一章](../09-inheritance-and-interfaces/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../11-exception-handling/README.zh-TW.md)
+[← 上一章](../09-inheritance-and-interfaces/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../11-three-tier-architecture/README.zh-TW.md)

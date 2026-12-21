@@ -4,7 +4,7 @@
 
 ## 專案是什麼
 
-「C# 零基礎學習筆記」：28 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。資料夾依 Microsoft Learn C# 文件（[zh-TW 首頁](https://learn.microsoft.com/zh-tw/dotnet/csharp/)，目錄來源是 dotnet/docs 的 `docs/csharp/toc.yml`）的頂層區塊分區：入門（第 1–6 章）、基礎（第 7–11 章）、新功能（第 12–14 章，依〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進）、LINQ（第 15 章）、非同步程式設計（第 16 章）、語言概念（第 17 章）、進階主題（第 18–27 章：反射與屬性標記、介面的進階寫法與共變數／反變數、表達式樹、記憶體回收（取自 .NET 基礎文件的「記憶體回收」區，C# 目錄沒有）、原生互通性、`Span<T>`／`ref struct`／`stackalloc`、執行緒安全的集合、生產者／消費者佇列、鎖的選擇、延遲初始化與執行緒區域資料）、Roslyn SDK（第 28 章）。進階主題的效能數據由 `benchmarks/` 裡的 BenchmarkDotNet 專案量測。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
+「C# 零基礎學習筆記」：33 章知識學習筆記與可執行的範例程式，寫給從沒寫過程式的人自學。資料夾依 Microsoft Learn C# 文件（[zh-TW 首頁](https://learn.microsoft.com/zh-tw/dotnet/csharp/)，目錄來源是 dotnet/docs 的 `docs/csharp/toc.yml`）的頂層區塊分區：入門（第 1–6 章）、基礎（第 7–16 章，其中第 11–15 章的應用程式架構取自 .NET 架構指南，C# 目錄沒有）、新功能（第 17–19 章，依〈C# 的歷史〉整理 C# 1.0 到 C# 15 的版本演進）、LINQ（第 20 章）、非同步程式設計（第 21 章）、語言概念（第 22 章）、進階主題（第 23–32 章：反射與屬性標記、介面的進階寫法與共變數／反變數、表達式樹、記憶體回收（取自 .NET 基礎文件的「記憶體回收」區，C# 目錄沒有）、原生互通性、`Span<T>`／`ref struct`／`stackalloc`、執行緒安全的集合、生產者／消費者佇列、鎖的選擇、延遲初始化與執行緒區域資料）、Roslyn SDK（第 33 章）。進階主題的效能數據由 `benchmarks/` 裡的 BenchmarkDotNet 專案量測。內容是**知識筆記**，不是課程教材：只放觀念講解、比喻、範例程式和常見錯誤，不放課程或教學的編排。
 
 ## 目錄結構
 
@@ -36,8 +36,8 @@ benchmarks/NN-xxx-benchmarks/  第 NN 章的 BenchmarkDotNet 專案，NN 與章�
 ## 筆記寫法
 
 - **語言**：`README.md` 只放英文，`README.zh-TW.md` 只放繁體中文（zh-TW）。兩個檔案的內容要同步，標題下方第一行互相連結（`English ｜ [繁體中文](README.zh-TW.md)` 與 `[English](README.md) ｜ 繁體中文`）。技術名詞與程式識別字保留原文。
-- **每章結構**（兩種語言相同）：標題 → 語言切換 → 一句話引言 → 重點摘要／At a glance → 觀念講解／Concepts（含比喻）→ 範例程式／Example code → C# 版本小知識／C# version notes（第 1–11、15–17 章）→ 常見錯誤／Common mistakes → 資料來源與延伸閱讀／Sources and further reading → 執行範例／Run the example → 上一章／目錄／下一章導覽，依章號串起全部章節，跨資料夾也一樣（中文版連到 `README.zh-TW.md`，英文版連到 `README.md`；第 1 章沒有上一章，第 28 章沒有下一章）。
-- **版本功能要兩邊都寫**：第 12–14 章（`03-whats-new/`）介紹的語言功能如果和其他章的主題有關，要在那一章的「C# 版本小知識」補上說明並互相連結（進階主題的章沒有這一節，就在第 12–14 章的表格連到它）；反過來，其他章提到某個版本的功能，也要在第 12–14 章的表格裡找得到。
+- **每章結構**（兩種語言相同）：標題 → 語言切換 → 一句話引言 → 重點摘要／At a glance → 觀念講解／Concepts（含比喻）→ 範例程式／Example code → C# 版本小知識／C# version notes（第 1–16、20–22 章）→ 常見錯誤／Common mistakes → 資料來源與延伸閱讀／Sources and further reading → 執行範例／Run the example → 上一章／目錄／下一章導覽，依章號串起全部章節，跨資料夾也一樣（中文版連到 `README.zh-TW.md`，英文版連到 `README.md`；第 1 章沒有上一章，第 33 章沒有下一章）。
+- **版本功能要兩邊都寫**：第 17–19 章（`03-whats-new/`）介紹的語言功能如果和其他章的主題有關，要在那一章的「C# 版本小知識」補上說明並互相連結（進階主題的章沒有這一節，就在第 17–19 章的表格連到它）；反過來，其他章提到某個版本的功能，也要在第 17–19 章的表格裡找得到。
 - **用詞**：以「第 N 章／Chapter N」稱呼每一章（包括進階主題與 Roslyn SDK）。不要出現課程與教學的用語或編排，例如「課」「本課目標」「課堂」「作業」「練習」「考題」「講義」「學生」「老師」「教學提醒」，英文的 lesson、homework、exercise、quiz、exam、student、teacher、handout。範例程式裡的資料（例如 `isStudent`）不受此限。
 - **不放題目**：不要新增練習題、作業、參考解答或挑戰題。
 - **資料來源**：每一章都有「資料來源與延伸閱讀／Sources and further reading」。優先用官方來源（Microsoft Learn、.NET 官方部落格、dotnet GitHub 文件），其次是微軟 MVP 的文章或演講。每個連結都要實際打開確認存在、內容與主題相符，不要猜網址；中文版連 `learn.microsoft.com/zh-tw/...`，英文版連不含語系的網址，只有英文的來源在中文版標註「（英文）」。找不到可靠來源或內容是自己量測的，要照實註明。
@@ -47,7 +47,7 @@ benchmarks/NN-xxx-benchmarks/  第 NN 章的 BenchmarkDotNet 專案，NN 與章�
 ## 範例程式慣例
 
 - **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `01-get-started/06-arrays-and-lists/06-arrays-and-lists.csproj`；區塊資料夾也用兩位數順序加官方區塊名稱，例如 `02-fundamentals`。
-- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有四種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`02-fundamentals/10-solid-principles` 多一個 `Microsoft.Extensions.DependencyInjection`（目前 11.0.1）的 `PackageReference`（示範依賴注入）；`07-advanced-topics/22-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`08-roslyn-sdk/28-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`。BenchmarkDotNet 目前用 `0.16.0-preview.2`，因為 BenchmarkDotNet 的正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；等 BenchmarkDotNet 有支援 .NET 11 的正式版後，再換回正式版並重跑量測。
+- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有四種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`02-fundamentals/10-solid-principles` 多一個 `Microsoft.Extensions.DependencyInjection`（目前 11.0.1）的 `PackageReference`（示範依賴注入）；`07-advanced-topics/27-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`08-roslyn-sdk/33-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`。BenchmarkDotNet 目前用 `0.16.0-preview.2`，因為 BenchmarkDotNet 的正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；等 BenchmarkDotNet 有支援 .NET 11 的正式版後，再換回正式版並重跑量測。
 - **效能數據**：筆記裡的效能比較一律引用 `benchmarks/` 的 BenchmarkDotNet 報告，不寫手動用 `Stopwatch` 量的數字。量測專案放在 `benchmarks/` 而不是章的資料夾底下，以免被範例專案的 `.csproj` 一起編譯。改了量測程式要用 `dotnet run -c Release` 重跑，把 `BenchmarkDotNet.Artifacts/results/*-report-github.md`（已被 Git 忽略）複製到 `results/`，再同步更新筆記裡引用的數字。
 - **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
 - **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處。
@@ -74,9 +74,9 @@ dotnet run --project SS-section/NN-topic
 dotnet run -c Release --project benchmarks/NN-xxx-benchmarks
 ```
 
-第 24–27 章的多執行緒範例每次執行的數字和例外都可能不同，筆記裡要寫明輸出會隨執行與機器而變。第 22 章（原生互通性）的 Windows API 段落只在 Windows 上執行，Linux／macOS 的分支沒有實際測試，筆記裡已註明。
+第 29–32 章的多執行緒範例每次執行的數字和例外都可能不同，筆記裡要寫明輸出會隨執行與機器而變。第 27 章（原生互通性）的 Windows API 段落只在 Windows 上執行，Linux／macOS 的分支沒有實際測試，筆記裡已註明。
 
-第 3、4、11 章需要從標準輸入餵資料，例如：
+第 3、4、16 章需要從標準輸入餵資料，例如：
 
 ```
 printf '95\n' | dotnet run --project 01-get-started/04-conditionals

@@ -154,9 +154,9 @@ The payoff of polymorphism: if you later add a `Bird` class and put one in the l
 - **Inheritance, `virtual`/`override`, `abstract`, `sealed`, interfaces (C# 1.0)**: there from the start.
 - **Default interface members (C# 8)**: an interface can include a default implementation of a method; implementing classes that don't write one get the default.
 - **Records and `with` (C# 9)**: good for types that only hold data; `a with { Age = 21 }` copies an object and changes one value.
-- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md) example.
+- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md) example.
 
-Default interface members and records are in [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
+Default interface members and records are in [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 
@@ -168,8 +168,8 @@ Default interface members and records are in [Chapter 13](../../03-whats-new/13-
 - **Creating an abstract class with `new`**: `new Vehicle()` doesn't compile (CS0144); create one of its subclasses instead.
 - **Inheriting from a `sealed` class**: `class Tandem : Bike` doesn't compile (CS0509).
 - **Calling a subclass-only method through a base-class variable**: `pet.Fetch()` doesn't compile (CS1061). Check with `is` first to get a variable of the subclass type.
-- **Two interfaces with a method of the same name, and no idea how to implement each**: use explicit interface implementation. Advanced interface techniques (explicit implementation, default interface methods, static abstract members, covariance and contravariance) are in [Chapter 19](../../07-advanced-topics/19-interfaces-and-variance/README.md).
-- **Note:** the `GetType().Name` used in `Vehicle.Describe()` is reflection: it finds the object's actual type at run time. Reflection and attributes are in [Chapter 18](../../07-advanced-topics/18-reflection-and-attributes/README.md).
+- **Two interfaces with a method of the same name, and no idea how to implement each**: use explicit interface implementation. Advanced interface techniques (explicit implementation, default interface methods, static abstract members, covariance and contravariance) are in [Chapter 24](../../07-advanced-topics/24-interfaces-and-variance/README.md).
+- **Note:** the `GetType().Name` used in `Vehicle.Describe()` is reflection: it finds the object's actual type at run time. Reflection and attributes are in [Chapter 23](../../07-advanced-topics/23-reflection-and-attributes/README.md).
 
 ### Sources and further reading
 
