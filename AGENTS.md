@@ -14,7 +14,7 @@ README.zh-TW.md            總覽（繁體中文）
 AGENTS.md                  本檔
 CLAUDE.md                  給 Claude Code 讀的入口，只用 @AGENTS.md 引入本檔
 .github/copilot-instructions.md  給 GitHub Copilot 讀的入口，指向本檔
-ghlearning-csharp101.slnx  方案檔，串起所有範例專案
+ghlearning-csharp.slnx     方案檔，串起所有範例專案
 global.json                指定 .NET 11 SDK（rollForward: latestFeature）
 SS-section/                依 Microsoft Learn C# 文件頂層區塊分的資料夾，SS 是區塊順序：
                            01-get-started、02-fundamentals、03-whats-new、04-tutorials、05-linq、
@@ -31,7 +31,7 @@ benchmarks/NN-xxx-benchmarks/  第 NN 章的 BenchmarkDotNet 專案，NN 與章�
   results/                 BenchmarkDotNet 產生的 *-report-github.md
 ```
 
-方案檔 `ghlearning-csharp101.slnx` 參照 `SS-section/NN-topic/NN-topic.csproj` 與 `benchmarks/NN-xxx-benchmarks/NN-xxx-benchmarks.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔、各章導覽列與所有 README、AGENTS.md 裡的路徑和連結。章號依資料夾順序排，不代表由淺入深的閱讀順序；建議閱讀順序寫在根目錄兩份 README。
+方案檔 `ghlearning-csharp.slnx` 參照 `SS-section/NN-topic/NN-topic.csproj` 與 `benchmarks/NN-xxx-benchmarks/NN-xxx-benchmarks.csproj` 的路徑；移動或改名資料夾時，要同步更新方案檔、各章導覽列與所有 README、AGENTS.md 裡的路徑和連結。章號依資料夾順序排，不代表由淺入深的閱讀順序；建議閱讀順序寫在根目錄兩份 README。
 
 ## 筆記寫法
 
@@ -59,7 +59,7 @@ benchmarks/NN-xxx-benchmarks/  第 NN 章的 BenchmarkDotNet 專案，NN 與章�
 改動任何範例或筆記中的程式碼後，在根目錄執行：
 
 ```
-dotnet build ghlearning-csharp101.slnx
+dotnet build ghlearning-csharp.slnx
 ```
 
 應為 0 個警告、0 個錯誤。再逐章執行，確認輸出與筆記描述一致：

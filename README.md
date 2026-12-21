@@ -1,4 +1,4 @@
-# ghlearning-csharp101
+# ghlearning-csharp
 
 Gordon Hung Learning CSharp 101
 
@@ -170,10 +170,10 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/24-dictionary-benchmarks
 ```
 
-Build all 36 projects at once: the examples for the 28 chapters and the 8 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 36 projects at once: the examples for the 28 chapters and the 8 benchmark projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
-dotnet build ghlearning-csharp101.slnx
+dotnet build ghlearning-csharp.slnx
 ```
 
 The examples for Chapters 3, 4, 10 and 14 wait for input in the terminal. Comments, prompts and output in the examples are in Traditional Chinese.
@@ -181,13 +181,13 @@ The examples for Chapters 3, 4, 10 and 14 wait for input in the terminal. Commen
 ## Repository layout
 
 ```
-ghlearning-csharp101/
+ghlearning-csharp/
 ├── README.md                  this file (English)
 ├── README.zh-TW.md            Traditional Chinese version
 ├── AGENTS.md                  notes for AI coding agents
 ├── CLAUDE.md                  entry point for Claude Code, imports AGENTS.md
 ├── .github/copilot-instructions.md  entry point for GitHub Copilot, points to AGENTS.md
-├── ghlearning-csharp101.slnx  solution containing every example project
+├── ghlearning-csharp.slnx     solution containing every example project
 ├── global.json                pins the .NET 11 SDK
 ├── 01-get-started/             Get started (folders follow the Microsoft Learn C# docs sections)
 │   ├── 01-environment/

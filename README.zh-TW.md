@@ -1,4 +1,4 @@
-# ghlearning-csharp101
+# ghlearning-csharp
 
 Gordon Hung Learning CSharp 101
 
@@ -170,10 +170,10 @@ dotnet run --project 01-get-started/05-loops
 dotnet run -c Release --project benchmarks/24-dictionary-benchmarks
 ```
 
-一次建置全部 36 個專案，也就是 28 章的範例，以及 8 個量測專案（方案檔 `ghlearning-csharp101.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 36 個專案，也就是 28 章的範例，以及 8 個量測專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
-dotnet build ghlearning-csharp101.slnx
+dotnet build ghlearning-csharp.slnx
 ```
 
 第 3、4、10、14 章的範例會等你在終端機輸入資料。
@@ -181,13 +181,13 @@ dotnet build ghlearning-csharp101.slnx
 ## 專案結構
 
 ```
-ghlearning-csharp101/
+ghlearning-csharp/
 ├── README.md                  英文版總覽
 ├── README.zh-TW.md            本檔：繁體中文版總覽
 ├── AGENTS.md                  給 AI 程式助理的協作說明
 ├── CLAUDE.md                  給 Claude Code 的入口，引入 AGENTS.md
 ├── .github/copilot-instructions.md  給 GitHub Copilot 的入口，指向 AGENTS.md
-├── ghlearning-csharp101.slnx  方案檔，包含所有範例專案
+├── ghlearning-csharp.slnx     方案檔，包含所有範例專案
 ├── global.json                指定 .NET 11 SDK
 ├── 01-get-started/             入門（依 Microsoft Learn C# 文件的區塊分資料夾）
 │   ├── 01-environment/
