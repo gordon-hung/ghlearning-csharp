@@ -75,7 +75,7 @@ Console.WriteLine("我是小明，今天開始學 C#！");
 
   網路上的舊資料常看到這種寫法，兩者效果相同，編譯器會自動幫頂層陳述式包上 `Main`。
 - **不用寫 `using System;`**：專案檔開啟了 `ImplicitUsings`，背後是 C# 10 的 `global using`，常用的命名空間已經自動匯入。
-- 各版本的完整整理見 [第 11 章](../../03-whats-new/11-csharp-versions-1-to-6/README.zh-TW.md)、[第 12 章](../../03-whats-new/12-csharp-versions-7-to-10/README.zh-TW.md)、[第 13 章](../../03-whats-new/13-csharp-versions-11-to-15/README.zh-TW.md)。
+- 各版本的完整整理見 [第 12 章](../../03-whats-new/12-csharp-versions-1-to-6/README.zh-TW.md)、[第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)、[第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 

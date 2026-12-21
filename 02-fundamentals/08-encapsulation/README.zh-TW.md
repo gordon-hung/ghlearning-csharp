@@ -32,7 +32,7 @@
 | 參數、區域變數 | camelCase：第一個字小寫 | `owner`、`initialBalance` |
 | `private` 欄位 | `_` 開頭再接 camelCase | `_transactionCount` |
 | 常數 | PascalCase | `Pi`（[第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md)） |
-| 非同步方法 | 結尾加 `Async` | `BoilWaterAsync`（[第 15 章](../../05-asynchronous-programming/15-async-await/README.zh-TW.md)） |
+| 非同步方法 | 結尾加 `Async` | `BoilWaterAsync`（[第 16 章](../../05-asynchronous-programming/16-async-await/README.zh-TW.md)） |
 
 這些是慣例，編譯器不會檢查；名字本身的規則（例如不能用數字開頭）見第 2 章。範例裡的 `_transactionCount` 是私有欄位，外面透過唯讀屬性 `TransactionCount` 讀取，只有存款、提款成功時才會加一。
 
@@ -138,13 +138,14 @@ class BankAccount(string owner, decimal initialBalance)
 }
 ```
 
-`init` 見 [第 12 章](../../03-whats-new/12-csharp-versions-7-to-10/README.zh-TW.md)，`required`、主要建構函式、`field` 見 [第 13 章](../../03-whats-new/13-csharp-versions-11-to-15/README.zh-TW.md)。
+`init` 見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)，`required`、主要建構函式、`field` 見 [第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
 - **建構函式寫了回傳型別**：`public void BankAccount(...)` 會變成普通方法，不是建構函式。建構函式沒有回傳型別。
 - **參數和屬性同名搞混**：`Owner = owner;` 左邊大寫是屬性、右邊小寫是參數。大小寫一錯就變成自己指定給自己。
 - **以為封裝是「藏起來不給看」**：重點是「只能用安全的方式改」，資料仍然可以讀。
+- **在類別裡自己 `new` 需要的服務**：封裝的是自己的資料，不是別人的實作。類別需要寄信、存檔之類的服務時，改成從建構函式傳入介面，之後才換得掉、測得了，見[第 10 章](../10-solid-principles/README.zh-TW.md)的依賴反轉與依賴注入。
 - **以為命名慣例是編譯器的規定**：類別寫成 `bankAccount` 也能編譯，但讀的人會以為它是變數。照著慣例寫，別人一眼就分得出名字是型別、屬性還是區域變數。
 
 ### 資料來源與延伸閱讀

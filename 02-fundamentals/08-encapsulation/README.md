@@ -32,7 +32,7 @@ Recall the `Dog` from the previous chapter: anyone could write `dog1.Age = -5;`.
 | Parameters, local variables | camelCase: first word lowercase | `owner`, `initialBalance` |
 | `private` fields | `_` followed by camelCase | `_transactionCount` |
 | Constants | PascalCase | `Pi` ([Chapter 2](../../01-get-started/02-variables-and-types/README.md)) |
-| Asynchronous methods | end with `Async` | `BoilWaterAsync` ([Chapter 15](../../05-asynchronous-programming/15-async-await/README.md)) |
+| Asynchronous methods | end with `Async` | `BoilWaterAsync` ([Chapter 16](../../05-asynchronous-programming/16-async-await/README.md)) |
 
 These are conventions, and the compiler doesn't check them; the rules for names themselves (such as not starting with a digit) are in Chapter 2. In the example, `_transactionCount` is a private field that the outside reads through the read-only property `TransactionCount`; it only goes up when a deposit or withdrawal succeeds.
 
@@ -138,13 +138,14 @@ class BankAccount(string owner, decimal initialBalance)
 }
 ```
 
-`init` is in [Chapter 12](../../03-whats-new/12-csharp-versions-7-to-10/README.md); `required`, primary constructors and `field` are in [Chapter 13](../../03-whats-new/13-csharp-versions-11-to-15/README.md).
+`init` is in [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md); `required`, primary constructors and `field` are in [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 
 - **A constructor with a return type**: `public void BankAccount(...)` becomes an ordinary method, not a constructor. Constructors have no return type.
 - **Confusing a parameter with a property of the same name**: in `Owner = owner;` the uppercase left side is the property and the lowercase right side is the parameter. Get the case wrong and you assign something to itself.
 - **Thinking encapsulation means "hide it so nobody can see"**: the point is "it can only be changed in safe ways"; the data can still be read.
+- **Creating the services a class needs with `new` inside it**: encapsulation is about a class's own data, not about other classes' implementations. When a class needs a service such as sending email or saving files, take an interface through the constructor instead, so it can be swapped and tested; see dependency inversion and dependency injection in [Chapter 10](../10-solid-principles/README.md).
 - **Thinking naming conventions are compiler rules**: a class named `bankAccount` still compiles, but readers will take it for a variable. Follow the conventions and anyone can tell at a glance whether a name is a type, a property or a local variable.
 
 ### Sources and further reading

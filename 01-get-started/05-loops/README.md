@@ -75,8 +75,8 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
 ### C# version notes
 
 - **`for`, `while`, `foreach` (C# 1.0)**: there from the start.
-- **Iterators with `yield return` (C# 2.0)**: write your own sequence that `foreach` can walk through, one value at a time; the last part of the example is one. For more examples, see [Chapter 11](../../03-whats-new/11-csharp-versions-1-to-6/README.md).
-- **`await foreach` (C# 8)**: walk through an asynchronous stream where each value takes a moment to arrive. See [Chapter 12](../../03-whats-new/12-csharp-versions-7-to-10/README.md).
+- **Iterators with `yield return` (C# 2.0)**: write your own sequence that `foreach` can walk through, one value at a time; the last part of the example is one. For more examples, see [Chapter 12](../../03-whats-new/12-csharp-versions-1-to-6/README.md).
+- **`await foreach` (C# 8)**: walk through an asynchronous stream where each value takes a moment to arrive. See [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md).
 - **Labeled `break`/`continue` (C# 15)**: inside nested loops, `break` only leaves the innermost loop. From C# 15 on you can name an outer loop and jump straight out of it:
 
   ```csharp
@@ -93,7 +93,7 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
   }
   ```
 
-  This needs C# 15 (the .NET 11 SDK), which the example projects in these notes use. The same code runs in the C# 15 part of the [Chapter 13](../../03-whats-new/13-csharp-versions-11-to-15/README.md) example.
+  This needs C# 15 (the .NET 11 SDK), which the example projects in these notes use. The same code runs in the C# 15 part of the [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md) example.
 
 ### Common mistakes
 

@@ -78,7 +78,7 @@ int[] second = [3, 4];
 List<int> all = [.. first, .. second, 5];
 ```
 
-Indices and ranges are in [Chapter 12](../../03-whats-new/12-csharp-versions-7-to-10/README.md); collection expressions, `params` collections and the C# 15 collection expression arguments are in [Chapter 13](../../03-whats-new/13-csharp-versions-11-to-15/README.md).
+Indices and ranges are in [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md); collection expressions, `params` collections and the C# 15 collection expression arguments are in [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 

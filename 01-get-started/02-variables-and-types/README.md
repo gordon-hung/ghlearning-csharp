@@ -73,7 +73,7 @@ Console.WriteLine(string.Format("姓名：{0}，年齡：{1}", name, age));   //
 Console.WriteLine($"姓名：{name}，年齡：{age}");                        // C# 6 and later
 ```
 
-Numeric literals are covered in [Chapter 12](../../03-whats-new/12-csharp-versions-7-to-10/README.md), raw string literals in [Chapter 13](../../03-whats-new/13-csharp-versions-11-to-15/README.md).
+Numeric literals are covered in [Chapter 13](../../03-whats-new/13-csharp-versions-7-to-10/README.md), raw string literals in [Chapter 14](../../03-whats-new/14-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 

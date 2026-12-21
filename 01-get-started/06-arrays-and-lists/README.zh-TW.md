@@ -78,7 +78,7 @@ int[] second = [3, 4];
 List<int> all = [.. first, .. second, 5];
 ```
 
-索引與範圍見 [第 12 章](../../03-whats-new/12-csharp-versions-7-to-10/README.zh-TW.md)，集合運算式、`params` 集合與 C# 15 的集合運算式引數見 [第 13 章](../../03-whats-new/13-csharp-versions-11-to-15/README.zh-TW.md)。
+索引與範圍見 [第 13 章](../../03-whats-new/13-csharp-versions-7-to-10/README.zh-TW.md)，集合運算式、`params` 集合與 C# 15 的集合運算式引數見 [第 14 章](../../03-whats-new/14-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
