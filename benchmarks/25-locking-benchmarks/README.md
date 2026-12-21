@@ -1,8 +1,8 @@
-# Benchmarks for Chapter 24: lock vs System.Threading.Lock vs SemaphoreSlim
+# Benchmarks for Chapter 25: lock vs System.Threading.Lock vs SemaphoreSlim
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the performance claims in [Chapter 24: Locking in .NET](../../08-advanced-topics/24-locking-in-dotnet/README.md). The benchmark code is in [`Program.cs`](Program.cs).
+[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the performance claims in [Chapter 25: Locking in .NET](../../08-advanced-topics/25-locking-in-dotnet/README.md). The benchmark code is in [`Program.cs`](Program.cs).
 
 ### What is measured
 
@@ -25,7 +25,7 @@ How to read them: `Mean` is the average time per entry; `Ratio` is relative to `
 Benchmarks must run in the Release configuration. The full run takes about 4 minutes:
 
 ```
-cd benchmarks/24-locking-benchmarks
+cd benchmarks/25-locking-benchmarks
 dotnet run -c Release
 ```
 
@@ -33,4 +33,4 @@ To run only some benchmarks, pass a filter, for example `dotnet run -c Release -
 
 ---
 
-[Chapter 24](../../08-advanced-topics/24-locking-in-dotnet/README.md) ｜ [Contents](../../README.md)
+[Chapter 25](../../08-advanced-topics/25-locking-in-dotnet/README.md) ｜ [Contents](../../README.md)

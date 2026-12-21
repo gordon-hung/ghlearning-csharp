@@ -1,8 +1,8 @@
-# 第 24 章的效能量測：lock、Lock 與 SemaphoreSlim
+# 第 25 章的效能量測：lock、Lock 與 SemaphoreSlim
 
 [English](README.md) ｜ 繁體中文
 
-用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測[第 24 章：.NET 的鎖](../../08-advanced-topics/24-locking-in-dotnet/README.zh-TW.md)裡提到的效能差異。量測程式在 [`Program.cs`](Program.cs)。
+用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測[第 25 章：.NET 的鎖](../../08-advanced-topics/25-locking-in-dotnet/README.zh-TW.md)裡提到的效能差異。量測程式在 [`Program.cs`](Program.cs)。
 
 ### 量測項目
 
@@ -25,7 +25,7 @@ BenchmarkDotNet 產生的報告，開頭記錄了量測用的機器、系統版�
 量測一定要用 Release 組態，全部跑完大約 4 分鐘：
 
 ```
-cd benchmarks/24-locking-benchmarks
+cd benchmarks/25-locking-benchmarks
 dotnet run -c Release
 ```
 
@@ -33,4 +33,4 @@ dotnet run -c Release
 
 ---
 
-[第 24 章](../../08-advanced-topics/24-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)
+[第 25 章](../../08-advanced-topics/25-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)

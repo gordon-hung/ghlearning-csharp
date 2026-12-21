@@ -1,4 +1,4 @@
-# 第 24 章：.NET 的鎖：lock、Lock 與 SemaphoreSlim
+# 第 25 章：.NET 的鎖：lock、Lock 與 SemaphoreSlim
 
 [English](README.md) ｜ 繁體中文
 
@@ -109,7 +109,7 @@ finally
 
 #### 用 BenchmarkDotNet 量測的結果
 
-下面的數字出自 [`benchmarks/24-locking-benchmarks`](../../benchmarks/24-locking-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[沒有競爭](../../benchmarks/24-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[4 條執行緒競爭](../../benchmarks/24-locking-benchmarks/results/ContendedBenchmarks-report-github.md)。每格是進出臨界區一次的平均時間，括號裡是相對於 `lock (object)` 的倍數；量測用的機器與 .NET 版本記錄在報告開頭。
+下面的數字出自 [`benchmarks/25-locking-benchmarks`](../../benchmarks/25-locking-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[沒有競爭](../../benchmarks/25-locking-benchmarks/results/UncontendedBenchmarks-report-github.md)、[4 條執行緒競爭](../../benchmarks/25-locking-benchmarks/results/ContendedBenchmarks-report-github.md)。每格是進出臨界區一次的平均時間，括號裡是相對於 `lock (object)` 的倍數；量測用的機器與 .NET 版本記錄在報告開頭。
 
 | | `lock (object)` | `lock (Lock)` | `SemaphoreSlim.Wait` | `await SemaphoreSlim.WaitAsync()` |
 | --- | --- | --- | --- | --- |
@@ -486,14 +486,14 @@ class GoodAccount
 - [Microsoft Learn：同步處理基本類型概觀](https://learn.microsoft.com/zh-tw/dotnet/standard/threading/overview-of-synchronization-primitives)
 - [第 13 章：C# 13 的新 Lock 型別](../../03-whats-new/13-csharp-versions-11-to-15/README.zh-TW.md)
 
-以上連結皆於 2026-12-20 實際開啟確認。這一章的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/24-locking-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
+以上連結皆於 2026-12-20 實際開啟確認。這一章的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/25-locking-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
 
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。
 
 ```
-cd 08-advanced-topics/24-locking-in-dotnet
+cd 08-advanced-topics/25-locking-in-dotnet
 dotnet run
 ```
 
@@ -501,4 +501,4 @@ dotnet run
 
 ---
 
-[← 上一章](../23-dictionary-vs-concurrent-dictionary/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../25-lazy-and-thread-local/README.zh-TW.md)
+[← 上一章](../24-producer-consumer-queues/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../26-lazy-and-thread-local/README.zh-TW.md)

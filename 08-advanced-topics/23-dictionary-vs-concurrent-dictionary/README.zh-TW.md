@@ -375,6 +375,7 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 - **在 GetOrAdd 的 factory 裡做有副作用的事**：factory 可能執行好幾次，寄信、扣款、寫資料庫都可能重複發生。改存 `Lazy<T>`，或把副作用移到 factory 外面。
 - **在迴圈裡反覆呼叫 Count 或 Keys**：每次都會鎖住所有分段。需要判斷是否為空時考慮 `IsEmpty`，需要多次使用 key 清單時先 `ToArray()` 存成快照。
 - **把列舉結果當成快照**：`foreach` 走訪 `ConcurrentDictionary` 時看到的資料，可能混著列舉前和列舉中的狀態，不適合拿來計算必須一致的總和。
+- **拿 ConcurrentDictionary 當工作佇列**：要讓一邊放工作、另一邊取出處理，用的是生產者／消費者佇列（`Channel<T>`、`BlockingCollection<T>` 等），見[第 24 章](../24-producer-consumer-queues/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
@@ -385,7 +386,7 @@ int CountInconsistentTotals(ConcurrentDictionary<string, int> acc, bool useLock)
 - [Microsoft Learn：如何在 ConcurrentDictionary 中新增和移除項目](https://learn.microsoft.com/zh-tw/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
 - [Microsoft Learn：Lazy&lt;T&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.lazy-1)
 - [Microsoft Learn：FrozenDictionary&lt;TKey,TValue&gt; 類別](https://learn.microsoft.com/zh-tw/dotnet/api/system.collections.frozen.frozendictionary-2)
-- [第 24 章：.NET 的鎖：lock、Lock 與 SemaphoreSlim](../24-locking-in-dotnet/README.zh-TW.md)
+- [第 25 章：.NET 的鎖：lock、Lock 與 SemaphoreSlim](../25-locking-in-dotnet/README.zh-TW.md)
 
 以上連結皆於 2026-12-20 實際開啟確認。這一章的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/23-dictionary-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
 
@@ -402,4 +403,4 @@ dotnet run
 
 ---
 
-[← 上一章](../22-span-and-stackalloc/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../24-locking-in-dotnet/README.zh-TW.md)
+[← 上一章](../22-span-and-stackalloc/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../24-producer-consumer-queues/README.zh-TW.md)

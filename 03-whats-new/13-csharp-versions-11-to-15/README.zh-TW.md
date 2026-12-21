@@ -43,7 +43,7 @@
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | `params` 集合 | `params` 可以搭配 `List<int>`、`Span<T>` 等，不限陣列 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
-| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 24 章](../../08-advanced-topics/24-locking-in-dotnet/README.zh-TW.md) |
+| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 25 章](../../08-advanced-topics/25-locking-in-dotnet/README.zh-TW.md) |
 | `\e` 跳脫字元 | 代表 ESC 字元（U+001B） | |
 | 物件初始設定式裡的 `^` | `Slots = { [^1] = 1 }` 從尾端算位置 | |
 | 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | [第 22 章](../../08-advanced-topics/22-span-and-stackalloc/README.zh-TW.md)（`ref struct`） |

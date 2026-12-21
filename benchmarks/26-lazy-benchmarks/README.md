@@ -1,15 +1,15 @@
-# Benchmarks for Chapter 25: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`
+# Benchmarks for Chapter 26: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the performance claims in [Chapter 25: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](../../08-advanced-topics/25-lazy-and-thread-local/README.md). The benchmark code is in [`Program.cs`](Program.cs).
+[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the performance claims in [Chapter 26: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](../../08-advanced-topics/26-lazy-and-thread-local/README.md). The benchmark code is in [`Program.cs`](Program.cs).
 
 ### What is measured
 
 - **`ReadAfterInitBenchmarks`**: the cost of one more read once the value is already initialized. It compares the three `Lazy<T>` modes (the baseline is the default, `ExecutionAndPublication`), the two `LazyInitializer.EnsureInitialized` overloads, `ThreadLocal<T>.Value`, a `[ThreadStatic]` field and `AsyncLocal<T>.Value`.
 - **`FirstAccessBenchmarks`**: the time and memory to create something and read its value for the first time. It compares the three `Lazy<T>` modes (the baseline is `ExecutionAndPublication`), the two `LazyInitializer` overloads, and creating, reading and disposing a `ThreadLocal<T>`. Each call creates a single `object`, so anything in `Allocated` beyond one `object` is the cost of the tool itself.
 
-Both run on a single thread, without contention; for how the tools behave when several threads initialize at once, see the example in [Chapter 25](../../08-advanced-topics/25-lazy-and-thread-local/README.md).
+Both run on a single thread, without contention; for how the tools behave when several threads initialize at once, see the example in [Chapter 26](../../08-advanced-topics/26-lazy-and-thread-local/README.md).
 
 ### Results
 
@@ -25,7 +25,7 @@ How to read them: `Mean` is the average time per call; `Ratio` is relative to th
 Benchmarks must run in the Release configuration. The full run takes about 5 minutes:
 
 ```
-cd benchmarks/25-lazy-benchmarks
+cd benchmarks/26-lazy-benchmarks
 dotnet run -c Release
 ```
 
@@ -33,4 +33,4 @@ To run only some benchmarks, pass a filter, for example `dotnet run -c Release -
 
 ---
 
-[Chapter 25](../../08-advanced-topics/25-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md)
+[Chapter 26](../../08-advanced-topics/26-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md)

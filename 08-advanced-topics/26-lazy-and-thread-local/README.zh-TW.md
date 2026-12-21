@@ -1,10 +1,10 @@
-# 第 25 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`
+# 第 26 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`
 
 [English](README.md) ｜ 繁體中文
 
 有些物件建立起來很貴，最好等到第一次真的要用時才建立，這叫延遲初始化（lazy initialization）。一旦有多條執行緒同時要用，就得回答「要不要保證只建立一次」「建立失敗了怎麼辦」；如果每條執行緒需要的是自己的一份，那就是執行緒區域（thread-local）資料。這一章比較 .NET 提供的 `Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`，並對照 `[ThreadStatic]` 與 `AsyncLocal<T>`。
 
-前置知識：[第 16 章 async/await](../../06-asynchronous-programming/16-async-await/README.zh-TW.md)、[第 24 章：.NET 的鎖](../24-locking-in-dotnet/README.zh-TW.md)。
+前置知識：[第 16 章 async/await](../../06-asynchronous-programming/16-async-await/README.zh-TW.md)、[第 25 章：.NET 的鎖](../25-locking-in-dotnet/README.zh-TW.md)。
 
 ### 重點摘要
 
@@ -77,7 +77,7 @@ factory 丟出例外時，`Lazy<T>` 會不會記住這個例外，要看怎麼�
 
 #### 用 BenchmarkDotNet 量測的結果
 
-下面的數字出自 [`benchmarks/25-lazy-benchmarks`](../../benchmarks/25-lazy-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[初始化之後再讀一次](../../benchmarks/25-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[建立並第一次取值](../../benchmarks/25-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md)。兩組都在單一執行緒上量測；量測用的機器與 .NET 版本記錄在報告開頭。
+下面的數字出自 [`benchmarks/26-lazy-benchmarks`](../../benchmarks/26-lazy-benchmarks/README.zh-TW.md) 用 BenchmarkDotNet 在 Release 組態、.NET 11 上量測的報告：[初始化之後再讀一次](../../benchmarks/26-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md)、[建立並第一次取值](../../benchmarks/26-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md)。兩組都在單一執行緒上量測；量測用的機器與 .NET 版本記錄在報告開頭。
 
 **初始化之後再讀一次**（括號裡是相對於 `Lazy<T>` 預設模式的倍數，都沒有配置記憶體）：
 
@@ -401,14 +401,14 @@ static class Counters
 - [Microsoft Learn：如何：使用 Thread-Local 變數撰寫 Parallel.For 迴圈](https://learn.microsoft.com/zh-tw/dotnet/standard/parallel-programming/how-to-write-a-parallel-for-loop-with-thread-local-variables)
 - [Microsoft Learn：如何：使用 partition-local 變數撰寫 Parallel.ForEach 迴圈](https://learn.microsoft.com/zh-tw/dotnet/standard/parallel-programming/how-to-write-a-parallel-foreach-loop-with-partition-local-variables)
 
-以上連結皆於 2026-12-20 實際開啟確認。主要來源沒有涵蓋的行為（`ThreadLocal<T>` 的 `Dispose`、`trackAllValues`、執行緒集區重用、`LazyInitializer` 遇到 `null`）出自上列 API 文件，並用範例程式實際驗證過。這一章的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/25-lazy-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
+以上連結皆於 2026-12-20 實際開啟確認。主要來源沒有涵蓋的行為（`ThreadLocal<T>` 的 `Dispose`、`trackAllValues`、執行緒集區重用、`LazyInitializer` 遇到 `null`）出自上列 API 文件，並用範例程式實際驗證過。這一章的效能數據出自本 repo 的 [BenchmarkDotNet 報告](../../benchmarks/26-lazy-benchmarks/README.zh-TW.md)，量測環境記錄在報告開頭。
 
 ### 執行範例
 
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。
 
 ```
-cd 08-advanced-topics/25-lazy-and-thread-local
+cd 08-advanced-topics/26-lazy-and-thread-local
 dotnet run
 ```
 
@@ -416,4 +416,4 @@ dotnet run
 
 ---
 
-[← 上一章](../24-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../09-roslyn-sdk/26-roslyn-sdk/README.zh-TW.md)
+[← 上一章](../25-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../09-roslyn-sdk/27-roslyn-sdk/README.zh-TW.md)

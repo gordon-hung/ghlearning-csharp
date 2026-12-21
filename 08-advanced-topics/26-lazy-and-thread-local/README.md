@@ -1,10 +1,10 @@
-# Chapter 25: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`
+# Chapter 26: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`
 
 English ｜ [繁體中文](README.zh-TW.md)
 
 Some objects are expensive to create, so it pays to wait until they are first needed; this is lazy initialization. As soon as several threads want the object at once, you have to decide whether it must be created only once and what happens when creating it fails. And when each thread needs its own copy, you are dealing with thread-local data. This note compares the .NET tools for both, `Lazy<T>`, `LazyInitializer` and `ThreadLocal<T>`, and contrasts them with `[ThreadStatic]` and `AsyncLocal<T>`.
 
-Background: [Chapter 16 async/await](../../06-asynchronous-programming/16-async-await/README.md), [Chapter 24: Locking in .NET](../24-locking-in-dotnet/README.md).
+Background: [Chapter 16 async/await](../../06-asynchronous-programming/16-async-await/README.md), [Chapter 25: Locking in .NET](../25-locking-in-dotnet/README.md).
 
 ### At a glance
 
@@ -77,7 +77,7 @@ To keep subtotals in a parallel loop you don't need a `ThreadLocal<T>` of your o
 
 #### Measured with BenchmarkDotNet
 
-The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/25-lazy-benchmarks`](../../benchmarks/25-lazy-benchmarks/README.md) in the Release configuration on .NET 11: [reading after initialization](../../benchmarks/25-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md) and [creating and reading for the first time](../../benchmarks/25-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md). Both run on a single thread; the machine and .NET version are recorded at the top of each report.
+The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/26-lazy-benchmarks`](../../benchmarks/26-lazy-benchmarks/README.md) in the Release configuration on .NET 11: [reading after initialization](../../benchmarks/26-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md) and [creating and reading for the first time](../../benchmarks/26-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md). Both run on a single thread; the machine and .NET version are recorded at the top of each report.
 
 **Reading once more after initialization** (ratios to the default `Lazy<T>` mode in parentheses; nothing is allocated):
 
@@ -401,14 +401,14 @@ Results of one run (thread IDs, which object wins, and the `localInit` count can
 - [Microsoft Learn: How to: Write a Parallel.For loop with thread-local variables](https://learn.microsoft.com/dotnet/standard/parallel-programming/how-to-write-a-parallel-for-loop-with-thread-local-variables)
 - [Microsoft Learn: How to: Write a Parallel.ForEach loop with partition-local variables](https://learn.microsoft.com/dotnet/standard/parallel-programming/how-to-write-a-parallel-foreach-loop-with-partition-local-variables)
 
-All links were opened and checked on 2026-12-20. Behavior the main source doesn't cover (`ThreadLocal<T>`'s `Dispose`, `trackAllValues`, thread-pool reuse, and how `LazyInitializer` handles `null`) comes from the API documentation listed above and was verified by running the example. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/25-lazy-benchmarks/README.md), which record the machine they were measured on.
+All links were opened and checked on 2026-12-20. Behavior the main source doesn't cover (`ThreadLocal<T>`'s `Dispose`, `trackAllValues`, thread-pool reuse, and how `LazyInitializer` handles `null`) comes from the API documentation listed above and was verified by running the example. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/26-lazy-benchmarks/README.md), which record the machine they were measured on.
 
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).
 
 ```
-cd 08-advanced-topics/25-lazy-and-thread-local
+cd 08-advanced-topics/26-lazy-and-thread-local
 dotnet run
 ```
 
@@ -416,4 +416,4 @@ The whole run takes about 1 to 2 seconds. Multithreaded results can differ from 
 
 ---
 
-[← Previous](../24-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../09-roslyn-sdk/26-roslyn-sdk/README.md)
+[← Previous](../25-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../09-roslyn-sdk/27-roslyn-sdk/README.md)

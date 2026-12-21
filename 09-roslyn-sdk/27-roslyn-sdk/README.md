@@ -1,4 +1,4 @@
-# Chapter 26: The Roslyn SDK (syntax trees, semantic models, analyzers and source generators)
+# Chapter 27: The Roslyn SDK (syntax trees, semantic models, analyzers and source generators)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -282,10 +282,10 @@ All links were opened and checked on 2026-12-21. CS0518 and `TypeKind.Error` wer
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). Unlike the other examples, its project file references the `Microsoft.CodeAnalysis.CSharp` package, so the first run downloads it.
 
 ```
-cd 09-roslyn-sdk/26-roslyn-sdk
+cd 09-roslyn-sdk/27-roslyn-sdk
 dotnet run
 ```
 
 ---
 
-[← Previous](../../08-advanced-topics/25-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md)
+[← Previous](../../08-advanced-topics/26-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md)

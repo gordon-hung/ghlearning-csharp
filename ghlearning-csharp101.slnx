@@ -22,13 +22,15 @@
   <Project Path="08-advanced-topics/21-native-interop/21-native-interop.csproj" />
   <Project Path="08-advanced-topics/22-span-and-stackalloc/22-span-and-stackalloc.csproj" />
   <Project Path="08-advanced-topics/23-dictionary-vs-concurrent-dictionary/23-dictionary-vs-concurrent-dictionary.csproj" />
-  <Project Path="08-advanced-topics/24-locking-in-dotnet/24-locking-in-dotnet.csproj" />
-  <Project Path="08-advanced-topics/25-lazy-and-thread-local/25-lazy-and-thread-local.csproj" />
-  <Project Path="09-roslyn-sdk/26-roslyn-sdk/26-roslyn-sdk.csproj" />
+  <Project Path="08-advanced-topics/24-producer-consumer-queues/24-producer-consumer-queues.csproj" />
+  <Project Path="08-advanced-topics/25-locking-in-dotnet/25-locking-in-dotnet.csproj" />
+  <Project Path="08-advanced-topics/26-lazy-and-thread-local/26-lazy-and-thread-local.csproj" />
+  <Project Path="09-roslyn-sdk/27-roslyn-sdk/27-roslyn-sdk.csproj" />
   <Project Path="benchmarks/18-reflection-benchmarks/18-reflection-benchmarks.csproj" />
   <Project Path="benchmarks/20-expression-tree-benchmarks/20-expression-tree-benchmarks.csproj" />
   <Project Path="benchmarks/22-span-benchmarks/22-span-benchmarks.csproj" />
   <Project Path="benchmarks/23-dictionary-benchmarks/23-dictionary-benchmarks.csproj" />
-  <Project Path="benchmarks/24-locking-benchmarks/24-locking-benchmarks.csproj" />
-  <Project Path="benchmarks/25-lazy-benchmarks/25-lazy-benchmarks.csproj" />
+  <Project Path="benchmarks/24-producer-consumer-benchmarks/24-producer-consumer-benchmarks.csproj" />
+  <Project Path="benchmarks/25-locking-benchmarks/25-locking-benchmarks.csproj" />
+  <Project Path="benchmarks/26-lazy-benchmarks/26-lazy-benchmarks.csproj" />
 </Solution>

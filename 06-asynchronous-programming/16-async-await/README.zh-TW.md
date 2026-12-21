@@ -147,8 +147,8 @@ await foreach (int tick in TicksAsync(3))
 ### 常見錯誤
 
 - **忘了 `await`**：呼叫 `BoilWaterAsync();` 後沒有等，程式可能在水開之前就結束，而且編譯器只給警告。把黃色警告當成紅色錯誤看待。
-- **想在 `lock` 裡 `await`**：編譯器不允許（CS1996）。有 `await` 的程式碼要一次只讓一個人執行時，改用 `SemaphoreSlim`，見[第 24 章：.NET 的鎖](../../08-advanced-topics/24-locking-in-dotnet/README.zh-TW.md)。
-- **用 `ThreadLocal<T>` 或 `[ThreadStatic]` 跨 `await` 傳資料**：`await` 之後的程式可能在另一條執行緒繼續，讀到的是那條執行緒的值。要讓資料跟著 async 流程走，改用 `AsyncLocal<T>`，見[第 25 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](../../08-advanced-topics/25-lazy-and-thread-local/README.zh-TW.md)。
+- **想在 `lock` 裡 `await`**：編譯器不允許（CS1996）。有 `await` 的程式碼要一次只讓一個人執行時，改用 `SemaphoreSlim`，見[第 25 章：.NET 的鎖](../../08-advanced-topics/25-locking-in-dotnet/README.zh-TW.md)。
+- **用 `ThreadLocal<T>` 或 `[ThreadStatic]` 跨 `await` 傳資料**：`await` 之後的程式可能在另一條執行緒繼續，讀到的是那條執行緒的值。要讓資料跟著 async 流程走，改用 `AsyncLocal<T>`，見[第 26 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](../../08-advanced-topics/26-lazy-and-thread-local/README.zh-TW.md)。
 - **用 `Thread.Sleep` 取代 `Task.Delay`**：`Thread.Sleep` 會真的卡住整個執行緒，就是「站在爐子前什麼都不做」。
 - **以為 `async` 等於「開新執行緒」**：入門階段不必深究執行緒，先掌握「等待時不佔住程式」這個觀念就夠。
 - **`Stopwatch` 找不到**：要加上第一行 `using System.Diagnostics;`。`using` 是「告訴編譯器去哪個工具區找」。
@@ -156,6 +156,7 @@ await foreach (int tick in TicksAsync(3))
 - **寫 `async void` 方法**：呼叫的人沒辦法 `await` 它，也接不到它丟出的例外。`async void` 只用在事件處理常式，其他一律回傳 `Task` 或 `Task<T>`。
 - **用 `.Result` 或 `.Wait()` 等結果**：會卡住執行緒，例外還會被包成 `AggregateException`。用 `await`。
 - **拿到 `CancellationToken` 卻沒有往下傳**：取消只是「請求」，方法要把 token 傳給 `Task.Delay`、`HttpClient` 這類 API，或自己檢查，否則喊停也沒有用。
+- **在 `async` 程式裡用會卡住執行緒的佇列**：`BlockingCollection<T>` 的 `Take` 會佔住執行緒等資料。生產者和消費者都是 `async` 時改用 `Channel<T>`，見[第 24 章](../../08-advanced-topics/24-producer-consumer-queues/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 

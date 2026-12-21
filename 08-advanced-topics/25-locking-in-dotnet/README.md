@@ -1,4 +1,4 @@
-# Chapter 24: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim
+# Chapter 25: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -109,7 +109,7 @@ Use a private, read-only, dedicated field instead: `private readonly Lock _gate 
 
 #### Measured with BenchmarkDotNet
 
-The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/24-locking-benchmarks`](../../benchmarks/24-locking-benchmarks/README.md) in the Release configuration on .NET 11: [uncontended](../../benchmarks/24-locking-benchmarks/results/UncontendedBenchmarks-report-github.md) and [4 threads contending](../../benchmarks/24-locking-benchmarks/results/ContendedBenchmarks-report-github.md). Each cell is the average time to enter and leave the critical section once, with the ratio to `lock (object)` in parentheses; the machine and .NET version are recorded at the top of each report.
+The numbers below come from the BenchmarkDotNet reports produced by [`benchmarks/25-locking-benchmarks`](../../benchmarks/25-locking-benchmarks/README.md) in the Release configuration on .NET 11: [uncontended](../../benchmarks/25-locking-benchmarks/results/UncontendedBenchmarks-report-github.md) and [4 threads contending](../../benchmarks/25-locking-benchmarks/results/ContendedBenchmarks-report-github.md). Each cell is the average time to enter and leave the critical section once, with the ratio to `lock (object)` in parentheses; the machine and .NET version are recorded at the top of each report.
 
 | | `lock (object)` | `lock (Lock)` | `SemaphoreSlim.Wait` | `await SemaphoreSlim.WaitAsync()` |
 | --- | --- | --- | --- | --- |
@@ -486,14 +486,14 @@ Results from one run (numbers change every run):
 - [Microsoft Learn: Overview of synchronization primitives](https://learn.microsoft.com/dotnet/standard/threading/overview-of-synchronization-primitives)
 - [Chapter 13: the new Lock type in C# 13](../../03-whats-new/13-csharp-versions-11-to-15/README.md)
 
-All links were opened and checked on 2026-12-20. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/24-locking-benchmarks/README.md), which record the machine they were measured on.
+All links were opened and checked on 2026-12-20. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/25-locking-benchmarks/README.md), which record the machine they were measured on.
 
 ### Run the example
 
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs).
 
 ```
-cd 08-advanced-topics/24-locking-in-dotnet
+cd 08-advanced-topics/25-locking-in-dotnet
 dotnet run
 ```
 
@@ -501,4 +501,4 @@ The whole run takes about 3 to 5 seconds. Multithreaded results can differ on ev
 
 ---
 
-[← Previous](../23-dictionary-vs-concurrent-dictionary/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../25-lazy-and-thread-local/README.md)
+[← Previous](../24-producer-consumer-queues/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../26-lazy-and-thread-local/README.md)

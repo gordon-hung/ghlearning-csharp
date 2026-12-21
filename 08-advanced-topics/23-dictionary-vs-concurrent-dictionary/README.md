@@ -375,6 +375,7 @@ Results from one run (timings and numbers change every run; multithreading bugs 
 - **Side effects in a GetOrAdd factory**: the factory may run several times, so emails, charges and database writes can happen twice. Store a `Lazy<T>`, or move the side effect out of the factory.
 - **Calling Count or Keys in a loop**: every call takes all the stripe locks. Use `IsEmpty` to check for emptiness, and take a `ToArray()` snapshot when you need the keys more than once.
 - **Treating enumeration as a snapshot**: what a `foreach` over a `ConcurrentDictionary` sees can mix the state before and during the loop, so don't use it for totals that must be consistent.
+- **Using ConcurrentDictionary as a work queue**: when one side adds work and the other takes it out and processes it, you want a producer/consumer queue (`Channel<T>`, `BlockingCollection<T>` and so on); see [Chapter 24](../24-producer-consumer-queues/README.md).
 
 ### Sources and further reading
 
@@ -385,7 +386,7 @@ Results from one run (timings and numbers change every run; multithreading bugs 
 - [Microsoft Learn: How to add and remove items from a ConcurrentDictionary](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/how-to-add-and-remove-items)
 - [Microsoft Learn: Lazy&lt;T&gt; class](https://learn.microsoft.com/dotnet/api/system.lazy-1)
 - [Microsoft Learn: FrozenDictionary&lt;TKey,TValue&gt; class](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
-- [Chapter 24: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](../24-locking-in-dotnet/README.md)
+- [Chapter 25: Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](../25-locking-in-dotnet/README.md)
 
 All links were opened and checked on 2026-12-20. The performance figures in this note come from this repository's [BenchmarkDotNet reports](../../benchmarks/23-dictionary-benchmarks/README.md), which record the machine they were measured on.
 
@@ -402,4 +403,4 @@ The whole run takes about 5 to 10 seconds. Multithreaded results can differ on e
 
 ---
 
-[← Previous](../22-span-and-stackalloc/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../24-locking-in-dotnet/README.md)
+[← Previous](../22-span-and-stackalloc/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../24-producer-consumer-queues/README.md)
