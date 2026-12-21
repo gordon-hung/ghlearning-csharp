@@ -6,73 +6,116 @@ English ｜ [繁體中文](README.zh-TW.md)
 
 ## C# from Zero: Learning Notes for Complete Beginners
 
-Seventeen chapters of notes that start from installing the tools, cover the fundamentals of C#, and go all the way to async/await and a small app that ties everything together, followed by a tour of how the language evolved from C# 1.0 to C# 15, plus an Advanced section for topics beyond the basics. They're written for people who have never written a program. Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Twenty-six chapters of notes for people who have never written a program. They start from installing the tools, cover the fundamentals of C#, LINQ and async, tie the ideas together in a small app, trace how the language evolved from C# 1.0 to C# 15, and go on to advanced topics such as reflection, performance, native interop and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
-| # | Topic |
-| --- | --- |
-| 1 | [Setting up the development environment and your first program](chapters/01-environment/README.md) |
-| 2 | [Variables and data types](chapters/02-variables-and-types/README.md) |
-| 3 | [Input, output, arithmetic and strings](chapters/03-input-output/README.md) |
-| 4 | [Conditions](chapters/04-conditionals/README.md) |
-| 5 | [Loops](chapters/05-loops/README.md) |
-| 6 | [Methods](chapters/06-methods/README.md) |
-| 7 | [Arrays and List](chapters/07-arrays-and-lists/README.md) |
-| 8 | [Classes and objects](chapters/08-classes-and-objects/README.md) |
-| 9 | [Encapsulation, properties and constructors](chapters/09-encapsulation/README.md) |
-| 10 | [Inheritance, polymorphism and interfaces](chapters/10-inheritance-and-interfaces/README.md) |
-| 11 | [Introduction to Dictionary and LINQ](chapters/11-dictionary-and-linq/README.md) |
-| 12 | [Exception handling](chapters/12-exception-handling/README.md) |
-| 13 | [async/await basics](chapters/13-async-await/README.md) |
-| 14 | [Putting it together: a ledger app, and where to go next](chapters/14-final-project-ledger/README.md) |
-| 15 | [How C# evolved (part 1): C# 1.0–6.0](chapters/15-csharp-versions-1-to-6/README.md) |
-| 16 | [How C# evolved (part 2): C# 7.0–10](chapters/16-csharp-versions-7-to-10/README.md) |
-| 17 | [How C# evolved (part 3): C# 11–15](chapters/17-csharp-versions-11-to-15/README.md) |
+Chapters are numbered consecutively across the repository, in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, Tutorials, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (How-to articles, the programming guide, the language reference and specification) have no folder.
 
-### Advanced
-
-Topics that go past the basics, for after Chapters 1–14. Numbered separately, in the `advanced/` folder.
+### Get started (`01-get-started/`)
 
 | # | Topic |
 | --- | --- |
-| 1 | [Dictionary vs ConcurrentDictionary](advanced/01-dictionary-vs-concurrent-dictionary/README.md) |
-| 2 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](advanced/02-locking-in-dotnet/README.md) |
-| 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](advanced/03-lazy-and-thread-local/README.md) |
-| 4 | [Reflection and attributes](advanced/04-reflection-and-attributes/README.md) |
-| 5 | [Interface implementation, default interface methods, covariance and contravariance](advanced/05-interfaces-and-variance/README.md) |
-| 6 | [Expression trees](advanced/06-expression-trees/README.md) |
-| 7 | [`Span<T>`, `ref struct` and `stackalloc` (with `ArrayPool<T>`)](advanced/07-span-and-stackalloc/README.md) |
-| 8 | [Native interop: P/Invoke, `LibraryImport` and `unsafe` code](advanced/08-native-interop/README.md) |
-| 9 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](advanced/09-roslyn-sdk/README.md) |
+| 1 | [Setting up the development environment and your first program](01-get-started/01-environment/README.md) |
+| 2 | [Variables and data types](01-get-started/02-variables-and-types/README.md) |
+| 3 | [Input, output, arithmetic and strings](01-get-started/03-input-output/README.md) |
+| 4 | [Conditions](01-get-started/04-conditionals/README.md) |
+| 5 | [Loops](01-get-started/05-loops/README.md) |
+| 6 | [Arrays and List](01-get-started/06-arrays-and-lists/README.md) |
 
-The performance figures in the Advanced notes are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each topic with a performance comparison has its own benchmark project under `benchmarks/` (Advanced 5, 8 and 9 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
+### Fundamentals (`02-fundamentals/`)
+
+| # | Topic |
+| --- | --- |
+| 7 | [Classes and objects](02-fundamentals/07-classes-and-objects/README.md) |
+| 8 | [Encapsulation, properties and constructors](02-fundamentals/08-encapsulation/README.md) |
+| 9 | [Inheritance, polymorphism and interfaces](02-fundamentals/09-inheritance-and-interfaces/README.md) |
+| 10 | [Exception handling](02-fundamentals/10-exception-handling/README.md) |
+
+### What's new (`03-whats-new/`)
+
+| # | Topic |
+| --- | --- |
+| 11 | [How C# evolved (part 1): C# 1.0–6.0](03-whats-new/11-csharp-versions-1-to-6/README.md) |
+| 12 | [How C# evolved (part 2): C# 7.0–10](03-whats-new/12-csharp-versions-7-to-10/README.md) |
+| 13 | [How C# evolved (part 3): C# 11–15](03-whats-new/13-csharp-versions-11-to-15/README.md) |
+
+### Tutorials (`04-tutorials/`)
+
+| # | Topic |
+| --- | --- |
+| 14 | [Putting it together: a ledger app, and where to go next](04-tutorials/14-final-project-ledger/README.md) |
+
+### LINQ (`05-linq/`)
+
+| # | Topic |
+| --- | --- |
+| 15 | [Introduction to Dictionary and LINQ](05-linq/15-dictionary-and-linq/README.md) |
+
+### Asynchronous programming (`06-asynchronous-programming/`)
+
+| # | Topic |
+| --- | --- |
+| 16 | [async/await basics](06-asynchronous-programming/16-async-await/README.md) |
+
+### C# concepts (`07-csharp-concepts/`)
+
+| # | Topic |
+| --- | --- |
+| 17 | [Methods](07-csharp-concepts/17-methods/README.md) |
+
+### Advanced topics (`08-advanced-topics/`)
+
+Chapters 23–25 (thread-safe collections, locking, lazy initialization and thread-local data) have no matching page in the official table of contents, so they come last in this section.
+
+| # | Topic |
+| --- | --- |
+| 18 | [Reflection and attributes](08-advanced-topics/18-reflection-and-attributes/README.md) |
+| 19 | [Interface implementation, default interface methods, covariance and contravariance](08-advanced-topics/19-interfaces-and-variance/README.md) |
+| 20 | [Expression trees](08-advanced-topics/20-expression-trees/README.md) |
+| 21 | [Native interop: P/Invoke, `LibraryImport` and `unsafe` code](08-advanced-topics/21-native-interop/README.md) |
+| 22 | [`Span<T>`, `ref struct` and `stackalloc` (with `ArrayPool<T>`)](08-advanced-topics/22-span-and-stackalloc/README.md) |
+| 23 | [Dictionary vs ConcurrentDictionary](08-advanced-topics/23-dictionary-vs-concurrent-dictionary/README.md) |
+| 24 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](08-advanced-topics/24-locking-in-dotnet/README.md) |
+| 25 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](08-advanced-topics/25-lazy-and-thread-local/README.md) |
+
+### Roslyn SDK (`09-roslyn-sdk/`)
+
+| # | Topic |
+| --- | --- |
+| 26 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](09-roslyn-sdk/26-roslyn-sdk/README.md) |
+
+### Benchmarks
+
+The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 19, 21 and 26 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
-| 1 | [Dictionary vs ConcurrentDictionary](benchmarks/01-dictionary-benchmarks/README.md) | [single thread](benchmarks/01-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/01-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
-| 2 | [lock vs Lock vs SemaphoreSlim](benchmarks/02-locking-benchmarks/README.md) | [uncontended](benchmarks/02-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/02-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
-| 3 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/03-lazy-benchmarks/README.md) | [read after initialization](benchmarks/03-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/03-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
-| 4 | [Reflection and attributes](benchmarks/04-reflection-benchmarks/README.md) | [property reads](benchmarks/04-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/04-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
-| 6 | [Expression trees](benchmarks/06-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/06-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
-| 7 | [Span<T> and temporary buffers](benchmarks/07-span-benchmarks/README.md) | [string-splitting sum](benchmarks/07-span-benchmarks/results/CsvSumBenchmarks-report-github.md), [temporary buffers](benchmarks/07-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
+| 18 | [Reflection and attributes](benchmarks/18-reflection-benchmarks/README.md) | [property reads](benchmarks/18-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/18-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
+| 20 | [Expression trees](benchmarks/20-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/20-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
+| 22 | [Span<T> and temporary buffers](benchmarks/22-span-benchmarks/README.md) | [string-splitting sum](benchmarks/22-span-benchmarks/results/CsvSumBenchmarks-report-github.md), [temporary buffers](benchmarks/22-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
+| 23 | [Dictionary vs ConcurrentDictionary](benchmarks/23-dictionary-benchmarks/README.md) | [single thread](benchmarks/23-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/23-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
+| 24 | [lock vs Lock vs SemaphoreSlim](benchmarks/24-locking-benchmarks/README.md) | [uncontended](benchmarks/24-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/24-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+| 25 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/25-lazy-benchmarks/README.md) | [read after initialization](benchmarks/25-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/25-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 
 ## Suggested reading order
 
+Chapter numbers follow the sections of the official table of contents, not a beginner-to-advanced order. If you're starting from zero, read in this order:
+
 1. **Get something running first (Chapter 1)**: the biggest early hurdle is getting the environment installed. Chapter 1 does just one thing: print your own words on the screen.
-2. **Procedural basics (Chapters 2–7)**: variables, conditions, loops, methods and collections are the foundation shared by every language. Jumping into OOP too early makes it hard to follow "what's running inside the object".
-3. **OOP in three steps (Chapters 8–10)**: classes and objects → encapsulation → inheritance and interfaces, one idea at a time, building on the same "pet" and "bank account" examples.
-4. **Advanced collections, exceptions and async (Chapters 11–13)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
+2. **Procedural basics (Chapters 2–5, 17, 6)**: variables, conditions, loops, methods and collections are the foundation shared by every language. Chapter 17, Methods, sits under "C# concepts" in the official table of contents, but it's best read right after loops. Jumping into OOP too early makes it hard to follow "what's running inside the object".
+3. **OOP in three steps (Chapters 7–9)**: classes and objects → encapsulation → inheritance and interfaces, one idea at a time, building on the same "pet" and "bank account" examples.
+4. **Advanced collections, exceptions and async (Chapters 15, 10, 16)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 5. **Putting it together (Chapter 14)**: everything is combined into a console "ledger" app, showing how the concepts fit together.
-6. **How C# evolved (Chapters 15–17)**: what each C# version added, from 1.0 to 15, and which version the syntax in earlier chapters comes from. Chapters 1–14 each have a "C# version notes" section that links here.
-7. **Advanced**: topics that build on the fundamentals, such as thread safety, reflection, advanced interface techniques, expression trees, `Span<T>` and performance, native interop and the Roslyn SDK. Read them once Chapters 1–14 are comfortable.
+6. **How C# evolved (Chapters 11–13)**: what each C# version added, from 1.0 to 15, and which version the syntax in the other chapters comes from. Chapters 1–10 and 14–17 each have a "C# version notes" section that links here.
+7. **Advanced topics and the Roslyn SDK (Chapters 18–26)**: topics that build on the fundamentals, such as reflection, advanced interface techniques, expression trees, native interop, `Span<T>` and performance, thread safety and the Roslyn SDK. Read them once the basics are comfortable.
 
 ## How each chapter is organized
 
 - **At a glance**: the concepts covered, in one short list.
 - **Concepts**: one idea at a time, an everyday analogy first, then code.
 - **Example code**: the `Program.cs` in the chapter folder, ready to run.
-- **C# version notes** (Chapters 1–14): which C# version the syntax in the chapter comes from, with links to Chapters 15–17.
+- **C# version notes** (Chapters 1–10 and 14–17): which C# version the syntax in the chapter comes from, with links to Chapters 11–13.
 - **Common mistakes**: where beginners get stuck most often, and how to get unstuck.
 - **Sources and further reading**: the official documentation (Microsoft Learn, the .NET Blog, dotnet on GitHub) each chapter is based on; every link was opened and checked.
 
@@ -98,38 +141,38 @@ The performance figures in the Advanced notes are measured with [BenchmarkDotNet
   dotnet --version
   ```
 
-The `global.json` at the root pins the .NET 11 SDK (any 11.0 version from 11.0.100 up), so the examples build with .NET 11 and C# 15 even when other SDKs are also installed. See [Chapter 1](chapters/01-environment/README.md) for detailed setup steps.
+The `global.json` at the root pins the .NET 11 SDK (any 11.0 version from 11.0.100 up), so the examples build with .NET 11 and C# 15 even when other SDKs are also installed. See [Chapter 1](01-get-started/01-environment/README.md) for detailed setup steps.
 
 ## Running the examples
 
 Run one chapter's example:
 
 ```
-cd chapters/05-loops
+cd 01-get-started/05-loops
 dotnet run
 ```
 
 Or name the project from the root:
 
 ```
-dotnet run --project chapters/05-loops
+dotnet run --project 01-get-started/05-loops
 ```
 
-Advanced examples live under `advanced/`, for example `dotnet run --project advanced/01-dictionary-vs-concurrent-dictionary`.
+Examples in the other sections run the same way, for example `dotnet run --project 08-advanced-topics/23-dictionary-vs-concurrent-dictionary`.
 
 Benchmarks live under `benchmarks/` and must run in the Release configuration (a full run takes several minutes):
 
 ```
-dotnet run -c Release --project benchmarks/01-dictionary-benchmarks
+dotnet run -c Release --project benchmarks/23-dictionary-benchmarks
 ```
 
-Build all 32 projects at once: the 17 chapters, the 9 Advanced topics and their 6 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 32 projects at once: the examples for the 26 chapters and the 6 benchmark projects (the `ghlearning-csharp101.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp101.slnx
 ```
 
-The examples for Chapters 3, 4, 12 and 14 wait for input in the terminal. Comments, prompts and output in the examples are in Traditional Chinese.
+The examples for Chapters 3, 4, 10 and 14 wait for input in the terminal. Comments, prompts and output in the examples are in Traditional Chinese.
 
 ## Repository layout
 
@@ -138,34 +181,34 @@ ghlearning-csharp101/
 ├── README.md                  this file (English)
 ├── README.zh-TW.md            Traditional Chinese version
 ├── AGENTS.md                  notes for AI coding agents
+├── CLAUDE.md                  entry point for Claude Code, imports AGENTS.md
+├── .github/copilot-instructions.md  entry point for GitHub Copilot, points to AGENTS.md
 ├── ghlearning-csharp101.slnx  solution containing every example project
 ├── global.json                pins the .NET 11 SDK
-├── chapters/
+├── 01-get-started/             Get started (folders follow the Microsoft Learn C# docs sections)
 │   ├── 01-environment/
 │   │   ├── README.md          note (English)
 │   │   ├── README.zh-TW.md    note (Traditional Chinese)
 │   │   ├── Program.cs         example code
 │   │   └── 01-environment.csproj
 │   ├── 02-variables-and-types/
-│   └── … (17 chapters, same layout)
-├── advanced/
-│   ├── 01-dictionary-vs-concurrent-dictionary/   Advanced section, same layout
-│   ├── 02-locking-in-dotnet/
-│   ├── 03-lazy-and-thread-local/
-│   ├── 04-reflection-and-attributes/
-│   ├── 05-interfaces-and-variance/
-│   ├── 06-expression-trees/
-│   ├── 07-span-and-stackalloc/
-│   ├── 08-native-interop/
-│   └── 09-roslyn-sdk/
+│   └── … (Chapters 1–6, same layout)
+├── 02-fundamentals/           Fundamentals: Chapters 7–10
+├── 03-whats-new/              What's new: Chapters 11–13
+├── 04-tutorials/              Tutorials: Chapter 14
+├── 05-linq/                   LINQ: Chapter 15
+├── 06-asynchronous-programming/  Asynchronous programming: Chapter 16
+├── 07-csharp-concepts/        C# concepts: Chapter 17
+├── 08-advanced-topics/        Advanced topics: Chapters 18–25
+├── 09-roslyn-sdk/             Roslyn SDK: Chapter 26
 └── benchmarks/
-    ├── 01-dictionary-benchmarks/   BenchmarkDotNet project for Advanced 1
+    ├── 18-reflection-benchmarks/   BenchmarkDotNet project for Chapter 18 (same number as the chapter)
     │   └── results/                BenchmarkDotNet reports (Markdown)
-    ├── 02-locking-benchmarks/
-    ├── 03-lazy-benchmarks/
-    ├── 04-reflection-benchmarks/
-    ├── 06-expression-tree-benchmarks/
-    └── 07-span-benchmarks/
+    ├── 20-expression-tree-benchmarks/
+    ├── 22-span-benchmarks/
+    ├── 23-dictionary-benchmarks/
+    ├── 24-locking-benchmarks/
+    └── 25-lazy-benchmarks/
 ```
 
 ## Sources
@@ -175,4 +218,4 @@ ghlearning-csharp101/
 - [Microsoft Learn: Install .NET on Windows](https://learn.microsoft.com/dotnet/core/install/windows)
 - [Microsoft Learn: The history of C#](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 
-Every example, including the C# 15 features in Chapter 17, has been built and run with .NET SDK 11.0.101 (.NET 11.0.1). The benchmark reports were produced on .NET 11.0.1 with BenchmarkDotNet 0.16.0-preview.2, because the latest stable release, 0.15.8, doesn't recognize .NET 11 yet; see each report for the full environment.
+Every example, including the C# 15 features in Chapter 13, has been built and run with .NET SDK 11.0.101 (.NET 11.0.1). The benchmark reports were produced on .NET 11.0.1 with BenchmarkDotNet 0.16.0-preview.2, because the latest stable release, 0.15.8, doesn't recognize .NET 11 yet; see each report for the full environment.
