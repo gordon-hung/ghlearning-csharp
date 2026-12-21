@@ -19,10 +19,10 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| `out` 變數 | `int.TryParse("123", out int parsed)`，在呼叫處宣告 | [第 15 章](../../05-linq/15-dictionary-and-linq/README.zh-TW.md)、[第 10 章](../../02-fundamentals/10-exception-handling/README.zh-TW.md) |
-| 元組與解構 | `(int min, int max) = MinMax(data);` 一次拿回兩個值 | [第 17 章](../../07-csharp-concepts/17-methods/README.zh-TW.md) |
+| `out` 變數 | `int.TryParse("123", out int parsed)`，在呼叫處宣告 | [第 14 章](../../04-linq/14-dictionary-and-linq/README.zh-TW.md)、[第 10 章](../../02-fundamentals/10-exception-handling/README.zh-TW.md) |
+| 元組與解構 | `(int min, int max) = MinMax(data);` 一次拿回兩個值 | [第 16 章](../../06-csharp-concepts/16-methods/README.zh-TW.md) |
 | 模式比對 | `value is int number`：判斷型別並同時取出值；`x is null` 檢查 null | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)、[第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md) |
-| 區域函式 | 寫在方法（或主程式）裡面的方法 | [第 17 章](../../07-csharp-concepts/17-methods/README.zh-TW.md) |
+| 區域函式 | 寫在方法（或主程式）裡面的方法 | [第 16 章](../../06-csharp-concepts/16-methods/README.zh-TW.md) |
 | 擴充的運算式主體成員 | 建構函式、存取子也能用 `=>` | |
 | 捨棄 `_` | 不需要的值丟掉，例如 `out _` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
 | 二進位常值、數字分隔符號 | `0b1010_1010`、`1_000_000` | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
@@ -35,7 +35,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 - **7.2**：非尾端具名引數（`Describe(name: "小明", 20)`）、數字常值前導底線（`0x_FF`）、`private protected`、`in` 參數、`readonly struct`、`ref struct`。
 - **7.3**：元組可以用 `==`、`!=` 比較，以及更多讓安全程式碼跑得跟不安全程式碼一樣快的改進。
 
-`in`、`ref struct` 這類功能主要是為了效能，入門時知道有這些名字就夠了。`Span<T>`、`ref struct` 與 `stackalloc` 的用法和量測結果見[第 23 章](../../08-advanced-topics/23-span-and-stackalloc/README.zh-TW.md)。
+`in`、`ref struct` 這類功能主要是為了效能，入門時知道有這些名字就夠了。`Span<T>`、`ref struct` 與 `stackalloc` 的用法和量測結果見[第 22 章](../../07-advanced-topics/22-span-and-stackalloc/README.zh-TW.md)。
 
 #### C# 8（2019 年 9 月，.NET Core 3.0）
 
@@ -49,9 +49,9 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | 索引與範圍 | `week[^1]` 最後一個，`week[0..5]` 前五個 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
 | Null 聯合指派 `??=` | null 時才指派 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md) |
 | `using` 宣告 | `using var sw = ...;` 離開範圍自動釋放 | [第 10 章](../../02-fundamentals/10-exception-handling/README.zh-TW.md) |
-| 預設介面成員 | 介面裡可以寫預設做法 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 19 章](../../08-advanced-topics/19-interfaces-and-variance/README.zh-TW.md) |
-| 非同步串流 | `IAsyncEnumerable<T>` 搭配 `await foreach` | [第 16 章](../../06-asynchronous-programming/16-async-await/README.zh-TW.md) |
-| 其他 | 唯讀成員、靜態區域函式、可處置的 `ref struct` | [第 23 章](../../08-advanced-topics/23-span-and-stackalloc/README.zh-TW.md) |
+| 預設介面成員 | 介面裡可以寫預設做法 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 18 章](../../07-advanced-topics/18-interfaces-and-variance/README.zh-TW.md) |
+| 非同步串流 | `IAsyncEnumerable<T>` 搭配 `await foreach` | [第 15 章](../../05-asynchronous-programming/15-async-await/README.zh-TW.md) |
+| 其他 | 唯讀成員、靜態區域函式、可處置的 `ref struct` | [第 22 章](../../07-advanced-topics/22-span-and-stackalloc/README.zh-TW.md) |
 
 #### C# 9（2020 年 11 月，.NET 5）
 
@@ -59,13 +59,13 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| record | `record Person(string Name, int Age);` 一行宣告資料型別，用值比較相等 | [第 7 章](../../02-fundamentals/07-classes-and-objects/README.zh-TW.md)、[第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 15 章](../../05-linq/15-dictionary-and-linq/README.zh-TW.md) |
+| record | `record Person(string Name, int Age);` 一行宣告資料型別，用值比較相等 | [第 7 章](../../02-fundamentals/07-classes-and-objects/README.zh-TW.md)、[第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 14 章](../../04-linq/14-dictionary-and-linq/README.zh-TW.md) |
 | `init` 存取子 | 只能在建立物件時設定 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
 | `with` 運算式 | `a with { Age = 21 }` 複製一份並改一個值 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md) |
 | 頂層陳述式 | 不必寫 `namespace`、`class Program`、`static void Main` | [第 1 章](../../01-get-started/01-environment/README.zh-TW.md) |
 | 關聯模式、邏輯模式 | `>= 15 and < 26`、`is not null` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
 | 目標型別 `new` | `Person a = new("小明", 20);` | [第 7 章](../../02-fundamentals/07-classes-and-objects/README.zh-TW.md) |
-| 其他 | 原生大小整數、函式指標、模組初始設定式、共變傳回型別、`static` 匿名函式、Lambda 捨棄參數 | [第 22 章](../../08-advanced-topics/22-native-interop/README.zh-TW.md)（函式指標） |
+| 其他 | 原生大小整數、函式指標、模組初始設定式、共變傳回型別、`static` 匿名函式、Lambda 捨棄參數 | [第 21 章](../../07-advanced-topics/21-native-interop/README.zh-TW.md)（函式指標） |
 
 #### C# 10（2021 年 11 月，.NET 6）
 

@@ -20,7 +20,7 @@ C# has grown from version 1.0 in 2002 into what it is today. This chapter covers
 
 #### C# 1.0 (January 2002, Visual Studio .NET)
 
-The goal was "a simple, modern, general-purpose object-oriented language", and back then it looked a lot like Java. Main features: classes, structs, interfaces, events, properties, delegates, operators and expressions, statements, and attributes (see [Chapter 18](../../08-advanced-topics/18-reflection-and-attributes/README.md)). There were no generics, no LINQ, and no built-in asynchronous syntax yet.
+The goal was "a simple, modern, general-purpose object-oriented language", and back then it looked a lot like Java. Main features: classes, structs, interfaces, events, properties, delegates, operators and expressions, statements, and attributes (see [Chapter 17](../../07-advanced-topics/17-reflection-and-attributes/README.md)). There were no generics, no LINQ, and no built-in asynchronous syntax yet.
 
 - **`struct`**: much like a class, but a "value"; good for small, lightweight data such as a coordinate point. The difference between value types and reference types is in [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md).
 - **Enums, `abstract` classes and `sealed`**: also there from the first version; see [Chapter 4](../../01-get-started/04-conditionals/README.md) (enums) and [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) (abstract classes and `sealed`).
@@ -33,13 +33,13 @@ C# 1.2 (April 2003) was a small update: when a `foreach` loop finishes, it calls
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Generics | `List<int>` only holds `int`: type-safe with no casting | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md), [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
+| Generics | `List<int>` only holds `int`: type-safe with no casting | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md), [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
 | Nullable value types | `int?` can be null; pair it with `??` for a default | [Chapter 3](../../01-get-started/03-input-output/README.md) |
 | Iterators | write a sequence `foreach` can walk through with `yield return` | [Chapter 5](../../01-get-started/05-loops/README.md) |
 | Anonymous methods | `delegate (int x) { return x * 2; }`, the forerunner of lambdas | |
 | Partial types | `partial` spreads one class across several files | |
 | Separate access for `get`/`set` | the basis of `{ get; private set; }` | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
-| Others | static classes, method group conversions, covariance and contravariance | [Chapter 19](../../08-advanced-topics/19-interfaces-and-variance/README.md) |
+| Others | static classes, method group conversions, covariance and contravariance | [Chapter 18](../../07-advanced-topics/18-interfaces-and-variance/README.md) |
 
 Generics are the highlight of this version. Earlier collections (such as `ArrayList`) accepted anything, you had to cast what you took out, and putting in the wrong type only failed at run time.
 
@@ -52,11 +52,11 @@ The star of this version is **LINQ**; lambdas, extension methods, anonymous type
 | Implicitly typed locals `var` | the compiler infers the type from the right side | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | Auto-implemented properties | `{ get; set; }` without writing your own field | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
 | Object and collection initializers | `new Book { Title = "C# 入門" }` | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md) |
-| Anonymous types | `new { book.Title, Discounted = ... }`, a throwaway object | [Chapter 14](../../04-tutorials/14-final-project-ledger/README.md) |
-| Lambda expressions | `s => s >= 60` | [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
-| Extension methods | "add" methods to existing types, e.g. `"hello".Shout()` | [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
-| Query expressions | `from s in scores where s >= 60 select s` | [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
-| Others | expression trees, partial methods | [Chapter 20](../../08-advanced-topics/20-expression-trees/README.md) |
+| Anonymous types | `new { book.Title, Discounted = ... }`, a throwaway object | this chapter's example |
+| Lambda expressions | `s => s >= 60` | [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
+| Extension methods | "add" methods to existing types, e.g. `"hello".Shout()` | [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
+| Query expressions | `from s in scores where s >= 60 select s` | [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
+| Others | expression trees, partial methods | [Chapter 19](../../07-advanced-topics/19-expression-trees/README.md) |
 
 With LINQ, computing an average no longer needs a `for` loop: `list.Average()` does it in one line.
 
@@ -64,9 +64,9 @@ With LINQ, computing an average no longer needs a `for` loop: `list.Average()` d
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Named and optional arguments | parameters can have defaults, and calls can name the parameters | [Chapter 17](../../07-csharp-concepts/17-methods/README.md) |
+| Named and optional arguments | parameters can have defaults, and calls can name the parameters | [Chapter 16](../../06-csharp-concepts/16-methods/README.md) |
 | `dynamic` | the type is decided at run time | |
-| Others | generic covariance and contravariance, embedded interop types | [Chapter 19](../../08-advanced-topics/19-interfaces-and-variance/README.md) |
+| Others | generic covariance and contravariance, embedded interop types | [Chapter 18](../../07-advanced-topics/18-interfaces-and-variance/README.md) |
 
 `dynamic` lets C# behave like JavaScript: after `dynamic x = "a string";` you can put a number in it. It's flexible, but typos only show up at run time, so everyday code rarely uses it.
 
@@ -74,26 +74,26 @@ With LINQ, computing an average no longer needs a `for` loop: `list.Average()` d
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| `async`/`await` | asynchronous code that doesn't hold up the program while waiting | [Chapter 16](../../06-asynchronous-programming/16-async-await/README.md) |
+| `async`/`await` | asynchronous code that doesn't hold up the program while waiting | [Chapter 15](../../05-asynchronous-programming/15-async-await/README.md) |
 | Caller info attributes | `[CallerMemberName]` finds out "who called me" automatically | |
 
 Almost all the effort in this version went into `async`/`await`, making asynchrony part of the language.
 
 #### C# 6.0 (July 2015, Visual Studio 2015)
 
-This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#. Roslyn exposes every step of compilation as an API, and analyzers and source generators are built on it; see [Chapter 28](../../09-roslyn-sdk/28-roslyn-sdk/README.md).
+This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#. Roslyn exposes every step of compilation as an API, and analyzers and source generators are built on it; see [Chapter 27](../../08-roslyn-sdk/27-roslyn-sdk/README.md).
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | String interpolation | `$"姓名：{name}"` | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | `nameof` | `nameof(age)` gives `"age"` | [Chapter 10](../../02-fundamentals/10-exception-handling/README.md) |
 | Null-conditional operator `?.` | gives null instead of crashing when it meets null | [Chapter 3](../../01-get-started/03-input-output/README.md) |
-| Expression-bodied members | `public string Label => ...;` | [Chapter 17](../../07-csharp-concepts/17-methods/README.md) |
+| Expression-bodied members | `public string Label => ...;` | [Chapter 16](../../06-csharp-concepts/16-methods/README.md) |
 | Auto-property initializers, read-only auto-properties | `public string Title { get; set; } = "（未命名）";` | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
 | Exception filters | `catch (...) when (condition)` | [Chapter 10](../../02-fundamentals/10-exception-handling/README.md) |
-| Index initializers | `new Dictionary<string, int> { ["蘋果"] = 10 }` | [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
+| Index initializers | `new Dictionary<string, int> { ["蘋果"] = 10 }` | [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
 | Static imports | after `using static System.Math;` you can write `Sqrt(16)` | |
-| Others | `await` inside `catch`/`finally` | [Chapter 16](../../06-asynchronous-programming/16-async-await/README.md) |
+| Others | `await` inside `catch`/`finally` | [Chapter 15](../../05-asynchronous-programming/15-async-await/README.md) |
 
 #### How C# decides what to add (language strategy)
 

@@ -197,7 +197,7 @@ Exception filters and `nameof` are in [Chapter 11](../../03-whats-new/11-csharp-
 - **Note:** Chapter 8 handled errors by "print a message, then return"; this chapter "throws an exception" instead. The difference: throwing lets the caller decide how to handle it, so the class itself doesn't have to print anything.
 - **Rethrowing with `throw ex;`**: the stack trace restarts at that line and the original location of the error is lost; the compiler warns CA2200. Use `throw;` instead.
 - **Always throwing `Exception`**: `throw new Exception("...")` leaves the caller unable to tell what kind of error happened. Pick the most fitting built-in exception, or define your own.
-- **Not releasing resources**: if an object that implements `IDisposable` (such as a `StreamWriter` for writing files) isn't put in a `using`, data may not reach the file yet and the file may stay locked. The garbage collector won't call `Dispose` for you; see [Chapter 21](../../08-advanced-topics/21-garbage-collection/README.md) for how the GC works, the dispose pattern, and `SafeHandle`.
+- **Not releasing resources**: if an object that implements `IDisposable` (such as a `StreamWriter` for writing files) isn't put in a `using`, data may not reach the file yet and the file may stay locked. The garbage collector won't call `Dispose` for you; see [Chapter 20](../../07-advanced-topics/20-garbage-collection/README.md) for how the GC works, the dispose pattern, and `SafeHandle`.
 
 ### Sources and further reading
 

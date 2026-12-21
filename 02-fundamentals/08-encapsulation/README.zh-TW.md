@@ -32,7 +32,7 @@
 | 參數、區域變數 | camelCase：第一個字小寫 | `owner`、`initialBalance` |
 | `private` 欄位 | `_` 開頭再接 camelCase | `_transactionCount` |
 | 常數 | PascalCase | `Pi`（[第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md)） |
-| 非同步方法 | 結尾加 `Async` | `BoilWaterAsync`（[第 16 章](../../06-asynchronous-programming/16-async-await/README.zh-TW.md)） |
+| 非同步方法 | 結尾加 `Async` | `BoilWaterAsync`（[第 15 章](../../05-asynchronous-programming/15-async-await/README.zh-TW.md)） |
 
 這些是慣例，編譯器不會檢查；名字本身的規則（例如不能用數字開頭）見第 2 章。範例裡的 `_transactionCount` 是私有欄位，外面透過唯讀屬性 `TransactionCount` 讀取，只有存款、提款成功時才會加一。
 

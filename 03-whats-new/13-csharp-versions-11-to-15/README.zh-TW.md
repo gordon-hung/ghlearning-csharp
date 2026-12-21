@@ -23,7 +23,7 @@
 | 原始字串常值 | `"""` 包住的文字，雙引號、換行都不用跳脫 | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | 清單模式 | `[1, ..]` 比對「以 1 開頭」的陣列 | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
 | `required` 成員 | 建立物件時一定要給值，否則編譯錯誤 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
-| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [第 19 章](../../08-advanced-topics/19-interfaces-and-variance/README.zh-TW.md) |
+| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [第 18 章](../../07-advanced-topics/18-interfaces-and-variance/README.zh-TW.md) |
 | UTF-8 字串常值 | `"C#"u8` 直接得到 UTF-8 位元組 | |
 | `file` 型別 | 只在宣告它的檔案裡看得到 | |
 | 其他 | 字串插值裡可以換行、泛型屬性標記、自動預設結構、`ref` 欄位、擴展 `nameof` 範圍 | |
@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | 主要建構函式 | `class BankAccount(string owner, decimal initialBalance)` | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
 | 集合運算式 | `[1, 2, 3]`，搭配展開 `..` 接起其他集合 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
-| Lambda 參數預設值 | `(string who = "朋友") => ...` | [第 17 章](../../07-csharp-concepts/17-methods/README.zh-TW.md) |
+| Lambda 參數預設值 | `(string who = "朋友") => ...` | [第 16 章](../../06-csharp-concepts/16-methods/README.zh-TW.md) |
 | 任何型別都能取別名 | `using Point = (int X, int Y);` | |
 | 其他 | 內嵌陣列、`ref readonly` 參數、實驗性屬性標記、攔截器（實驗性預覽） | |
 
@@ -43,10 +43,10 @@
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | `params` 集合 | `params` 可以搭配 `List<int>`、`Span<T>` 等，不限陣列 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
-| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 26 章](../../08-advanced-topics/26-locking-in-dotnet/README.zh-TW.md) |
+| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 25 章](../../07-advanced-topics/25-locking-in-dotnet/README.zh-TW.md) |
 | `\e` 跳脫字元 | 代表 ESC 字元（U+001B） | |
 | 物件初始設定式裡的 `^` | `Slots = { [^1] = 1 }` 從尾端算位置 | |
-| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | [第 23 章](../../08-advanced-topics/23-span-and-stackalloc/README.zh-TW.md)（`ref struct`） |
+| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | [第 22 章](../../07-advanced-topics/22-span-and-stackalloc/README.zh-TW.md)（`ref struct`） |
 
 #### C# 14（2025 年 11 月，.NET 10）
 
@@ -54,12 +54,12 @@ C# 14 是 .NET 10 的預設語言版本；這份筆記的範例專案使用 .NET
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| 擴充成員 | 用 `extension` 區塊替現有型別加上屬性、靜態成員，不只方法 | [第 15 章](../../05-linq/15-dictionary-and-linq/README.zh-TW.md) |
+| 擴充成員 | 用 `extension` 區塊替現有型別加上屬性、靜態成員，不只方法 | [第 14 章](../../04-linq/14-dictionary-and-linq/README.zh-TW.md) |
 | `field` 關鍵字 | 在屬性存取子裡用 `field` 代表編譯器產生的後援欄位 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
 | null 條件式指派 | `profile?.Nickname = "小明";`，左邊是 null 就整句略過 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md) |
 | `nameof` 未繫結泛型 | `nameof(List<>)` 得到 `"List"` | |
 | 簡單 Lambda 參數修飾詞 | `(text, out result) => ...`，不寫型別也能加 `out` | |
-| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | [第 23 章](../../08-advanced-topics/23-span-and-stackalloc/README.zh-TW.md)（`Span<T>`） |
+| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | [第 22 章](../../07-advanced-topics/22-span-and-stackalloc/README.zh-TW.md)（`Span<T>`） |
 
 擴充成員的寫法：在靜態類別裡寫 `extension(接收者)` 區塊，裡面的成員就像接收者型別本身的成員。只寫型別、不寫參數名稱時，裡面放的是靜態擴充成員：
 
@@ -87,7 +87,7 @@ static class CollectionExtensions
 | 集合運算式引數 | 在 `[...]` 第一個位置用 `with(...)` 傳入容量、比較子 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
 | 聯集型別 | `union Pet(Cat, Dog, Bird);`：值只會是這幾種之一 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md) |
 | 封閉階層 | `closed` 類別只能在同一個組件裡被繼承，`switch` 能檢查是否列完 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md) |
-| 擴充索引器 | 在 `extension` 區塊裡宣告索引子 | [第 15 章](../../05-linq/15-dictionary-and-linq/README.zh-TW.md) |
+| 擴充索引器 | 在 `extension` 區塊裡宣告索引子 | [第 14 章](../../04-linq/14-dictionary-and-linq/README.zh-TW.md) |
 | 標籤 `break`／`continue` | 直接跳出或繼續外層迴圈 | [第 5 章](../../01-get-started/05-loops/README.zh-TW.md) |
 | 其他 | 舊執行階段上的非虛擬靜態介面成員、記憶體安全（預覽功能） | |
 
@@ -357,4 +357,4 @@ dotnet run
 
 ---
 
-[← 上一章](../12-csharp-versions-7-to-10/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../04-tutorials/14-final-project-ledger/README.zh-TW.md)
+[← 上一章](../12-csharp-versions-7-to-10/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../04-linq/14-dictionary-and-linq/README.zh-TW.md)

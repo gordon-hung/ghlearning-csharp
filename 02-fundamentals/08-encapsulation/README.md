@@ -32,7 +32,7 @@ Recall the `Dog` from the previous chapter: anyone could write `dog1.Age = -5;`.
 | Parameters, local variables | camelCase: first word lowercase | `owner`, `initialBalance` |
 | `private` fields | `_` followed by camelCase | `_transactionCount` |
 | Constants | PascalCase | `Pi` ([Chapter 2](../../01-get-started/02-variables-and-types/README.md)) |
-| Asynchronous methods | end with `Async` | `BoilWaterAsync` ([Chapter 16](../../06-asynchronous-programming/16-async-await/README.md)) |
+| Asynchronous methods | end with `Async` | `BoilWaterAsync` ([Chapter 15](../../05-asynchronous-programming/15-async-await/README.md)) |
 
 These are conventions, and the compiler doesn't check them; the rules for names themselves (such as not starting with a digit) are in Chapter 2. In the example, `_transactionCount` is a private field that the outside reads through the read-only property `TransactionCount`; it only goes up when a deposit or withdrawal succeeds.
 

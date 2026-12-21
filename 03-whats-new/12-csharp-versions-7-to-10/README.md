@@ -19,10 +19,10 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| `out` variables | `int.TryParse("123", out int parsed)` declares it at the call | [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md), [Chapter 10](../../02-fundamentals/10-exception-handling/README.md) |
-| Tuples and deconstruction | `(int min, int max) = MinMax(data);` gets two values back at once | [Chapter 17](../../07-csharp-concepts/17-methods/README.md) |
+| `out` variables | `int.TryParse("123", out int parsed)` declares it at the call | [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md), [Chapter 10](../../02-fundamentals/10-exception-handling/README.md) |
+| Tuples and deconstruction | `(int min, int max) = MinMax(data);` gets two values back at once | [Chapter 16](../../06-csharp-concepts/16-methods/README.md) |
 | Pattern matching | `value is int number`: check the type and extract the value together; `x is null` checks for null | [Chapter 4](../../01-get-started/04-conditionals/README.md), [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) |
-| Local functions | methods written inside a method (or the main program) | [Chapter 17](../../07-csharp-concepts/17-methods/README.md) |
+| Local functions | methods written inside a method (or the main program) | [Chapter 16](../../06-csharp-concepts/16-methods/README.md) |
 | More expression-bodied members | constructors and accessors can use `=>` too | |
 | Discards `_` | throw away values you don't need, e.g. `out _` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
 | Binary literals, digit separators | `0b1010_1010`, `1_000_000` | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
@@ -35,7 +35,7 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 - **7.2**: non-trailing named arguments (`Describe(name: "小明", 20)`), leading underscores in numeric literals (`0x_FF`), `private protected`, `in` parameters, `readonly struct`, `ref struct`.
 - **7.3**: tuples can be compared with `==` and `!=`, plus more improvements that let safe code run as fast as unsafe code.
 
-Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 23](../../08-advanced-topics/23-span-and-stackalloc/README.md).
+Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 22](../../07-advanced-topics/22-span-and-stackalloc/README.md).
 
 #### C# 8 (September 2019, .NET Core 3.0)
 
@@ -49,9 +49,9 @@ The first major version aimed specifically at .NET Core; some features need newe
 | Indices and ranges | `week[^1]` is the last element, `week[0..5]` the first five | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
 | Null-coalescing assignment `??=` | assign only when null | [Chapter 3](../../01-get-started/03-input-output/README.md) |
 | `using` declarations | `using var sw = ...;` releases automatically at the end of the scope | [Chapter 10](../../02-fundamentals/10-exception-handling/README.md) |
-| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 19](../../08-advanced-topics/19-interfaces-and-variance/README.md) |
-| Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 16](../../06-asynchronous-programming/16-async-await/README.md) |
-| Others | readonly members, static local functions, disposable `ref struct` | [Chapter 23](../../08-advanced-topics/23-span-and-stackalloc/README.md) |
+| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 18](../../07-advanced-topics/18-interfaces-and-variance/README.md) |
+| Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 15](../../05-asynchronous-programming/15-async-await/README.md) |
+| Others | readonly members, static local functions, disposable `ref struct` | [Chapter 22](../../07-advanced-topics/22-span-and-stackalloc/README.md) |
 
 #### C# 9 (November 2020, .NET 5)
 
@@ -59,13 +59,13 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Records | `record Person(string Name, int Age);` declares a data type in one line, compared by value | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md), [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 15](../../05-linq/15-dictionary-and-linq/README.md) |
+| Records | `record Person(string Name, int Age);` declares a data type in one line, compared by value | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md), [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 14](../../04-linq/14-dictionary-and-linq/README.md) |
 | `init` accessors | settable only while creating the object | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
 | `with` expressions | `a with { Age = 21 }` copies an object and changes one value | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) |
 | Top-level statements | no `namespace`, `class Program` or `static void Main` needed | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | Relational and logical patterns | `>= 15 and < 26`, `is not null` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
 | Target-typed `new` | `Person a = new("小明", 20);` | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md) |
-| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Chapter 22](../../08-advanced-topics/22-native-interop/README.md) (function pointers) |
+| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Chapter 21](../../07-advanced-topics/21-native-interop/README.md) (function pointers) |
 
 #### C# 10 (November 2021, .NET 6)
 

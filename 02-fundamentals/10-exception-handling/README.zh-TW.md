@@ -197,7 +197,7 @@ class MeetingRoom : IDisposable
 - **補充：** 第 8 章用「印訊息後 return」處理錯誤，這一章改成「丟例外」。差別在於：丟例外讓呼叫的人決定怎麼處理，類別本身不用負責印東西。
 - **用 `throw ex;` 重新丟出**：堆疊追蹤會從這一行重新開始，原本出錯的位置就不見了，編譯器會給 CA2200 警告。改用 `throw;`。
 - **一律丟 `Exception`**：`throw new Exception("...")` 讓呼叫的人分不出是哪種錯誤。選最貼切的內建例外，或自訂一種。
-- **用完資源沒有釋放**：實作 `IDisposable` 的物件（例如寫檔用的 `StreamWriter`）沒有放進 `using`，資料可能還沒寫進檔案，檔案也可能一直被占用。記憶體回收器不會幫你呼叫 `Dispose`；GC 怎麼運作、Dispose 模式與 `SafeHandle` 見[第 21 章](../../08-advanced-topics/21-garbage-collection/README.zh-TW.md)。
+- **用完資源沒有釋放**：實作 `IDisposable` 的物件（例如寫檔用的 `StreamWriter`）沒有放進 `using`，資料可能還沒寫進檔案，檔案也可能一直被占用。記憶體回收器不會幫你呼叫 `Dispose`；GC 怎麼運作、Dispose 模式與 `SafeHandle` 見[第 20 章](../../07-advanced-topics/20-garbage-collection/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
