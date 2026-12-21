@@ -170,4 +170,4 @@ dotnet run
 
 ---
 
-[← 上一章](../19-interfaces-and-variance/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../21-native-interop/README.zh-TW.md)
+[← 上一章](../19-interfaces-and-variance/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../21-garbage-collection/README.zh-TW.md)

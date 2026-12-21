@@ -145,7 +145,7 @@ Methods such as `Where` and `Select` are themselves "extension methods". C# 14 a
 - **Looking up a missing key**: `stock["西瓜"]` throws `KeyNotFoundException`. When unsure whether a key exists, use `TryGetValue` or check `ContainsKey` first.
 - **Calling `Add` twice with the same key**: `stock.Add("蘋果", 1)` fails when the key already exists; `stock["蘋果"] = 1` overwrites instead.
 - **Forgetting that a LINQ result is not a List**: `Console.WriteLine(passed)` prints a type name. Use `string.Join` or `.ToList()`.
-- **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Chapter 23: Dictionary vs ConcurrentDictionary](../../08-advanced-topics/23-dictionary-vs-concurrent-dictionary/README.md).
+- **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Chapter 24: Dictionary vs ConcurrentDictionary](../../08-advanced-topics/24-dictionary-vs-concurrent-dictionary/README.md).
 - **Note:** the five kinds in the table above plus `GroupBy` are enough to start with; the Chapter 14 ledger uses `GroupBy` too.
 - **Thinking a query is done once it's written**: a deferred query runs again every time you walk through it, so its result changes when the source changes. When you need a fixed result, or use the same query many times, call `ToList()` first.
 - **Expecting `join` to keep everything**: `join` keeps only the items that match on both sides (an inner join). 阿傑 in the example has no member record, so he doesn't appear in the result.

@@ -170,4 +170,4 @@ dotnet run
 
 ---
 
-[← Previous](../19-interfaces-and-variance/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../21-native-interop/README.md)
+[← Previous](../19-interfaces-and-variance/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../21-garbage-collection/README.md)
