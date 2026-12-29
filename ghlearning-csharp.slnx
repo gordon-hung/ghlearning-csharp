@@ -31,7 +31,8 @@
   <Project Path="07-advanced-topics/30-producer-consumer-queues/30-producer-consumer-queues.csproj" />
   <Project Path="07-advanced-topics/31-locking-in-dotnet/31-locking-in-dotnet.csproj" />
   <Project Path="07-advanced-topics/32-lazy-and-thread-local/32-lazy-and-thread-local.csproj" />
-  <Project Path="08-roslyn-sdk/33-roslyn-sdk/33-roslyn-sdk.csproj" />
+  <Project Path="07-advanced-topics/33-ihttpclientfactory/33-ihttpclientfactory.csproj" />
+  <Project Path="08-roslyn-sdk/34-roslyn-sdk/34-roslyn-sdk.csproj" />
   <Project Path="benchmarks/23-reflection-benchmarks/23-reflection-benchmarks.csproj" />
   <Project Path="benchmarks/25-expression-tree-benchmarks/25-expression-tree-benchmarks.csproj" />
   <Project Path="benchmarks/26-gc-benchmarks/26-gc-benchmarks.csproj" />

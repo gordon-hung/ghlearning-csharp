@@ -411,7 +411,7 @@ record 見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-
 - **用 `is` 或型別名稱判斷子類別**：`if (shape is Square)` 這類判斷散在各處，新增子類別就要到處補，違反開放封閉；通常該把行為放回各個類別裡（多型）。
 - **子類別丟出 `NotSupportedException` 或忽略父類別的設定**：違反里氏替換，呼叫端只能靠「記得哪些子類別不能用」來避開。
 - **以為用了 DI 容器就符合依賴反轉**：如果類別在方法裡又 `new` 具體類別，或從容器手動拿服務（`provider.GetService` 寫在商業邏輯裡），依賴還是藏在裡面。依賴應該寫在建構函式參數上，一眼就看得出來。
-- **生命週期搭配錯誤**：`Singleton` 的服務依賴 `Scoped` 的服務，`Scoped` 會被一直留著，變成整個程式共用。原則是長壽的服務不要依賴短命的服務。
+- **生命週期搭配錯誤**：`Singleton` 的服務依賴 `Scoped` 的服務，`Scoped` 會被一直留著，變成整個程式共用。原則是長壽的服務不要依賴短命的服務。`HttpClient` 是常見的例子，見[第 33 章](../../07-advanced-topics/33-ihttpclientfactory/README.zh-TW.md)。
 - **忘了 `Dispose` 容器**：`ServiceProvider` 會負責釋放它建立、實作了 `IDisposable` 的服務，範例用 `using` 確保結束時釋放（`Dispose` 與 `using` 見[第 16 章](../16-exception-handling/README.zh-TW.md)與[第 26 章](../../07-advanced-topics/26-garbage-collection/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
