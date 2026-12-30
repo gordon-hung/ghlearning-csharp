@@ -83,7 +83,7 @@ Gordon Hung Learning CSharp
 | 31 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](07-advanced-topics/31-locking-in-dotnet/README.zh-TW.md) |
 | 32 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](07-advanced-topics/32-lazy-and-thread-local/README.zh-TW.md) |
 | 33 | [`IHttpClientFactory` 與 `HttpClient` 的正確用法（含 `DelegatingHandler`、重試與逾時）](07-advanced-topics/33-ihttpclientfactory/README.zh-TW.md) |
-| 34 | [單元測試：MSTest、`TimeProvider` 與測試的品質](07-advanced-topics/34-unit-testing/README.zh-TW.md) |
+| 34 | [單元測試：MSTest、xUnit、`TimeProvider` 與測試的品質](07-advanced-topics/34-unit-testing/README.zh-TW.md) |
 
 ### Roslyn SDK（`08-roslyn-sdk/`）
 
@@ -178,9 +178,10 @@ dotnet run -c Release --project benchmarks/29-dictionary-benchmarks
 
 ```
 dotnet test tests/34-unit-testing-tests
+dotnet test tests/34-unit-testing-xunit-tests
 ```
 
-一次建置全部 44 個專案，也就是 35 章的範例、8 個量測專案和 1 個測試專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 45 個專案，也就是 35 章的範例、8 個量測專案和 2 個測試專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -214,7 +215,9 @@ ghlearning-csharp/
 ├── 06-csharp-concepts/        語言概念：第 22 章
 ├── 07-advanced-topics/        進階主題：第 23–34 章
 ├── 08-roslyn-sdk/             Roslyn SDK：第 35 章
-├── tests/34-unit-testing-tests/  第 34 章的測試專案（MSTest）
+├── tests/                     第 34 章的測試專案
+│   ├── 34-unit-testing-tests/        MSTest 版
+│   └── 34-unit-testing-xunit-tests/  xUnit 版
 └── benchmarks/
     ├── 23-reflection-benchmarks/   第 23 章的 BenchmarkDotNet 專案（編號與章號相同）
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）

@@ -29,7 +29,8 @@ benchmarks/NN-xxx-benchmarks/  第 NN 章的 BenchmarkDotNet 專案，NN 與章�
   README.md / README.zh-TW.md  量測項目與執行方式
   Program.cs               量測程式
   results/                 BenchmarkDotNet 產生的 *-report-github.md
-tests/NN-xxx-tests/        第 NN 章的測試專案（MSTest），NN 與章號相同（目前只有第 34 章）
+tests/NN-xxx-tests/        第 NN 章的測試專案，NN 與章號相同（目前只有第 34 章：34-unit-testing-tests 用 MSTest，
+                           34-unit-testing-xunit-tests 用 xUnit v3，兩邊測同一組規則）
   Tests.cs                 測試程式
 ```
 
@@ -49,10 +50,10 @@ tests/NN-xxx-tests/        第 NN 章的測試專案（MSTest），NN 與章號�
 ## 範例程式慣例
 
 - **命名**：資料夾與專案檔一律全小寫、連字號，前面加兩位數章號，例如 `01-get-started/06-arrays-and-lists/06-arrays-and-lists.csproj`；區塊資料夾也用兩位數順序加官方區塊名稱，例如 `02-fundamentals`。
-- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有六種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`02-fundamentals/10-solid-principles` 多一個 `Microsoft.Extensions.DependencyInjection`（目前 11.0.1）的 `PackageReference`（示範依賴注入）；`07-advanced-topics/27-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`07-advanced-topics/33-ihttpclientfactory` 多 `Microsoft.Extensions.Http.Resilience`（目前 11.1.0）與 `Refit.HttpClientFactory`（目前 18.2.1）兩個 `PackageReference`；`08-roslyn-sdk/35-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`；`tests/34-unit-testing-tests` 沿用 `dotnet new mstest` 範本，有 `MSTest`（目前 4.5.3）與 `Microsoft.Extensions.TimeProvider.Testing`（目前 11.1.0）兩個 `PackageReference` 和被測專案的 `ProjectReference`。BenchmarkDotNet 目前用 `0.16.0-preview.2`，因為 BenchmarkDotNet 的正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；等 BenchmarkDotNet 有支援 .NET 11 的正式版後，再換回正式版並重跑量測。
+- **框架**：`net11.0`（.NET 11，C# 15），`ImplicitUsings` 與 `Nullable` 開啟。每個 `.csproj` 保持和 `dotnet new console` 範本一樣精簡，不加共用的 `Directory.Build.props`。例外只有七種：`benchmarks/` 的專案多一個 `BenchmarkDotNet` 的 `PackageReference`；`02-fundamentals/10-solid-principles` 多一個 `Microsoft.Extensions.DependencyInjection`（目前 11.0.1）的 `PackageReference`（示範依賴注入）；`07-advanced-topics/27-native-interop` 多 `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`（`LibraryImport` 與指標需要）；`07-advanced-topics/33-ihttpclientfactory` 多 `Microsoft.Extensions.Http.Resilience`（目前 11.1.0）與 `Refit.HttpClientFactory`（目前 18.2.1）兩個 `PackageReference`；`08-roslyn-sdk/35-roslyn-sdk` 多一個 `Microsoft.CodeAnalysis.CSharp`（目前 5.13.0）的 `PackageReference`；`tests/34-unit-testing-tests` 沿用 `dotnet new mstest` 範本，有 `MSTest`（目前 4.5.3）與 `Microsoft.Extensions.TimeProvider.Testing`（目前 11.1.0）兩個 `PackageReference` 和被測專案的 `ProjectReference`；`tests/34-unit-testing-xunit-tests` 有 `xunit.v3.mtp-off`（目前 4.0.4）、`xunit.runner.visualstudio`（目前 4.0.2）、`Microsoft.NET.Test.Sdk`（目前 18.13.0）與同一個 `TimeProvider.Testing` 套件（`xunit.v3` 預設搭配 Microsoft.Testing.Platform，在這個 repo 的 VSTest 模式下 `dotnet test` 會失敗，所以用 `mtp-off`）。BenchmarkDotNet 目前用 `0.16.0-preview.2`，因為 BenchmarkDotNet 的正式版 0.15.8 不認得 .NET 11（執行時丟出 `GetRuntimeVersion not implemented for NotRecognized`）；等 BenchmarkDotNet 有支援 .NET 11 的正式版後，再換回正式版並重跑量測。
 - **效能數據**：筆記裡的效能比較一律引用 `benchmarks/` 的 BenchmarkDotNet 報告，不寫手動用 `Stopwatch` 量的數字。量測專案放在 `benchmarks/` 而不是章的資料夾底下，以免被範例專案的 `.csproj` 一起編譯。改了量測程式要用 `dotnet run -c Release` 重跑，把 `BenchmarkDotNet.Artifacts/results/*-report-github.md`（已被 Git 忽略）複製到 `results/`，再同步更新筆記裡引用的數字。
 - **程式碼**：用 top-level statements，類別寫在主程式下方；變數名稱用英文，註解與輸出文字用繁體中文。
-- **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處；第 34 章的 `Tests.cs` 也一樣。
+- **同步**：兩份筆記裡的「範例程式」程式碼區塊必須和 `Program.cs` 完全一致，改一邊就要同步另外兩處；第 34 章的兩個 `Tests.cs` 也一樣，而且改了其中一個框架的測試，另一個要跟著改。
 - **筆記裡的其他程式片段**（例如「C# 版本小知識」裡的片段）也必須能編譯：優先取自某一章的 `Program.cs`，否則另外建暫存專案編譯確認後再寫進筆記。
 - **.NET 與 C# 版本**：所有專案（各區塊的章與 benchmarks）一律使用同一個 .NET 版本，目前是 .NET 11（C# 15），C# 15 的功能直接寫進範例程式。要升級到新的 .NET 時，一次更新 `global.json`、所有 `.csproj` 的 `TargetFramework`、重跑 `benchmarks/` 並更新 `results/` 與筆記裡引用的數字，再把筆記與 README 裡提到版本的地方一起改掉。還沒正式發行的語言功能（預覽版）不要放進範例專案，只寫在筆記裡、標明需要的 SDK，並在 repo 外的暫存專案驗證。
 
@@ -74,6 +75,7 @@ dotnet run --project SS-section/NN-topic
 
 ```
 dotnet test tests/34-unit-testing-tests
+dotnet test tests/34-unit-testing-xunit-tests
 ```
 
 量測專案要用 Release 組態執行（Debug 組態 BenchmarkDotNet 會拒絕執行），全部跑完要幾分鐘：

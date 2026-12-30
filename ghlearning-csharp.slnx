@@ -43,4 +43,5 @@
   <Project Path="benchmarks/31-locking-benchmarks/31-locking-benchmarks.csproj" />
   <Project Path="benchmarks/32-lazy-benchmarks/32-lazy-benchmarks.csproj" />
   <Project Path="tests/34-unit-testing-tests/34-unit-testing-tests.csproj" />
+  <Project Path="tests/34-unit-testing-xunit-tests/34-unit-testing-xunit-tests.csproj" />
 </Solution>

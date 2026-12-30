@@ -68,7 +68,7 @@ Chapters 11–15 (three-tier architecture, Clean Architecture, DDD, Vertical Sli
 
 ### Advanced topics (`07-advanced-topics/`)
 
-Chapter 26 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 29–32 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 33 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 34 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents, so it comes last; its test project is under `tests/`.
+Chapter 26 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 29–32 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 33 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 34 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents, so it comes last; its test projects are under `tests/`.
 
 | # | Topic |
 | --- | --- |
@@ -83,7 +83,7 @@ Chapter 26 (garbage collection) comes from the [Garbage collection](https://lear
 | 31 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](07-advanced-topics/31-locking-in-dotnet/README.md) |
 | 32 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](07-advanced-topics/32-lazy-and-thread-local/README.md) |
 | 33 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/33-ihttpclientfactory/README.md) |
-| 34 | [Unit testing: MSTest, `TimeProvider` and test quality](07-advanced-topics/34-unit-testing/README.md) |
+| 34 | [Unit testing: MSTest, xUnit, `TimeProvider` and test quality](07-advanced-topics/34-unit-testing/README.md) |
 
 ### Roslyn SDK (`08-roslyn-sdk/`)
 
@@ -178,9 +178,10 @@ Run the unit tests for Chapter 34:
 
 ```
 dotnet test tests/34-unit-testing-tests
+dotnet test tests/34-unit-testing-xunit-tests
 ```
 
-Build all 44 projects at once: the examples for the 35 chapters, the 8 benchmark projects and the test project (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 45 projects at once: the examples for the 35 chapters, the 8 benchmark projects and the 2 test projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -214,7 +215,9 @@ ghlearning-csharp/
 ├── 06-csharp-concepts/        C# concepts: Chapter 22
 ├── 07-advanced-topics/        Advanced topics: Chapters 23–34
 ├── 08-roslyn-sdk/             Roslyn SDK: Chapter 35
-├── tests/34-unit-testing-tests/  test project for Chapter 34 (MSTest)
+├── tests/                     test projects for Chapter 34
+│   ├── 34-unit-testing-tests/        MSTest version
+│   └── 34-unit-testing-xunit-tests/  xUnit version
 └── benchmarks/
     ├── 23-reflection-benchmarks/   BenchmarkDotNet project for Chapter 23 (same number as the chapter)
     │   └── results/                BenchmarkDotNet reports (Markdown)

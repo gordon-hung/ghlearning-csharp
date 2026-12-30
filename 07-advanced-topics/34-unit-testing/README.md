@@ -1,10 +1,10 @@
-# Chapter 34: Unit testing (MSTest, `TimeProvider` and test quality)
+# Chapter 34: Unit testing (MSTest, xUnit, `TimeProvider` and test quality)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-You changed one line. How do you know nothing else broke? Running the program and checking the output by eye soon misses things. Unit tests turn "given this input, expect this result" into code, so everything is checked at the press of a button. This chapter uses the checkout code of a drinks shop to cover three things: how to write tests, how to design code that is easy to test, and how to tell whether a set of tests is any good.
+You changed one line. How do you know nothing else broke? Running the program and checking the output by eye soon misses things. Unit tests turn "given this input, expect this result" into code, so everything is checked at the press of a button. This chapter uses the checkout code of a drinks shop to cover three things: how to write tests, how to design code that is easy to test, and how to tell whether a set of tests is any good. The same tests are written once with MSTest and once with xUnit, followed by a comparison to help you choose.
 
-Background: [Chapter 10: The SOLID principles](../../02-fundamentals/10-solid-principles/README.md) (dependency injection and fakes), [Chapter 16: Exception handling](../../02-fundamentals/16-exception-handling/README.md), [Chapter 21: async/await](../../05-asynchronous-programming/21-async-await/README.md), [Chapter 23: Reflection and attributes](../23-reflection-and-attributes/README.md) (test frameworks find tests through attributes such as `[TestMethod]`).
+Background: [Chapter 10: The SOLID principles](../../02-fundamentals/10-solid-principles/README.md) (dependency injection and fakes), [Chapter 16: Exception handling](../../02-fundamentals/16-exception-handling/README.md), [Chapter 21: async/await](../../05-asynchronous-programming/21-async-await/README.md), [Chapter 23: Reflection and attributes](../23-reflection-and-attributes/README.md) (test frameworks find tests through attributes such as `[TestMethod]` and `[Fact]`).
 
 ### At a glance
 
@@ -14,6 +14,7 @@ Background: [Chapter 10: The SOLID principles](../../02-fundamentals/10-solid-pr
 - Code that reads the system clock, files or the network directly is hard to test; pass those dependencies in, and replace them with fakes in tests
 - For time, use the built-in `TimeProvider`, with `FakeTimeProvider` in tests, so nothing really waits
 - A passing test isn't necessarily a useful one: break the code on purpose, and a test should fail
+- MSTest and xUnit share the same ideas: keep the framework a project already uses, and pick whichever you prefer for a new one
 
 ### Concepts
 
@@ -21,14 +22,15 @@ Background: [Chapter 10: The SOLID principles](../../02-fundamentals/10-solid-pr
 
 #### The test project
 
-Tests are kept apart from production code, so the published program doesn't carry the tests and the test framework with it. This chapter has two projects:
+Tests are kept apart from production code, so the published program doesn't carry the tests and the test framework with it. This chapter has three projects:
 
 | Project | Contents |
 | --- | --- |
 | `07-advanced-topics/34-unit-testing` | The code under test, which is also a runnable console project |
-| `tests/34-unit-testing-tests` | The tests, referencing the project above with a `ProjectReference` |
+| `tests/34-unit-testing-tests` | The MSTest version of the tests, referencing the first project with a `ProjectReference` |
+| `tests/34-unit-testing-xunit-tests` | The xUnit version of the tests, also referencing the first project |
 
-You can create a test project with `dotnet new mstest`. The common .NET test frameworks are MSTest, xUnit and NUnit. The ideas are the same; mostly the names of the attributes and `Assert` methods differ. This chapter uses MSTest, which Microsoft maintains. A test project can only use the `public` types of the project under test, so the example's classes are marked `public`.
+You can create a test project with `dotnet new mstest`. The common .NET test frameworks are MSTest, xUnit and NUnit. The ideas are the same; mostly the names of the attributes and `Assert` methods differ. The explanations below use MSTest first; for the xUnit equivalents, see [Choosing between MSTest and xUnit](#choosing-between-mstest-and-xunit). A test project can only use the `public` types of the project under test, so the example's classes are marked `public`.
 
 #### What a test looks like
 
@@ -95,6 +97,42 @@ Questions to ask about a set of tests:
 - If you break the code in one place, does a test fail?
 
 Breaking the code on purpose and watching the tests is called mutation testing. Tools can automate it, but changing one line by hand is useful too.
+
+#### Choosing between MSTest and xUnit
+
+This chapter writes the same set of tests once in each framework, with the same rules and the same fakes, so you can compare them side by side. The ideas are identical; the syntax and the defaults differ:
+
+| | MSTest (4.5.3) | xUnit (v3 4.0.4) |
+| --- | --- | --- |
+| Maintained by | Microsoft | The community, as part of the .NET Foundation |
+| Marking a test class | `[TestClass]` | Not needed |
+| Test without parameters | `[TestMethod]` | `[Fact]` |
+| Several sets of data | `[TestMethod]` with `[DataRow(...)]` | `[Theory]` with `[InlineData(...)]` |
+| Checking equality | `Assert.AreEqual(expected, actual)` | `Assert.Equal(expected, actual)` |
+| Checking an exception (exact type) | `Assert.ThrowsExactly<T>` | `Assert.Throws<T>` |
+| Checking an exception (derived types count) | `Assert.Throws<T>` | `Assert.ThrowsAny<T>` |
+| Setup before each test | Constructor or `[TestInitialize]` | Constructor |
+| Cleanup after each test | `Dispose` or `[TestCleanup]` | `Dispose` |
+| Sharing one set of data across a class | `[ClassInitialize]` (a `static` method) | `IClassFixture<T>` |
+| Running in parallel | Sequential by default; add `[assembly: Parallelize]` yourself | By default different classes run in parallel, and tests in one class run in order |
+| Creating a project | `dotnet new mstest` | Install `xunit.v3.templates`, then `dotnet new xunit3` |
+
+Watch out for `Assert.Throws<T>`: the name is the same in both, but the meaning isn't. MSTest's accepts derived types, while xUnit's requires the exact type.
+
+Both frameworks create a new instance of the class for every test, so data in fields doesn't leak from one test to another. The xUnit version of `CheckoutServiceTests` relies on this and does its setup in the constructor.
+
+A way to choose:
+
+- **The project already has tests**: keep its framework. Both can do much the same things, so switching for its own sake isn't worth it.
+- **You want Microsoft to maintain it, and to start from a template built into the SDK**: choose MSTest.
+- **You like fewer attributes, with setup and sharing expressed through constructors and interfaces**: choose xUnit. The Microsoft Learn best practices article also uses xUnit in its examples.
+- **Tests share a resource such as a database or file**: either works, but xUnit runs different classes in parallel by default, so put the classes that share a resource in the same collection. In MSTest, once you turn parallelism on, exclude tests with `[DoNotParallelize]`.
+
+Don't spend too long choosing. What the tests check matters far more than which framework they use.
+
+**xUnit versions**: the xUnit site promotes v3 (packages starting with `xunit.v3`). The older v2 (the `xunit` package) only gets critical fixes and is marked deprecated on NuGet, yet the `dotnet new xunit` template built into .NET SDK 11.0.101 still generates v2. Use v3 for new projects.
+
+**The two modes of `dotnet test`**: `dotnet test` can run tests with the older VSTest or the newer Microsoft.Testing.Platform (MTP). This repository doesn't configure it, so it uses the default, VSTest. Since 4.0, `xunit.v3` works with MTP by default, and `dotnet test` fails with it in VSTest mode. The example therefore uses the official `xunit.v3.mtp-off` package, together with `xunit.runner.visualstudio` and `Microsoft.NET.Test.Sdk`.
 
 ### Example code
 
@@ -261,7 +299,7 @@ Output (the answer in part 1 depends on when you run it):
 
 In order, the output shows: whether it is happy hour right now; the same question asked with the clock fixed at 14:00, 15:00, 16:00 and 17:00; an order saved with the real clock; and the correct version and the three broken ones (`>` instead of `>=`, discount forgotten, 0 cups not rejected) against the three kinds of check, where 通過 means passed and 失敗 means failed.
 
-The tests ([`tests/34-unit-testing-tests/Tests.cs`](../../tests/34-unit-testing-tests/Tests.cs)):
+The MSTest version of the tests ([`tests/34-unit-testing-tests/Tests.cs`](../../tests/34-unit-testing-tests/Tests.cs)):
 
 ```csharp
 using Microsoft.Extensions.Time.Testing;
@@ -408,12 +446,144 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 
 `[assembly: Parallelize(...)]` runs the tests at the same time. That only works if tests share no changing data, so each test creates its own fakes.
 
+The xUnit version of the tests ([`tests/34-unit-testing-xunit-tests/Tests.cs`](../../tests/34-unit-testing-xunit-tests/Tests.cs)):
+
+```csharp
+using Microsoft.Extensions.Time.Testing;
+
+public sealed class PriceCalculatorTests                // 類別不用標記
+{
+    [Fact]                                              // 沒有參數的測試
+    public void Total_OneCup_ReturnsUnitPrice()
+    {
+        Assert.Equal(60m, PriceCalculator.Total(1, 60m));
+    }
+
+    [Theory]                                            // 有參數的測試，每個 InlineData 跑一次
+    [InlineData(9, 540)]
+    [InlineData(10, 540)]
+    [InlineData(20, 1080)]
+    public void Total_AroundDiscountThreshold_ReturnsExpectedTotal(int cups, int expected)
+    {
+        Assert.Equal(expected, PriceCalculator.Total(cups, 60m));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Total_LessThanOneCup_Throws(int cups)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>("cups", () => PriceCalculator.Total(cups, 60m)); // 連參數名稱一起檢查
+    }
+}
+
+public sealed class HappyHourTests
+{
+    [Theory]
+    [InlineData(14, 59, false)]
+    [InlineData(15, 0, true)]
+    [InlineData(16, 59, true)]
+    [InlineData(17, 0, false)]
+    public void IsActive_AroundBoundaries_ReturnsExpected(int hour, int minute, bool expected)
+    {
+        FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 1, 5, hour, minute, 0, TimeSpan.Zero));
+
+        Assert.Equal(expected, new HappyHour(clock).IsActive());
+    }
+}
+
+public sealed class CheckoutServiceTests
+{
+    private readonly FakeTimeProvider _clock = new FakeTimeProvider();
+    private readonly FakeOrderStore _store = new FakeOrderStore();
+    private readonly CheckoutService _service;
+
+    public CheckoutServiceTests()                       // 每個測試都會建立新的物件，所以建構函式就是「測試前的準備」
+    {
+        _service = new CheckoutService(new HappyHour(_clock), _store);
+    }
+
+    [Theory]
+    [InlineData(12, 120)]
+    [InlineData(15, 110)]
+    public void Checkout_TwoCups_ReturnsAndSavesOrder(int hour, int expectedTotal)
+    {
+        _clock.SetUtcNow(new DateTimeOffset(2026, 1, 5, hour, 0, 0, TimeSpan.Zero));
+
+        Order order = _service.Checkout("A001", 2);
+
+        Assert.Equal(new Order("A001", 2, expectedTotal), order);
+        Assert.Equal(order, Assert.Single(_store.Saved));
+    }
+
+    [Fact]
+    public void Checkout_InvalidCups_SavesNothing()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => _service.Checkout("A001", 0));
+
+        Assert.Empty(_store.Saved);
+    }
+}
+
+public sealed class RetryingReceiptSenderTests
+{
+    [Fact]
+    public async Task SendAsync_FirstAttemptFails_RetriesAfterFiveSeconds()
+    {
+        FakeTimeProvider clock = new FakeTimeProvider();
+        FakeReceiptSender inner = new FakeReceiptSender(failures: 1);
+
+        Task sending = new RetryingReceiptSender(inner, clock).SendAsync("A001");
+        clock.Advance(TimeSpan.FromSeconds(4));
+        Assert.False(sending.IsCompleted);
+        Assert.Equal(1, inner.Attempts);
+
+        clock.Advance(TimeSpan.FromSeconds(1));
+        await sending;
+        Assert.Equal(2, inner.Attempts);
+    }
+
+    [Fact]
+    public async Task SendAsync_BothAttemptsFail_Throws()
+    {
+        FakeTimeProvider clock = new FakeTimeProvider();
+        FakeReceiptSender inner = new FakeReceiptSender(failures: 2);
+
+        Task sending = new RetryingReceiptSender(inner, clock).SendAsync("A001");
+        clock.Advance(TimeSpan.FromSeconds(5));
+
+        await Assert.ThrowsAsync<HttpRequestException>(() => sending);
+        Assert.Equal(2, inner.Attempts);
+    }
+}
+
+// ==== 手寫的假物件（和 MSTest 版相同） ====
+sealed class FakeOrderStore : IOrderStore
+{
+    public List<Order> Saved { get; } = [];
+    public void Save(Order order) => Saved.Add(order);
+}
+
+sealed class FakeReceiptSender(int failures) : IReceiptSender
+{
+    public int Attempts { get; private set; }
+
+    public Task SendAsync(string orderId)
+    {
+        Attempts++;
+        return Attempts <= failures
+            ? Task.FromException(new HttpRequestException("模擬的連線失敗"))
+            : Task.CompletedTask;
+    }
+}
+```
+
 ### Common mistakes
 
 - **A test with no `Assert`**: it passes as long as nothing throws, even when the result is wrong.
 - **Swapping expected and actual in `Assert.AreEqual`**: the test still catches the error, but the failure message is misleading.
-- **Testing exceptions with `try`/`catch`**: if you forget to fail the test when nothing is thrown, it always passes. Use `Assert.ThrowsExactly<T>`.
-- **Forgetting to `await` an asynchronous check**: without `await`, `Assert.ThrowsExactlyAsync` may not finish before the test ends. Test methods should return `Task`, not be `async void`.
+- **Testing exceptions with `try`/`catch`**: if you forget to fail the test when nothing is thrown, it always passes. Use `Assert.ThrowsExactly<T>` (`Assert.Throws<T>` in xUnit).
+- **Forgetting to `await` an asynchronous check**: without `await`, `Assert.ThrowsExactlyAsync` (`Assert.ThrowsAsync` in xUnit) may not finish before the test ends. Test methods should return `Task`, not be `async void`.
 - **Sharing `static` data between tests**: tests pass alone but fail together, or fail when the order changes.
 - **Checking many things in one test**: once the first `Assert` fails the rest don't run, and it isn't clear which rule broke. Split the test, or use `[DataRow]`.
 - **Testing how the code works instead of its result**: a test that checks whether a private method was called breaks when you refactor, even though the behavior is the same. Test the results of public methods.
@@ -427,13 +597,16 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 - [Microsoft Learn: Get started with C# and MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-mstest)
 - [Microsoft Learn: MSTest assertions](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-writing-tests-assertions)
 - [Microsoft Learn: Data-driven testing in MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-writing-tests-data-driven) (`[DataRow]`)
+- [Microsoft Learn: MSTest lifecycle](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-writing-tests-lifecycle), [Test execution and control in MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-writing-tests-controlling-execution) (setup and cleanup, running in parallel)
+- [Microsoft Learn: Unit testing C# using dotnet test and xUnit](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit) (uses the v2 template)
+- [xUnit.net](https://xunit.net/?tabs=cs), [Getting started with v3](https://xunit.net/docs/getting-started/v3/getting-started), [Sharing context between tests](https://xunit.net/docs/shared-context), [Running tests in parallel](https://xunit.net/docs/running-tests-in-parallel), [Microsoft Testing Platform support](https://xunit.net/docs/getting-started/v3/microsoft-testing-platform), [Releases and maintenance status](https://xunit.net/releases/)
 - [Microsoft Learn: What is the TimeProvider class](https://learn.microsoft.com/dotnet/standard/datetime/timeprovider-overview)
 - [Microsoft Learn: Testing with FakeTimeProvider](https://learn.microsoft.com/dotnet/core/extensions/timeprovider-testing)
 - [Microsoft Learn: Testing with dotnet test](https://learn.microsoft.com/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [Microsoft Learn: Use code coverage for unit testing](https://learn.microsoft.com/dotnet/core/testing/unit-testing-code-coverage)
 - [dotnet/skills: test-authoring](https://github.com/dotnet/skills/blob/main/plugins/dotnet-test/skills/test-authoring/SKILL.md), [dotnet-testability](https://github.com/dotnet/skills/blob/main/plugins/dotnet-test/skills/dotnet-testability/SKILL.md), [test-review](https://github.com/dotnet/skills/blob/main/plugins/dotnet-test/skills/test-review/SKILL.md) (.NET Foundation and Contributors, MIT license; the advice here on writing tests, replacing dependencies and checking test quality is adapted from these three skills)
 
-All links were opened and checked on 2026-12-31. The example uses MSTest 4.5.3 and `Microsoft.Extensions.TimeProvider.Testing` 11.1.0 (the latest stable versions on NuGet that day). In copies outside the repository, the code was also broken in six places (the discount comparison, the discount, the input check, the end of happy hour, saving the order, and the retry delay), and at least one test failed for each.
+All links were opened and checked on 2026-12-31. The example uses MSTest 4.5.3, `xunit.v3.mtp-off` 4.0.4, `xunit.runner.visualstudio` 4.0.2, `Microsoft.NET.Test.Sdk` 18.13.0 and `Microsoft.Extensions.TimeProvider.Testing` 11.1.0 (the latest stable versions on NuGet that day). In copies outside the repository, the code was also broken in six places (the discount comparison, the discount, the input check, the end of happy hour, saving the order, and the retry delay), and in both versions at least one test failed for each.
 
 ### Run the example
 
@@ -448,7 +621,10 @@ Run the tests from the repository root. The first run downloads the packages fro
 
 ```
 dotnet test tests/34-unit-testing-tests
+dotnet test tests/34-unit-testing-xunit-tests
 ```
+
+An xUnit v3 test project is itself an executable program, so `dotnet run --project tests/34-unit-testing-xunit-tests` works too.
 
 Run only the tests whose names match:
 
