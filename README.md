@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-## C# Learning Notes: 34 Chapters from Zero to Advanced
+## C# Learning Notes: 35 Chapters from Zero to Advanced
 
-Thirty-four chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ and async, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, garbage collection, performance, native interop, `IHttpClientFactory` and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Thirty-five chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ and async, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, garbage collection, performance, native interop, `IHttpClientFactory`, unit testing and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
-Chapters are numbered consecutively across the repository (1–34), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
+Chapters are numbered consecutively across the repository (1–35), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
 
 ### Get started (`01-get-started/`)
 
@@ -68,7 +68,7 @@ Chapters 11–15 (three-tier architecture, Clean Architecture, DDD, Vertical Sli
 
 ### Advanced topics (`07-advanced-topics/`)
 
-Chapter 26 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 29–32 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 33 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either, so it comes last.
+Chapter 26 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 29–32 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 33 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 34 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents, so it comes last; its test project is under `tests/`.
 
 | # | Topic |
 | --- | --- |
@@ -83,16 +83,17 @@ Chapter 26 (garbage collection) comes from the [Garbage collection](https://lear
 | 31 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](07-advanced-topics/31-locking-in-dotnet/README.md) |
 | 32 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](07-advanced-topics/32-lazy-and-thread-local/README.md) |
 | 33 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/33-ihttpclientfactory/README.md) |
+| 34 | [Unit testing: MSTest, `TimeProvider` and test quality](07-advanced-topics/34-unit-testing/README.md) |
 
 ### Roslyn SDK (`08-roslyn-sdk/`)
 
 | # | Topic |
 | --- | --- |
-| 34 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/34-roslyn-sdk/README.md) |
+| 35 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/35-roslyn-sdk/README.md) |
 
 ### Benchmarks
 
-The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 24, 27, 33 and 34 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
+The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 24, 27, 33, 34 and 35 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
@@ -115,7 +116,7 @@ Chapter numbers follow the sections of the official table of contents, not a beg
 4. **Application architecture (Chapters 11–15)**: SOLID scaled up to a whole program: first the original three-tier architecture and its problems, then how Clean Architecture points dependencies inward, DDD puts the rules on the objects, Vertical Slice organizes by feature, and the last chapter compares them and suggests how to choose. They make more sense once you've written a few larger programs and started to feel that "one change touches many places".
 5. **Advanced collections, exceptions and async (Chapters 20, 16, 21)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work.
 6. **How C# evolved (Chapters 17–19)**: what each C# version added, from 1.0 to 15, and which version the syntax in the other chapters comes from. Chapters 1–16 and 20–22 each have a "C# version notes" section that links here.
-7. **Advanced topics and the Roslyn SDK (Chapters 23–34)**: topics that build on the fundamentals, such as reflection, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, `IHttpClientFactory` and the Roslyn SDK. Read them once the basics are comfortable.
+7. **Advanced topics and the Roslyn SDK (Chapters 23–35)**: topics that build on the fundamentals, such as reflection, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, `IHttpClientFactory`, unit testing and the Roslyn SDK. Read them once the basics are comfortable.
 
 ## How each chapter is organized
 
@@ -173,7 +174,13 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/29-dictionary-benchmarks
 ```
 
-Build all 42 projects at once: the examples for the 34 chapters and the 8 benchmark projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Run the unit tests for Chapter 34:
+
+```
+dotnet test tests/34-unit-testing-tests
+```
+
+Build all 44 projects at once: the examples for the 35 chapters, the 8 benchmark projects and the test project (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -205,8 +212,9 @@ ghlearning-csharp/
 ├── 04-linq/                   LINQ: Chapter 20
 ├── 05-asynchronous-programming/  Asynchronous programming: Chapter 21
 ├── 06-csharp-concepts/        C# concepts: Chapter 22
-├── 07-advanced-topics/        Advanced topics: Chapters 23–33
-├── 08-roslyn-sdk/             Roslyn SDK: Chapter 34
+├── 07-advanced-topics/        Advanced topics: Chapters 23–34
+├── 08-roslyn-sdk/             Roslyn SDK: Chapter 35
+├── tests/34-unit-testing-tests/  test project for Chapter 34 (MSTest)
 └── benchmarks/
     ├── 23-reflection-benchmarks/   BenchmarkDotNet project for Chapter 23 (same number as the chapter)
     │   └── results/                BenchmarkDotNet reports (Markdown)

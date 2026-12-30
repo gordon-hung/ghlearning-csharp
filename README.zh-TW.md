@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp
 
 [English](README.md) ｜ 繁體中文
 
-## C# 學習筆記：從零基礎到進階的 34 章
+## C# 學習筆記：從零基礎到進階的 35 章
 
-這份筆記共 34 章，從沒寫過程式的人也能從頭讀起：從安裝工具開始，打好 C# 的基礎觀念，認識 LINQ 與非同步，並整理 C# 從 1.0 到 15 的版本演進。基礎打穩之後，再延伸到 SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice），以及反射、記憶體回收、效能、原生互通性、`IHttpClientFactory` 與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記共 35 章，從沒寫過程式的人也能從頭讀起：從安裝工具開始，打好 C# 的基礎觀念，認識 LINQ 與非同步，並整理 C# 從 1.0 到 15 的版本演進。基礎打穩之後，再延伸到 SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice），以及反射、記憶體回收、效能、原生互通性、`IHttpClientFactory`、單元測試與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
-章號在全 repo 連續編號（1–34），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
+章號在全 repo 連續編號（1–35），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
 
 ### 入門（`01-get-started/`）
 
@@ -68,7 +68,7 @@ Gordon Hung Learning CSharp
 
 ### 進階主題（`07-advanced-topics/`）
 
-第 26 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 29–32 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的後半。第 33 章（`IHttpClientFactory`）出自 .NET 基礎文件的[使用 IHttpClientFactory](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/httpclient-factory)，同樣不在 C# 目錄裡，放在最後。
+第 26 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 29–32 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的後半。第 33 章（`IHttpClientFactory`）出自 .NET 基礎文件的[使用 IHttpClientFactory](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/httpclient-factory)，同樣不在 C# 目錄裡。第 34 章（單元測試）出自 .NET 基礎文件的[在 .NET 中測試](https://learn.microsoft.com/zh-tw/dotnet/core/testing/)，也不在 C# 目錄裡，放在最後；測試專案在 `tests/`。
 
 | 章 | 主題 |
 | --- | --- |
@@ -83,16 +83,17 @@ Gordon Hung Learning CSharp
 | 31 | [.NET 的鎖：lock、Lock 與 SemaphoreSlim](07-advanced-topics/31-locking-in-dotnet/README.zh-TW.md) |
 | 32 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](07-advanced-topics/32-lazy-and-thread-local/README.zh-TW.md) |
 | 33 | [`IHttpClientFactory` 與 `HttpClient` 的正確用法（含 `DelegatingHandler`、重試與逾時）](07-advanced-topics/33-ihttpclientfactory/README.zh-TW.md) |
+| 34 | [單元測試：MSTest、`TimeProvider` 與測試的品質](07-advanced-topics/34-unit-testing/README.zh-TW.md) |
 
 ### Roslyn SDK（`08-roslyn-sdk/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 34 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/34-roslyn-sdk/README.zh-TW.md) |
+| 35 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/35-roslyn-sdk/README.zh-TW.md) |
 
 ### 效能量測
 
-進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 24、27、33、34 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 24、27、33、34、35 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
 | 章 | 量測專案 | 報告 |
 | --- | --- | --- |
@@ -115,7 +116,7 @@ Gordon Hung Learning CSharp
 4. **應用程式架構（第 11–15 章）**：把 SOLID 的想法放大到整個程式：先看最早的三層架構和它的問題，再看 Clean Architecture 怎麼讓依賴朝內、DDD 把規則寫進物件、Vertical Slice 依功能切片，最後一章比較它們並給選擇建議。寫過幾個比較大的程式、開始覺得「改一處要動很多地方」時再讀，體會會更深。
 5. **集合進階、例外、非同步（第 20、16、21 章）**：這三個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。
 6. **C# 版本演進（第 17–19 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及其他各章的寫法來自哪一版。第 1–16、20–22 章各有一節「C# 版本小知識」連到這裡。
-7. **進階主題與 Roslyn SDK（第 23–34 章）**：建立在基礎之上的主題，例如反射、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列、`IHttpClientFactory` 與 Roslyn SDK。熟悉前面的基礎之後再讀。
+7. **進階主題與 Roslyn SDK（第 23–35 章）**：建立在基礎之上的主題，例如反射、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列、`IHttpClientFactory`、單元測試與 Roslyn SDK。熟悉前面的基礎之後再讀。
 
 ## 每章的結構
 
@@ -173,7 +174,13 @@ dotnet run --project 01-get-started/05-loops
 dotnet run -c Release --project benchmarks/29-dictionary-benchmarks
 ```
 
-一次建置全部 42 個專案，也就是 34 章的範例，以及 8 個量測專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+執行第 34 章的單元測試：
+
+```
+dotnet test tests/34-unit-testing-tests
+```
+
+一次建置全部 44 個專案，也就是 35 章的範例、8 個量測專案和 1 個測試專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -205,8 +212,9 @@ ghlearning-csharp/
 ├── 04-linq/                   LINQ：第 20 章
 ├── 05-asynchronous-programming/  非同步程式設計：第 21 章
 ├── 06-csharp-concepts/        語言概念：第 22 章
-├── 07-advanced-topics/        進階主題：第 23–33 章
-├── 08-roslyn-sdk/             Roslyn SDK：第 34 章
+├── 07-advanced-topics/        進階主題：第 23–34 章
+├── 08-roslyn-sdk/             Roslyn SDK：第 35 章
+├── tests/34-unit-testing-tests/  第 34 章的測試專案（MSTest）
 └── benchmarks/
     ├── 23-reflection-benchmarks/   第 23 章的 BenchmarkDotNet 專案（編號與章號相同）
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）

@@ -62,7 +62,7 @@ The example calls `CreateClient` 20 times and sends one request with each; the s
 
 Typed clients are registered as `Transient`. Injecting one into a `Singleton` amounts to keeping the same `HttpClient` forever; in a `Singleton`, inject `IHttpClientFactory` and call `CreateClient` when you need a client.
 
-[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 23](../23-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (for source generators, see [Chapter 34](../../08-roslyn-sdk/34-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
+[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 23](../23-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (for source generators, see [Chapter 35](../../08-roslyn-sdk/35-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
 
 #### What changed in .NET 9
 
@@ -542,4 +542,4 @@ The whole run takes about 5 seconds, most of it waiting for the DNS change to ta
 
 ---
 
-[← Previous](../32-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/34-roslyn-sdk/README.md)
+[← Previous](../32-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../34-unit-testing/README.md)
