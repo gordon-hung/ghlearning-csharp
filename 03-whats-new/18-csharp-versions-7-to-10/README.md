@@ -34,9 +34,9 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 
 - **7.1**: `async Main` (the entry point can be asynchronous), the `default` literal (`int zero = default;`), inferred tuple element names (after `var pair = (min, max);` you can write `pair.max`).
 - **7.2**: non-trailing named arguments (`Describe(name: "小明", 20)`), leading underscores in numeric literals (`0x_FF`), `private protected`, `in` parameters, `readonly struct`, `ref struct`.
-- **7.3**: tuples can be compared with `==` and `!=`, plus more improvements that let safe code run as fast as unsafe code.
+- **7.3**: tuples can be compared with `==` and `!=`, plus more improvements that let safe code run as fast as unsafe code; generic constraints can name `Enum`, `Delegate` and `unmanaged` (see [Chapter 26](../../07-advanced-topics/26-generics-in-depth/README.md)).
 
-Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 30](../../07-advanced-topics/30-span-and-stackalloc/README.md).
+Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 31](../../07-advanced-topics/31-span-and-stackalloc/README.md).
 
 #### C# 8 (September 2019, .NET Core 3.0)
 
@@ -50,9 +50,9 @@ The first major version aimed specifically at .NET Core; some features need newe
 | Indices and ranges | `week[^1]` is the last element, `week[0..5]` the first five | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
 | Null-coalescing assignment `??=` | assign only when null | [Chapter 3](../../01-get-started/03-input-output/README.md) |
 | `using` declarations | `using var sw = ...;` releases automatically at the end of the scope | [Chapter 16](../../02-fundamentals/16-exception-handling/README.md) |
-| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 26](../../07-advanced-topics/26-interfaces-and-variance/README.md) |
+| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 27](../../07-advanced-topics/27-interfaces-and-variance/README.md) |
 | Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 21](../../05-asynchronous-programming/21-async-await/README.md), [Chapter 22](../../05-asynchronous-programming/22-advanced-async/README.md) |
-| Others | readonly members, static local functions, disposable `ref struct` | [Chapter 30](../../07-advanced-topics/30-span-and-stackalloc/README.md) |
+| Others | readonly members, static local functions, disposable `ref struct`, the `notnull` constraint | [Chapter 31](../../07-advanced-topics/31-span-and-stackalloc/README.md), [Chapter 26](../../07-advanced-topics/26-generics-in-depth/README.md) (`notnull`) |
 
 #### C# 9 (November 2020, .NET 5)
 
@@ -66,7 +66,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 | Top-level statements | no `namespace`, `class Program` or `static void Main` needed | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | Relational and logical patterns | `>= 15 and < 26`, `is not null` | [Chapter 4](../../01-get-started/04-conditionals/README.md), [Chapter 11](../../02-fundamentals/11-three-tier-architecture/README.md), [Chapter 14](../../02-fundamentals/14-vertical-slice-architecture/README.md) |
 | Target-typed `new` | `Person a = new("小明", 20);` | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md), [Chapter 15](../../02-fundamentals/15-architecture-comparison/README.md) |
-| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Chapter 29](../../07-advanced-topics/29-native-interop/README.md) (function pointers), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) (`static` and discards) |
+| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters, unconstrained `T?` | [Chapter 30](../../07-advanced-topics/30-native-interop/README.md) (function pointers), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) (`static` and discards), [Chapter 26](../../07-advanced-topics/26-generics-in-depth/README.md) (`T?`) |
 
 #### C# 10 (November 2021, .NET 6)
 

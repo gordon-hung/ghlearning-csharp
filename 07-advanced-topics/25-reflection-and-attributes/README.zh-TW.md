@@ -256,4 +256,4 @@ dotnet run
 
 ---
 
-[← 上一章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../26-interfaces-and-variance/README.zh-TW.md)
+[← 上一章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../26-generics-in-depth/README.zh-TW.md)

@@ -33,13 +33,13 @@ C# 1.2 (April 2003) was a small update: when a `foreach` loop finishes, it calls
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Generics | `List<int>` only holds `int`: type-safe with no casting | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md), [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md) |
+| Generics | `List<int>` only holds `int`: type-safe with no casting | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md), [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md), [Chapter 26](../../07-advanced-topics/26-generics-in-depth/README.md) |
 | Nullable value types | `int?` can be null; pair it with `??` for a default | [Chapter 3](../../01-get-started/03-input-output/README.md) |
 | Iterators | write a sequence `foreach` can walk through with `yield return` | [Chapter 5](../../01-get-started/05-loops/README.md) |
 | Anonymous methods | `delegate (int x) { return x * 2; }`, the forerunner of lambdas | [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) |
 | Partial types | `partial` spreads one class across several files | |
 | Separate access for `get`/`set` | the basis of `{ get; private set; }` | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
-| Others | static classes, method group conversions, covariance and contravariance | [Chapter 26](../../07-advanced-topics/26-interfaces-and-variance/README.md) |
+| Others | static classes, method group conversions, covariance and contravariance | [Chapter 27](../../07-advanced-topics/27-interfaces-and-variance/README.md) |
 
 Generics are the highlight of this version. Earlier collections (such as `ArrayList`) accepted anything, you had to cast what you took out, and putting in the wrong type only failed at run time.
 
@@ -56,7 +56,7 @@ The star of this version is **LINQ**; lambdas, extension methods, anonymous type
 | Lambda expressions | `s => s >= 60` | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) |
 | Extension methods | "add" methods to existing types, e.g. `"hello".Shout()` | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md) |
 | Query expressions | `from s in scores where s >= 60 select s` | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md) |
-| Others | expression trees, partial methods | [Chapter 27](../../07-advanced-topics/27-expression-trees/README.md) |
+| Others | expression trees, partial methods | [Chapter 28](../../07-advanced-topics/28-expression-trees/README.md) |
 
 With LINQ, computing an average no longer needs a `for` loop: `list.Average()` does it in one line.
 
@@ -66,7 +66,7 @@ With LINQ, computing an average no longer needs a `for` loop: `list.Average()` d
 | --- | --- | --- |
 | Named and optional arguments | parameters can have defaults, and calls can name the parameters | [Chapter 23](../../06-csharp-concepts/23-methods/README.md) |
 | `dynamic` | the type is decided at run time | |
-| Others | generic covariance and contravariance, embedded interop types | [Chapter 26](../../07-advanced-topics/26-interfaces-and-variance/README.md) |
+| Others | generic covariance and contravariance, embedded interop types | [Chapter 27](../../07-advanced-topics/27-interfaces-and-variance/README.md) |
 
 `dynamic` lets C# behave like JavaScript: after `dynamic x = "a string";` you can put a number in it. It's flexible, but typos only show up at run time, so everyday code rarely uses it.
 
@@ -82,7 +82,7 @@ Almost all the effort in this version went into `async`/`await`, making asynchro
 
 #### C# 6.0 (July 2015, Visual Studio 2015)
 
-This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#. Roslyn exposes every step of compilation as an API, and analyzers and source generators are built on it; see [Chapter 41](../../08-roslyn-sdk/41-roslyn-sdk/README.md).
+This version added many small features with a shared direction: "write less boilerplate". In the same year the C# compiler, Roslyn, was open-sourced, and it is itself written in C#. Roslyn exposes every step of compilation as an API, and analyzers and source generators are built on it; see [Chapter 42](../../08-roslyn-sdk/42-roslyn-sdk/README.md).
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |

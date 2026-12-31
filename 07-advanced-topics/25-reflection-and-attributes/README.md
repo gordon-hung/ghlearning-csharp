@@ -256,4 +256,4 @@ dotnet run
 
 ---
 
-[← Previous](../../06-csharp-concepts/24-delegates-and-events/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../26-interfaces-and-variance/README.md)
+[← Previous](../../06-csharp-concepts/24-delegates-and-events/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../26-generics-in-depth/README.md)

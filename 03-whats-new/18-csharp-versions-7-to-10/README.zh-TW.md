@@ -34,9 +34,9 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 - **7.1**：`async Main`（進入點可以是非同步）、`default` 常值（`int zero = default;`）、推斷元組元素名稱（`var pair = (min, max);` 之後可以寫 `pair.max`）。
 - **7.2**：非尾端具名引數（`Describe(name: "小明", 20)`）、數字常值前導底線（`0x_FF`）、`private protected`、`in` 參數、`readonly struct`、`ref struct`。
-- **7.3**：元組可以用 `==`、`!=` 比較，以及更多讓安全程式碼跑得跟不安全程式碼一樣快的改進。
+- **7.3**：元組可以用 `==`、`!=` 比較，以及更多讓安全程式碼跑得跟不安全程式碼一樣快的改進；泛型約束可以寫 `Enum`、`Delegate` 與 `unmanaged`（見[第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md)）。
 
-`in`、`ref struct` 這類功能主要是為了效能，入門時知道有這些名字就夠了。`Span<T>`、`ref struct` 與 `stackalloc` 的用法和量測結果見[第 30 章](../../07-advanced-topics/30-span-and-stackalloc/README.zh-TW.md)。
+`in`、`ref struct` 這類功能主要是為了效能，入門時知道有這些名字就夠了。`Span<T>`、`ref struct` 與 `stackalloc` 的用法和量測結果見[第 31 章](../../07-advanced-topics/31-span-and-stackalloc/README.zh-TW.md)。
 
 #### C# 8（2019 年 9 月，.NET Core 3.0）
 
@@ -50,9 +50,9 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | 索引與範圍 | `week[^1]` 最後一個，`week[0..5]` 前五個 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
 | Null 聯合指派 `??=` | null 時才指派 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md) |
 | `using` 宣告 | `using var sw = ...;` 離開範圍自動釋放 | [第 16 章](../../02-fundamentals/16-exception-handling/README.zh-TW.md) |
-| 預設介面成員 | 介面裡可以寫預設做法 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 26 章](../../07-advanced-topics/26-interfaces-and-variance/README.zh-TW.md) |
+| 預設介面成員 | 介面裡可以寫預設做法 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 27 章](../../07-advanced-topics/27-interfaces-and-variance/README.zh-TW.md) |
 | 非同步串流 | `IAsyncEnumerable<T>` 搭配 `await foreach` | [第 21 章](../../05-asynchronous-programming/21-async-await/README.zh-TW.md)、[第 22 章](../../05-asynchronous-programming/22-advanced-async/README.zh-TW.md) |
-| 其他 | 唯讀成員、靜態區域函式、可處置的 `ref struct` | [第 30 章](../../07-advanced-topics/30-span-and-stackalloc/README.zh-TW.md) |
+| 其他 | 唯讀成員、靜態區域函式、可處置的 `ref struct`、`notnull` 約束 | [第 31 章](../../07-advanced-topics/31-span-and-stackalloc/README.zh-TW.md)、[第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md)（`notnull`） |
 
 #### C# 9（2020 年 11 月，.NET 5）
 
@@ -66,7 +66,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | 頂層陳述式 | 不必寫 `namespace`、`class Program`、`static void Main` | [第 1 章](../../01-get-started/01-environment/README.zh-TW.md) |
 | 關聯模式、邏輯模式 | `>= 15 and < 26`、`is not null` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)、[第 11 章](../../02-fundamentals/11-three-tier-architecture/README.zh-TW.md)、[第 14 章](../../02-fundamentals/14-vertical-slice-architecture/README.zh-TW.md) |
 | 目標型別 `new` | `Person a = new("小明", 20);` | [第 7 章](../../02-fundamentals/07-classes-and-objects/README.zh-TW.md)、[第 15 章](../../02-fundamentals/15-architecture-comparison/README.zh-TW.md) |
-| 其他 | 原生大小整數、函式指標、模組初始設定式、共變傳回型別、`static` 匿名函式、Lambda 捨棄參數 | [第 29 章](../../07-advanced-topics/29-native-interop/README.zh-TW.md)（函式指標）、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)（`static` 與捨棄參數） |
+| 其他 | 原生大小整數、函式指標、模組初始設定式、共變傳回型別、`static` 匿名函式、Lambda 捨棄參數、沒有約束的 `T?` | [第 30 章](../../07-advanced-topics/30-native-interop/README.zh-TW.md)（函式指標）、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)（`static` 與捨棄參數）、[第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md)（`T?`） |
 
 #### C# 10（2021 年 11 月，.NET 6）
 

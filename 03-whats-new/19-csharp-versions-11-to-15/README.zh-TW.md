@@ -23,7 +23,7 @@
 | 原始字串常值 | `"""` 包住的文字，雙引號、換行都不用跳脫 | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | 清單模式 | `[1, ..]` 比對「以 1 開頭」的陣列 | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
 | `required` 成員 | 建立物件時一定要給值，否則編譯錯誤 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
-| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [第 26 章](../../07-advanced-topics/26-interfaces-and-variance/README.zh-TW.md) |
+| 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md)、[第 27 章](../../07-advanced-topics/27-interfaces-and-variance/README.zh-TW.md) |
 | UTF-8 字串常值 | `"C#"u8` 直接得到 UTF-8 位元組 | |
 | `file` 型別 | 只在宣告它的檔案裡看得到 | |
 | 其他 | 字串插值裡可以換行、泛型屬性標記、自動預設結構、`ref` 欄位、擴展 `nameof` 範圍 | |
@@ -43,10 +43,10 @@
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | `params` 集合 | `params` 可以搭配 `List<int>`、`Span<T>` 等，不限陣列 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
-| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 33 章](../../07-advanced-topics/33-locking-in-dotnet/README.zh-TW.md) |
+| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 34 章](../../07-advanced-topics/34-locking-in-dotnet/README.zh-TW.md) |
 | `\e` 跳脫字元 | 代表 ESC 字元（U+001B） | |
 | 物件初始設定式裡的 `^` | `Slots = { [^1] = 1 }` 從尾端算位置 | |
-| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、多載解析優先順序 | [第 30 章](../../07-advanced-topics/30-span-and-stackalloc/README.zh-TW.md)（`ref struct`） |
+| 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、`allows ref struct` 約束、多載解析優先順序 | [第 31 章](../../07-advanced-topics/31-span-and-stackalloc/README.zh-TW.md)（`ref struct`）、[第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md)（約束） |
 
 #### C# 14（2025 年 11 月，.NET 10）
 
@@ -59,7 +59,7 @@ C# 14 是 .NET 10 的預設語言版本；這份筆記的範例專案使用 .NET
 | null 條件式指派 | `profile?.Nickname = "小明";`，左邊是 null 就整句略過 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md)、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)（訂閱事件） |
 | `nameof` 未繫結泛型 | `nameof(List<>)` 得到 `"List"` | |
 | 簡單 Lambda 參數修飾詞 | `(text, out result) => ...`，不寫型別也能加 `out` | |
-| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | [第 30 章](../../07-advanced-topics/30-span-and-stackalloc/README.zh-TW.md)（`Span<T>`）、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)（部分事件） |
+| 其他 | 更多 `Span<T>` 隱含轉換、部分建構函式與事件、使用者自訂複合指派運算子 | [第 31 章](../../07-advanced-topics/31-span-and-stackalloc/README.zh-TW.md)（`Span<T>`）、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)（部分事件） |
 
 擴充成員的寫法：在靜態類別裡寫 `extension(接收者)` 區塊，裡面的成員就像接收者型別本身的成員。只寫型別、不寫參數名稱時，裡面放的是靜態擴充成員：
 

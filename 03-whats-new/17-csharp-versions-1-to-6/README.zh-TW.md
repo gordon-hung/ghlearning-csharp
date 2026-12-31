@@ -33,13 +33,13 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| 泛型 | `List<int>` 只能放 `int`，型別安全又不用轉型 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md)、[第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
+| 泛型 | `List<int>` 只能放 `int`，型別安全又不用轉型 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md)、[第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md)、[第 26 章](../../07-advanced-topics/26-generics-in-depth/README.zh-TW.md) |
 | 可為 null 的實值型別 | `int?` 可以是 null，搭配 `??` 給預設值 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md) |
 | 迭代器 | 用 `yield return` 寫出能被 `foreach` 走訪的序列 | [第 5 章](../../01-get-started/05-loops/README.zh-TW.md) |
 | 匿名方法 | `delegate (int x) { return x * 2; }`，Lambda 的前身 | [第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md) |
 | 部分型別 | `partial` 讓一個類別分散在多個檔案 | |
 | `get`／`set` 不同存取權限 | 例如 `{ get; private set; }` 的基礎 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
-| 其他 | 靜態類別、方法群組轉換、共變與反變 | [第 26 章](../../07-advanced-topics/26-interfaces-and-variance/README.zh-TW.md) |
+| 其他 | 靜態類別、方法群組轉換、共變與反變 | [第 27 章](../../07-advanced-topics/27-interfaces-and-variance/README.zh-TW.md) |
 
 泛型是這一版的重點。以前的集合（例如 `ArrayList`）什麼都能放，取出來要自己轉型，放錯型別要到執行時才會出錯。
 
@@ -56,7 +56,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | Lambda 運算式 | `s => s >= 60` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md)、[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md) |
 | 擴充方法 | 替現有型別「加」方法，例如 `"hello".Shout()` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
 | 查詢運算式 | `from s in scores where s >= 60 select s` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
-| 其他 | 運算式樹（表達式樹）、部分方法 | [第 27 章](../../07-advanced-topics/27-expression-trees/README.zh-TW.md) |
+| 其他 | 運算式樹（表達式樹）、部分方法 | [第 28 章](../../07-advanced-topics/28-expression-trees/README.zh-TW.md) |
 
 有了 LINQ，算平均不必再寫 `for` 迴圈，`list.Average()` 一行就好。
 
@@ -66,7 +66,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | --- | --- | --- |
 | 具名引數與選擇性參數 | 參數可以有預設值，呼叫時可以寫出參數名稱 | [第 23 章](../../06-csharp-concepts/23-methods/README.zh-TW.md) |
 | `dynamic` | 型別到執行時才決定 | |
-| 其他 | 泛型共變與反變、內嵌 Interop 型別 | [第 26 章](../../07-advanced-topics/26-interfaces-and-variance/README.zh-TW.md) |
+| 其他 | 泛型共變與反變、內嵌 Interop 型別 | [第 27 章](../../07-advanced-topics/27-interfaces-and-variance/README.zh-TW.md) |
 
 `dynamic` 讓 C# 能寫出類似 JavaScript 的寫法：`dynamic x = "a string";` 之後還能改放數字。它很有彈性，但打錯字要到執行時才會發現，一般程式碼很少用。
 
@@ -82,7 +82,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 
 #### C# 6.0（2015 年 7 月，Visual Studio 2015）
 
-這一版加了很多小功能，共同方向是「少寫樣板程式碼」。同一年，C# 編譯器 Roslyn 也開源，而且改用 C# 自己寫成。Roslyn 把編譯的每個步驟開放成 API，分析器和原始碼產生器都建立在它上面，見[第 41 章](../../08-roslyn-sdk/41-roslyn-sdk/README.zh-TW.md)。
+這一版加了很多小功能，共同方向是「少寫樣板程式碼」。同一年，C# 編譯器 Roslyn 也開源，而且改用 C# 自己寫成。Roslyn 把編譯的每個步驟開放成 API，分析器和原始碼產生器都建立在它上面，見[第 42 章](../../08-roslyn-sdk/42-roslyn-sdk/README.zh-TW.md)。
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |

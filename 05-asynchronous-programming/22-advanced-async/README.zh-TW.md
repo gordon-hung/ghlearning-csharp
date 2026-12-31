@@ -39,7 +39,7 @@
 
 `Task.WhenAll(ids.Select(QueryAsync))` 有一萬個 id，就會同時送出一萬個查詢，很快會把資料庫連線用完。`Parallel.ForEachAsync` 用 `MaxDegreeOfParallelism` 設定上限，做完一個才補下一個。
 
-兩邊速度不同、需要先排隊再處理時，改用[第 32 章](../../07-advanced-topics/32-producer-consumer-queues/README.zh-TW.md)的 `Channel<T>`；只想限制某一小段程式，用[第 33 章](../../07-advanced-topics/33-locking-in-dotnet/README.zh-TW.md)的 `SemaphoreSlim`。
+兩邊速度不同、需要先排隊再處理時，改用[第 33 章](../../07-advanced-topics/33-producer-consumer-queues/README.zh-TW.md)的 `Channel<T>`；只想限制某一小段程式，用[第 34 章](../../07-advanced-topics/34-locking-in-dotnet/README.zh-TW.md)的 `SemaphoreSlim`。
 
 #### `ValueTask<T>`：結果常常已經在手上
 
@@ -406,7 +406,7 @@ C# 7.0 與 C# 8 的功能見[第 18 章](../../03-whats-new/18-csharp-versions-7
 - **`ValueTask` 存起來等兩次**：有時剛好能動，換了實作就出現錯誤的結果或例外。分析器規則 CA2012 可以抓到一部分。
 - **`IAsyncEnumerable<T>` 方法的 token 沒加 `[EnumeratorCancellation]`**：`WithCancellation` 傳的 token 收不到，編譯器會給警告 CS8425。
 - **在 ASP.NET Core 裡用 `Task.Run` 包資料庫查詢**：請求本來就在執行緒集區上執行，只是多換一次執行緒。`Task.Run` 留給需要大量計算、又不能卡住 UI 的時候。
-- **射後不理（呼叫了卻不等）**：例外沒有人看到，程式關閉時工作也會被中斷。需要背景處理時，把工作放進[第 32 章](../../07-advanced-topics/32-producer-consumer-queues/README.zh-TW.md)的佇列，由專門的消費者執行（用 `BackgroundService` 寫，見[第 35 章](../../07-advanced-topics/35-generic-host/README.zh-TW.md)）。
+- **射後不理（呼叫了卻不等）**：例外沒有人看到，程式關閉時工作也會被中斷。需要背景處理時，把工作放進[第 33 章](../../07-advanced-topics/33-producer-consumer-queues/README.zh-TW.md)的佇列，由專門的消費者執行（用 `BackgroundService` 寫，見[第 36 章](../../07-advanced-topics/36-generic-host/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 
