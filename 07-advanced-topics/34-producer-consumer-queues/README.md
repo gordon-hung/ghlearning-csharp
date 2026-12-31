@@ -78,7 +78,7 @@ Section 4 of the example calls each waiting method with a token that is already 
 
 #### When to use which
 
-- **`Channel<T>`**: work queues for ASP.NET Core background services (see [Chapter 37](../37-generic-host/README.md)), handing requests received by a Web API off to background processing, asynchronous stream processing. It is the default choice when both producer and consumer are `async`, and it lets you state exactly what happens when it is full.
+- **`Channel<T>`**: work queues for ASP.NET Core background services (see [Chapter 38](../38-generic-host/README.md)), handing requests received by a Web API off to background processing, asynchronous stream processing. It is the default choice when both producer and consumer are `async`, and it lets you state exactly what happens when it is full.
 - **TPL Dataflow**: data that goes through several processing steps (download → parse → write to a database), where each step needs its own parallelism and capacity. `BufferBlock<T>` is only the simplest block; Dataflow's value is in pipelines of `TransformBlock` and `ActionBlock`.
 - **`BlockingCollection<T>`**: code that is already synchronous and designed around threads (for example a fixed set of worker threads), or that needs a specific underlying collection (`ConcurrentStack<T>` for last-in, first-out).
 - **`ConcurrentQueue<T>`**: many threads add items that get processed together later, with no need to wait for data, such as collecting logs or statistics. Using it as a queue you wait on means adding waiting and completion yourself, as the example does, which is usually worse than just using `Channel<T>`.

@@ -80,7 +80,7 @@ What the two tables show:
 
 #### Trimming and Native AOT
 
-When you publish with trimming or Native AOT, the build tools remove code that looks unused. Reflection looks members up by string at run time, which the tools can't always see, so members you need might be removed. The official documentation lists reflection-heavy serializers as a pattern incompatible with trimming and recommends source generators instead, such as the source generation mode of `System.Text.Json`. Native AOT also doesn't support run-time code generation (`System.Reflection.Emit`) or dynamic assembly loading.
+When you publish with trimming or Native AOT, the build tools remove code that looks unused. Reflection looks members up by string at run time, which the tools can't always see, so members you need might be removed. The official documentation lists reflection-heavy serializers as a pattern incompatible with trimming and recommends source generators instead, such as the source generation mode of `System.Text.Json` (see [Chapter 37](../37-system-text-json/README.md)). Native AOT also doesn't support run-time code generation (`System.Reflection.Emit`) or dynamic assembly loading.
 
 #### When to use it
 

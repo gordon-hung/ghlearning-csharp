@@ -72,7 +72,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Record structs | `record struct Money(decimal Amount, string Currency);` | |
+| Record structs | `record struct Money(decimal Amount, string Currency);` | [Chapter 37](../../07-advanced-topics/37-system-text-json/README.md) |
 | `global using` | a `using` shared by the whole project; `ImplicitUsings` relies on it | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | File-scoped namespaces | `namespace Ledger.Models;` saves one level of braces | |
 | Extended property patterns | `{ Address.City: "台中" }` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |

@@ -416,4 +416,4 @@ dotnet run
 
 ---
 
-[← 上一章](../35-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../37-generic-host/README.zh-TW.md)
+[← 上一章](../35-locking-in-dotnet/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../37-system-text-json/README.zh-TW.md)

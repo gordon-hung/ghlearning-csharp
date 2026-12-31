@@ -416,4 +416,4 @@ The whole run takes about 1 to 2 seconds. Multithreaded results can differ from 
 
 ---
 
-[← Previous](../35-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-generic-host/README.md)
+[← Previous](../35-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-system-text-json/README.md)

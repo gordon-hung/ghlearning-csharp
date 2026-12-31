@@ -1,10 +1,10 @@
-# Chapter 38: Data access with EF Core: tracking, N+1, transactions and concurrency conflicts
+# Chapter 39: Data access with EF Core: tracking, N+1, transactions and concurrency conflicts
 
 English ｜ [繁體中文](README.zh-TW.md)
 
 Entity Framework Core (EF Core) lets you read and write a database with C# objects and LINQ, without writing most of the SQL yourself. It's easy to pick up, which also makes it easy to forget that a line of LINQ can be a round trip to the database. This chapter uses an in-memory SQLite database and prints the SQL that EF Core really sends, to show when it queries, what it asks for, and what happens when two people change the same data at once.
 
-Background: [Chapter 21 LINQ in depth](../../04-linq/21-linq-in-depth/README.md), [Chapter 23 Advanced async](../../05-asynchronous-programming/23-advanced-async/README.md), [Chapter 29 Expression trees](../29-expression-trees/README.md) (how an `IQueryable<T>` becomes SQL). The lifetime of a `DbContext` builds on [Chapter 37 The Generic Host](../37-generic-host/README.md).
+Background: [Chapter 21 LINQ in depth](../../04-linq/21-linq-in-depth/README.md), [Chapter 23 Advanced async](../../05-asynchronous-programming/23-advanced-async/README.md), [Chapter 29 Expression trees](../29-expression-trees/README.md) (how an `IQueryable<T>` becomes SQL). The lifetime of a `DbContext` builds on [Chapter 38 The Generic Host](../38-generic-host/README.md).
 
 ### At a glance
 
@@ -31,7 +31,7 @@ The example calls `EnsureCreatedAsync()` to create the tables straight from the 
 One `DbContext` matches one unit of work, such as one HTTP request. In practice you register it with the container rather than calling `new`:
 
 - `AddDbContext<ShopContext>(...)` registers it as `Scoped`, so ASP.NET Core creates one per request
-- a `Singleton` such as a background service can't take it directly (see [Chapter 37](../37-generic-host/README.md)); open a scope, or register a factory with `AddDbContextFactory<ShopContext>(...)`, inject `IDbContextFactory<ShopContext>`, and create and dispose contexts yourself when you need them
+- a `Singleton` such as a background service can't take it directly (see [Chapter 38](../38-generic-host/README.md)); open a scope, or register a factory with `AddDbContextFactory<ShopContext>(...)`, inject `IDbContextFactory<ShopContext>`, and create and dispose contexts yourself when you need them
 
 `DbContext` isn't thread-safe. You can't run two queries at once on the same `DbContext` with `Task.WhenAll`; each concurrent operation needs its own.
 
@@ -464,7 +464,7 @@ The `RETURNING 1` in the SQL is how the SQLite provider finds out whether a row 
 - **Building SQL by joining strings**: `FromSqlRaw("... WHERE Name = '" + name + "'")` is open to SQL injection. Use `FromSql($"... WHERE Name = {name}")`, which turns the interpolated parts into parameters.
 - **Assuming `DbUpdateConcurrencyException` always protects you**: without a concurrency token, an entity isn't checked for changed values, and the last one to save overwrites the others.
 - **Opening your own transaction with automatic retries on (such as `EnableRetryOnFailure`)**: the two can't be combined directly; wrap the whole transaction with `CreateExecutionStrategy()` so that it's retried as a unit.
-- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, and for testing against a real PostgreSQL with Testcontainers, see [Chapter 42](../42-integration-testing/README.md)).
+- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, and for testing against a real PostgreSQL with Testcontainers, see [Chapter 43](../43-integration-testing/README.md)).
 
 ### Sources and further reading
 
@@ -489,10 +489,10 @@ All links were opened and checked on 2026-12-31. The tracking behavior, the numb
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). The first build downloads the `Microsoft.EntityFrameworkCore.Sqlite` package (which includes SQLite) from NuGet; running it needs no network and no database installation.
 
 ```
-cd 07-advanced-topics/38-ef-core
+cd 07-advanced-topics/39-ef-core
 dotnet run
 ```
 
 ---
 
-[← Previous](../37-generic-host/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../39-ihttpclientfactory/README.md)
+[← Previous](../38-generic-host/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../40-ihttpclientfactory/README.md)

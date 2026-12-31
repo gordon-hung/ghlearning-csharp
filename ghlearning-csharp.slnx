@@ -35,13 +35,14 @@
   <Project Path="07-advanced-topics/34-producer-consumer-queues/34-producer-consumer-queues.csproj" />
   <Project Path="07-advanced-topics/35-locking-in-dotnet/35-locking-in-dotnet.csproj" />
   <Project Path="07-advanced-topics/36-lazy-and-thread-local/36-lazy-and-thread-local.csproj" />
-  <Project Path="07-advanced-topics/37-generic-host/37-generic-host.csproj" />
-  <Project Path="07-advanced-topics/38-ef-core/38-ef-core.csproj" />
-  <Project Path="07-advanced-topics/39-ihttpclientfactory/39-ihttpclientfactory.csproj" />
-  <Project Path="07-advanced-topics/40-observability/40-observability.csproj" />
-  <Project Path="07-advanced-topics/41-unit-testing/41-unit-testing.csproj" />
-  <Project Path="07-advanced-topics/42-integration-testing/42-integration-testing.csproj" />
-  <Project Path="08-roslyn-sdk/43-roslyn-sdk/43-roslyn-sdk.csproj" />
+  <Project Path="07-advanced-topics/37-system-text-json/37-system-text-json.csproj" />
+  <Project Path="07-advanced-topics/38-generic-host/38-generic-host.csproj" />
+  <Project Path="07-advanced-topics/39-ef-core/39-ef-core.csproj" />
+  <Project Path="07-advanced-topics/40-ihttpclientfactory/40-ihttpclientfactory.csproj" />
+  <Project Path="07-advanced-topics/41-observability/41-observability.csproj" />
+  <Project Path="07-advanced-topics/42-unit-testing/42-unit-testing.csproj" />
+  <Project Path="07-advanced-topics/43-integration-testing/43-integration-testing.csproj" />
+  <Project Path="08-roslyn-sdk/44-roslyn-sdk/44-roslyn-sdk.csproj" />
   <Project Path="benchmarks/26-reflection-benchmarks/26-reflection-benchmarks.csproj" />
   <Project Path="benchmarks/29-expression-tree-benchmarks/29-expression-tree-benchmarks.csproj" />
   <Project Path="benchmarks/30-gc-benchmarks/30-gc-benchmarks.csproj" />
@@ -50,7 +51,7 @@
   <Project Path="benchmarks/34-producer-consumer-benchmarks/34-producer-consumer-benchmarks.csproj" />
   <Project Path="benchmarks/35-locking-benchmarks/35-locking-benchmarks.csproj" />
   <Project Path="benchmarks/36-lazy-benchmarks/36-lazy-benchmarks.csproj" />
-  <Project Path="tests/41-unit-testing-tests/41-unit-testing-tests.csproj" />
-  <Project Path="tests/41-unit-testing-xunit-tests/41-unit-testing-xunit-tests.csproj" />
-  <Project Path="tests/42-integration-testing-tests/42-integration-testing-tests.csproj" />
+  <Project Path="tests/42-unit-testing-tests/42-unit-testing-tests.csproj" />
+  <Project Path="tests/42-unit-testing-xunit-tests/42-unit-testing-xunit-tests.csproj" />
+  <Project Path="tests/43-integration-testing-tests/43-integration-testing-tests.csproj" />
 </Solution>

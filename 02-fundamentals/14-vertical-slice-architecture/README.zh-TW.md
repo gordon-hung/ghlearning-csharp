@@ -55,7 +55,7 @@ Features/Orders/CancelOrder.cs
 
 切片之間盡量不互相呼叫，但總有共用的部分：
 
-- **資料存取**：範例的 `AppDb` 模擬 EF Core 的 `DbContext`，切片直接用它，不再包一層通用的 repository。EF Core 的用法見[第 38 章](../../07-advanced-topics/38-ef-core/README.zh-TW.md)。
+- **資料存取**：範例的 `AppDb` 模擬 EF Core 的 `DbContext`，切片直接用它，不再包一層通用的 repository。EF Core 的用法見[第 39 章](../../07-advanced-topics/39-ef-core/README.zh-TW.md)。
 - **橫切關注點**：記錄、計時、交易、授權這類「每個功能都要」的事，放在管線裡（範例的 `Pipeline.Run`，真實專案是 ASP.NET Core 的中介軟體、端點篩選器，或 MediatR 之類的管線行為），切片完全不用知道。
 - **商業規則**：真的複雜、多個切片都要遵守的規則，抽到領域模型（[第 13 章](../13-ddd-domain-model/README.zh-TW.md)）裡；不要為了「共用」做出一個什麼都裝的 `OrderService`，它會變成新的耦合點。
 

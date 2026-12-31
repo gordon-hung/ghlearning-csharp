@@ -22,7 +22,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | --- | --- | --- |
 | Raw string literals | text wrapped in `"""`: no escaping for quotes or new lines | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | List patterns | `[1, ..]` matches an array that "starts with 1" | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
-| `required` members | must be given a value when creating the object, or it won't compile | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
+| `required` members | must be given a value when creating the object, or it won't compile | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md), [Chapter 37](../../07-advanced-topics/37-system-text-json/README.md) |
 | Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | [Chapter 27](../../07-advanced-topics/27-generics-in-depth/README.md), [Chapter 28](../../07-advanced-topics/28-interfaces-and-variance/README.md) |
 | UTF-8 string literals | `"C#"u8` gives the UTF-8 bytes directly | |
 | `file` types | visible only in the file that declares them | |
@@ -85,7 +85,7 @@ The example projects in these notes all use .NET 11, so C# 15 is the default.
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | Collection expression arguments | `with(...)` as the first element of `[...]` passes a capacity or comparer | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
-| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) |
+| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 37](../../07-advanced-topics/37-system-text-json/README.md) |
 | Closed hierarchies | a `closed` class can only be derived in the same assembly, so `switch` can check that every case is covered | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) |
 | Extension indexers | declare indexers inside an `extension` block | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md) |
 | Labeled `break`/`continue` | jump out of, or continue, an outer loop directly | [Chapter 5](../../01-get-started/05-loops/README.md) |

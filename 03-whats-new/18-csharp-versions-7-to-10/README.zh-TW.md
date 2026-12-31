@@ -72,7 +72,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| record struct | `record struct Money(decimal Amount, string Currency);` | |
+| record struct | `record struct Money(decimal Amount, string Currency);` | [第 37 章](../../07-advanced-topics/37-system-text-json/README.zh-TW.md) |
 | `global using` | 整個專案共用的 `using`，`ImplicitUsings` 就是靠它 | [第 1 章](../../01-get-started/01-environment/README.zh-TW.md) |
 | 檔案範圍命名空間 | `namespace Ledger.Models;` 少一層大括號 | |
 | 擴充屬性模式 | `{ Address.City: "台中" }` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |

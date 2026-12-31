@@ -119,7 +119,7 @@ GC 只管受控記憶體。檔案 handle、視窗 handle、網路連線、用 `M
 dotnet-counters monitor --name 30-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
 ```
 
-`dotnet.gc.collections` 依 `gen0`／`gen1`／`gen2` 分別列出回收次數，`dotnet.gc.last_collection.heap.size` 依 `gen0`、`gen1`、`gen2`、`loh`、`poh` 列出各區域大小。這些 `System.Runtime` 計量從 .NET 9 開始提供，.NET 8 以前的程式會改顯示舊的 EventCounters（例如 `gen-0-gc-count`）。`dotnet-counters` 適合觀察長時間執行的程式，例如 Web 服務；本章的範例不到一秒就結束，沒有實際用它觀察。實際的輸出，以及用 `dotnet-gcdump`、`dotnet-dump` 找出誰留住記憶體，見[第 40 章](../40-observability/README.zh-TW.md)。
+`dotnet.gc.collections` 依 `gen0`／`gen1`／`gen2` 分別列出回收次數，`dotnet.gc.last_collection.heap.size` 依 `gen0`、`gen1`、`gen2`、`loh`、`poh` 列出各區域大小。這些 `System.Runtime` 計量從 .NET 9 開始提供，.NET 8 以前的程式會改顯示舊的 EventCounters（例如 `gen-0-gc-count`）。`dotnet-counters` 適合觀察長時間執行的程式，例如 Web 服務；本章的範例不到一秒就結束，沒有實際用它觀察。實際的輸出，以及用 `dotnet-gcdump`、`dotnet-dump` 找出誰留住記憶體，見[第 41 章](../41-observability/README.zh-TW.md)。
 
 #### 用 BenchmarkDotNet 量測的結果
 
@@ -434,7 +434,7 @@ sealed class NativeBuffer : IDisposable
 
 ### 常見錯誤
 
-- **忘了 `Dispose`，以為 GC 會處理**：GC 不會呼叫 `Dispose`，只會在很久以後（甚至永遠不會）執行 finalizer。檔案、連線、`ThreadLocal<T>`（見[第 36 章](../36-lazy-and-thread-local/README.zh-TW.md)）這類實作 `IDisposable` 的物件，一律用 `using`。`HttpClient` 是例外：不要每個請求建立再釋放一個，見[第 39 章](../39-ihttpclientfactory/README.zh-TW.md)。
+- **忘了 `Dispose`，以為 GC 會處理**：GC 不會呼叫 `Dispose`，只會在很久以後（甚至永遠不會）執行 finalizer。檔案、連線、`ThreadLocal<T>`（見[第 36 章](../36-lazy-and-thread-local/README.zh-TW.md)）這類實作 `IDisposable` 的物件，一律用 `using`。`HttpClient` 是例外：不要每個請求建立再釋放一個，見[第 40 章](../40-ihttpclientfactory/README.zh-TW.md)。
 - **自己寫 finalizer 包原生資源**：容易寫錯，物件也要多撐一次回收。改用 `SafeHandle`。只有受控資源的類別完全不需要 finalizer。
 - **寫空的 finalizer**：每個有 finalizer 的物件都會登記到 finalization 佇列，空的 finalizer 只會白白拖慢配置與回收（見下方量測）。
 - **在 finalizer 裡存取其他受控物件**：它們可能已經先被 finalize 了。finalizer（`Dispose(false)`）只釋放原生資源。

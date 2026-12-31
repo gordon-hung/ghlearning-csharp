@@ -1,10 +1,10 @@
-# 第 38 章：EF Core 資料存取：追蹤、N+1、交易與並行衝突
+# 第 39 章：EF Core 資料存取：追蹤、N+1、交易與並行衝突
 
 [English](README.md) ｜ 繁體中文
 
 Entity Framework Core（EF Core）讓你用 C# 物件和 LINQ 讀寫資料庫，不必自己寫大部分的 SQL。它很好上手，也因此容易忘記每一行 LINQ 背後都是一趟資料庫往返。這一章用 SQLite 的記憶體資料庫，把 EF Core 實際送出的 SQL 印出來，看懂它什麼時候查詢、查了什麼，以及兩個人同時修改時會發生什麼事。
 
-前置知識：[第 21 章 LINQ 深入](../../04-linq/21-linq-in-depth/README.zh-TW.md)、[第 23 章 非同步進階](../../05-asynchronous-programming/23-advanced-async/README.zh-TW.md)、[第 29 章 表達式樹](../29-expression-trees/README.zh-TW.md)（`IQueryable<T>` 怎麼變成 SQL）。`DbContext` 的生命週期會用到[第 37 章 Generic Host](../37-generic-host/README.zh-TW.md)。
+前置知識：[第 21 章 LINQ 深入](../../04-linq/21-linq-in-depth/README.zh-TW.md)、[第 23 章 非同步進階](../../05-asynchronous-programming/23-advanced-async/README.zh-TW.md)、[第 29 章 表達式樹](../29-expression-trees/README.zh-TW.md)（`IQueryable<T>` 怎麼變成 SQL）。`DbContext` 的生命週期會用到[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)。
 
 ### 重點摘要
 
@@ -31,7 +31,7 @@ Entity Framework Core（EF Core）讓你用 C# 物件和 LINQ 讀寫資料庫，
 一個 `DbContext` 對應一次「工作單位」，例如一個 HTTP 請求。實務上不自己 `new`，而是登記到容器：
 
 - `AddDbContext<ShopContext>(...)` 登記為 `Scoped`，ASP.NET Core 每個請求一個
-- 背景服務等 `Singleton` 不能直接注入它（見[第 37 章](../37-generic-host/README.zh-TW.md)），可以自己開 scope，或用 `AddDbContextFactory<ShopContext>(...)` 登記工廠，注入 `IDbContextFactory<ShopContext>`，要用時才建立並自己釋放
+- 背景服務等 `Singleton` 不能直接注入它（見[第 38 章](../38-generic-host/README.zh-TW.md)），可以自己開 scope，或用 `AddDbContextFactory<ShopContext>(...)` 登記工廠，注入 `IDbContextFactory<ShopContext>`，要用時才建立並自己釋放
 
 `DbContext` 不是執行緒安全的。用同一個 `DbContext` 以 `Task.WhenAll` 同時跑兩個查詢是不行的，每個並行的工作要有自己的 `DbContext`。
 
@@ -460,7 +460,7 @@ SQL 裡的 `RETURNING 1` 是 SQLite 用來回報有沒有更新到資料的寫�
 - **用字串拼接 SQL**：`FromSqlRaw("... WHERE Name = '" + name + "'")` 會有 SQL 注入的問題。改用 `FromSql($"... WHERE Name = {name}")`，EF Core 會把插值的部分轉成參數。
 - **以為有 `DbUpdateConcurrencyException` 就安全了**：沒有設定並行權杖的實體不會檢查值有沒有被改過，後存的人直接蓋掉前面的人。
 - **在開了自動重試（例如 `EnableRetryOnFailure`）時自己開交易**：兩者不能直接混用，要透過 `CreateExecutionStrategy()` 把整個交易包起來重試。
-- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工，以及用 Testcontainers 對真的 PostgreSQL 測試，見[第 42 章](../42-integration-testing/README.zh-TW.md)）。
+- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工，以及用 Testcontainers 對真的 PostgreSQL 測試，見[第 43 章](../43-integration-testing/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 
@@ -485,10 +485,10 @@ SQL 裡的 `RETURNING 1` 是 SQLite 用來回報有沒有更新到資料的寫�
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載 `Microsoft.EntityFrameworkCore.Sqlite` 套件（內含 SQLite）；執行時不需要網路，也不用安裝資料庫。
 
 ```
-cd 07-advanced-topics/38-ef-core
+cd 07-advanced-topics/39-ef-core
 dotnet run
 ```
 
 ---
 
-[← 上一章](../37-generic-host/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../39-ihttpclientfactory/README.zh-TW.md)
+[← 上一章](../38-generic-host/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../40-ihttpclientfactory/README.zh-TW.md)
