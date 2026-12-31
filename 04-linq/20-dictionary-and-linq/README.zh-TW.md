@@ -19,7 +19,7 @@ Dictionary 用「名字」找資料，LINQ 用一句話對整個集合做篩選�
 
 **LINQ 的比喻：** 對助理說「幫我把及格的分數挑出來，由高到低排好」。你只說要什麼，不用自己寫迴圈一筆筆檢查。
 
-**Lambda `s => s >= 60`：** 念成「對每一個 s，問它是否大於等於 60」。箭頭左邊是「每一個元素叫什麼」，右邊是「要對它做什麼」。Lambda 背後的型別（`Func`、`Action`）和捕捉外面變數的陷阱見[第 24 章](../../06-csharp-concepts/24-delegates-and-events/README.zh-TW.md)。
+**Lambda `s => s >= 60`：** 念成「對每一個 s，問它是否大於等於 60」。箭頭左邊是「每一個元素叫什麼」，右邊是「要對它做什麼」。Lambda 背後的型別（`Func`、`Action`）和捕捉外面變數的陷阱見[第 25 章](../../06-csharp-concepts/25-delegates-and-events/README.zh-TW.md)。
 
 | LINQ 方法 | 做什麼 | 例子 |
 | --- | --- | --- |
@@ -145,11 +145,11 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **查不存在的鍵**：`stock["西瓜"]` 會丟出 `KeyNotFoundException`。不確定有沒有時，用 `TryGetValue` 或先 `ContainsKey`。
 - **重複 `Add` 同一個鍵**：`stock.Add("蘋果", 1)` 在蘋果已存在時會出錯；用 `stock["蘋果"] = 1` 則是覆蓋。
 - **忘了 LINQ 結果不是 List**：直接 `Console.WriteLine(passed)` 會印出一串型別名稱。用 `string.Join` 或 `.ToList()`。
-- **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[第 32 章：Dictionary 與 ConcurrentDictionary](../../07-advanced-topics/32-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
-- **補充：** 入門先掌握上表五種，再加上 `GroupBy` 就夠用了。
-- **以為查詢寫好就算完了**：延遲執行的查詢每走訪一次就重算一次，來源改了結果也跟著變。需要固定的結果，或同一個查詢要用很多次時，先 `ToList()`。
-- **以為 `join` 會保留所有資料**：`join` 只留下兩邊都對得上的資料（內部聯結），範例裡的阿傑沒有會員資料，就不會出現在結果裡。
-- **以為查資料庫的 LINQ 和查 `List` 的 LINQ 一樣**：查資料庫（例如 EF Core）時，Lambda 會變成表達式樹，再被翻譯成 SQL，不是每個方法都翻譯得了。見[第 28 章：表達式樹](../../07-advanced-topics/28-expression-trees/README.zh-TW.md)與[第 37 章](../../07-advanced-topics/37-ef-core/README.zh-TW.md)。
+- **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[第 33 章：Dictionary 與 ConcurrentDictionary](../../07-advanced-topics/33-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
+- **補充：** 入門先掌握上表五種，再加上 `GroupBy` 就夠用了。執行時機、`Single`、`SelectMany` 與自己寫運算子見[第 21 章](../21-linq-in-depth/README.zh-TW.md)。
+- **以為查詢寫好就算完了**：延遲執行的查詢每走訪一次就重算一次，來源改了結果也跟著變。需要固定的結果，或同一個查詢要用很多次時，先 `ToList()`。實際讀了幾次見[第 21 章](../21-linq-in-depth/README.zh-TW.md)。
+- **以為 `join` 會保留所有資料**：`join` 只留下兩邊都對得上的資料（內部聯結），範例裡的阿傑沒有會員資料，就不會出現在結果裡。要保留就用 `LeftJoin`，見[第 21 章](../21-linq-in-depth/README.zh-TW.md)。
+- **以為查資料庫的 LINQ 和查 `List` 的 LINQ 一樣**：查資料庫（例如 EF Core）時，Lambda 會變成表達式樹，再被翻譯成 SQL，不是每個方法都翻譯得了。見[第 29 章：表達式樹](../../07-advanced-topics/29-expression-trees/README.zh-TW.md)與[第 38 章](../../07-advanced-topics/38-ef-core/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
@@ -175,4 +175,4 @@ dotnet run
 
 ---
 
-[← 上一章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../05-asynchronous-programming/21-async-await/README.zh-TW.md)
+[← 上一章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../21-linq-in-depth/README.zh-TW.md)

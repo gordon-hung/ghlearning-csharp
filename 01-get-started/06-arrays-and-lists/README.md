@@ -24,7 +24,7 @@ A variable holds just one value; arrays and Lists keep a whole row of the same k
 
 These notes use the "collection expression" syntax `[85, 92, 78]` available since C# 12. Online you will also see the older `new int[] { 85, 92, 78 }` or `new List<string> { ... }`; they do the same thing.
 
-**Generics:** the `<...>` in `List<int>` and `List<string>` is a type parameter. The one `List<T>` class becomes a list of whatever type you put in, and it is type-safe: a `List<int>` won't accept a string. You can write generic methods too, such as `LastOf<T>` in the example: add `<T>` after the method name, use `T` for the parameter and the return value, and the compiler infers from the argument whether `T` is `int` or `string`. When `T` must support certain operations, add a `where T : ...` constraint; see [Chapter 26](../../07-advanced-topics/26-generics-in-depth/README.md).
+**Generics:** the `<...>` in `List<int>` and `List<string>` is a type parameter. The one `List<T>` class becomes a list of whatever type you put in, and it is type-safe: a `List<int>` won't accept a string. You can write generic methods too, such as `LastOf<T>` in the example: add `<T>` after the method name, use `T` for the parameter and the return value, and the compiler infers from the argument whether `T` is `int` or `string`. When `T` must support certain operations, add a `where T : ...` constraint; see [Chapter 27](../../07-advanced-topics/27-generics-in-depth/README.md).
 
 ### Example code
 

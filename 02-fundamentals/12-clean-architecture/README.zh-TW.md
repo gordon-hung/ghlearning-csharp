@@ -49,7 +49,7 @@ Clean Architecture 把程式分成由內到外的幾層，規定依賴只能由�
 
 #### 檢查依賴方向
 
-範例最後用反射（見[第 25 章](../../07-advanced-topics/25-reflection-and-attributes/README.zh-TW.md)）列出每一層的型別在欄位、屬性、建構函式、方法和實作的介面上用到了哪些層，結果是：
+範例最後用反射（見[第 26 章](../../07-advanced-topics/26-reflection-and-attributes/README.zh-TW.md)）列出每一層的型別在欄位、屬性、建構函式、方法和實作的介面上用到了哪些層，結果是：
 
 ```
 Domain         → （無）
@@ -62,7 +62,7 @@ Presentation   → Application
 
 #### 什麼時候值得用
 
-- **值得**：會活很久、商業規則多而且會一直變的系統；需要對商業規則寫大量單元測試（見[第 40 章](../../07-advanced-topics/40-unit-testing/README.zh-TW.md)）；之後可能換資料庫或外部服務。
+- **值得**：會活很久、商業規則多而且會一直變的系統；需要對商業規則寫大量單元測試（見[第 41 章](../../07-advanced-topics/41-unit-testing/README.zh-TW.md)）；之後可能換資料庫或外部服務。
 - **不值得**：原型、短期專案、幾乎只是把資料存進去再讀出來的 CRUD 程式。多出來的專案和介面帶來的成本，會比換來的獨立性還高。
 
 Clean Architecture 規定的是**依賴方向**，不是資料夾名稱，也不要求一定要用 CQRS 或 MediatR 之類的套件。小程式可以先用單一專案、用資料夾分層，等真的需要再拆。

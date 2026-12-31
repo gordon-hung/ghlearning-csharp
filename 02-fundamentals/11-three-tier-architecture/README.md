@@ -33,7 +33,7 @@ A **layer** is a logical grouping of code; a **tier** is where things are physic
 
 #### Dependency direction: top-down
 
-At the end, the example uses reflection (see [Chapter 25](../../07-advanced-topics/25-reflection-and-attributes/README.md)) to list which layers each layer uses:
+At the end, the example uses reflection (see [Chapter 26](../../07-advanced-topics/26-reflection-and-attributes/README.md)) to list which layers each layer uses:
 
 ```
 Presentation   → BusinessLogic, DataAccess

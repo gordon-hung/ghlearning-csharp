@@ -22,7 +22,7 @@ Read `for (int i = 1; i <= 10; i++)` in three parts: the start (`i` begins at 1)
 
 **Iterators:** sometimes you want to make your own series of values for `foreach` to take one by one (`foreach` is covered in detail in [Chapter 6](../06-arrays-and-lists/README.md); for now, it "takes the values out of a sequence one at a time"). Declare the return type as `IEnumerable<int>` and hand out values with `yield return`; a method like this is called an iterator.
 
-An iterator doesn't compute the whole series up front: when `foreach` asks for the next value, the method runs on to the next `yield return`, hands the value over, and pauses there. Analogy: a ticket machine that prints one ticket each time someone presses the button, instead of printing a whole stack in advance. That's why "（算出 3）" (computed 3) and "拿到 3" (got 3) alternate in the example. To end the sequence early, write `yield break`.
+An iterator doesn't compute the whole series up front: when `foreach` asks for the next value, the method runs on to the next `yield return`, hands the value over, and pauses there. Analogy: a ticket machine that prints one ticket each time someone presses the button, instead of printing a whole stack in advance. That's why "（算出 3）" (computed 3) and "拿到 3" (got 3) alternate in the example. To end the sequence early, write `yield break`. [Chapter 21](../../04-linq/21-linq-in-depth/README.md) uses iterators to write LINQ operators.
 
 ### Example code
 
