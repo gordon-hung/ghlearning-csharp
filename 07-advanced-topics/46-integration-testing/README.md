@@ -446,4 +446,4 @@ dotnet test tests/46-integration-testing-tests --filter "FullyQualifiedName~Sqli
 
 ---
 
-[← Previous](../45-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/47-roslyn-sdk/README.md)
+[← Previous](../45-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../47-publishing-and-deployment/README.md)

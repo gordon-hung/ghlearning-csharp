@@ -45,7 +45,8 @@
   <Project Path="07-advanced-topics/44-observability/44-observability.csproj" />
   <Project Path="07-advanced-topics/45-unit-testing/45-unit-testing.csproj" />
   <Project Path="07-advanced-topics/46-integration-testing/46-integration-testing.csproj" />
-  <Project Path="08-roslyn-sdk/47-roslyn-sdk/47-roslyn-sdk.csproj" />
+  <Project Path="07-advanced-topics/47-publishing-and-deployment/47-publishing-and-deployment.csproj" />
+  <Project Path="08-roslyn-sdk/48-roslyn-sdk/48-roslyn-sdk.csproj" />
   <Project Path="benchmarks/26-reflection-benchmarks/26-reflection-benchmarks.csproj" />
   <Project Path="benchmarks/29-expression-tree-benchmarks/29-expression-tree-benchmarks.csproj" />
   <Project Path="benchmarks/30-gc-benchmarks/30-gc-benchmarks.csproj" />
@@ -54,6 +55,7 @@
   <Project Path="benchmarks/34-producer-consumer-benchmarks/34-producer-consumer-benchmarks.csproj" />
   <Project Path="benchmarks/35-locking-benchmarks/35-locking-benchmarks.csproj" />
   <Project Path="benchmarks/36-lazy-benchmarks/36-lazy-benchmarks.csproj" />
+  <Project Path="benchmarks/47-publishing-benchmarks/47-publishing-benchmarks.csproj" />
   <Project Path="tests/45-unit-testing-tests/45-unit-testing-tests.csproj" />
   <Project Path="tests/45-unit-testing-xunit-tests/45-unit-testing-xunit-tests.csproj" />
   <Project Path="tests/46-integration-testing-tests/46-integration-testing-tests.csproj" />
