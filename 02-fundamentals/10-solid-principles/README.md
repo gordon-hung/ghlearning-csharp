@@ -60,7 +60,7 @@ Another common violation: a subclass overrides a base-class method with `throw n
 **Violation → improvement:** `OrderServiceBad` does `new EmailSender()` inside the class, so the order service is welded to email: switching to text messages means changing the code, and a test would really send an email. The improved `OrderService` depends only on an `INotifier` interface, and the implementation is passed in through the constructor:
 
 - Pass an `EmailNotifier` and it sends email; pass an `SmsNotifier` and it sends a text message. `OrderService` doesn't change.
-- In a test, pass a `FakeNotifier`, which just records the messages in a list, so you can check whether a notification was sent and what it said, without sending anything (for unit testing, see [Chapter 37](../../07-advanced-topics/37-unit-testing/README.md)).
+- In a test, pass a `FakeNotifier`, which just records the messages in a list, so you can check whether a notification was sent and what it said, without sending anything (for unit testing, see [Chapter 38](../../07-advanced-topics/38-unit-testing/README.md)).
 
 "Inversion" means this: originally the high-level `OrderService` depended on the low-level `EmailSender`. Now both depend on `INotifier` in between, and that interface is defined by what the high-level code needs, with the low-level code adapting to it.
 

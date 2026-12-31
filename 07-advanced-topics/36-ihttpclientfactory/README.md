@@ -62,7 +62,7 @@ The example calls `CreateClient` 20 times and sends one request with each; the s
 
 Typed clients are registered as `Transient`. Injecting one into a `Singleton` amounts to keeping the same `HttpClient` forever; in a `Singleton`, inject `IHttpClientFactory` and call `CreateClient` when you need a client.
 
-[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 24](../24-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (for source generators, see [Chapter 38](../../08-roslyn-sdk/38-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
+[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 24](../24-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (for source generators, see [Chapter 39](../../08-roslyn-sdk/39-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
 
 #### What changed in .NET 9
 
@@ -84,6 +84,8 @@ Add them with `AddHttpMessageHandler<T>()`. **The first one added is the outermo
 ```
 LoggingHandler → CorrelationIdHandler → SocketsHttpHandler → network
 ```
+
+The `X-Correlation-Id` in the example is there to demonstrate handlers. To link records across services, use the standard `traceparent` header that `HttpClient` sends automatically; see [Chapter 37](../37-observability/README.md).
 
 Register the handler class as `Transient`. The factory creates a separate DI scope for each handler and reuses the handler across requests, so don't keep data about "this request", such as the signed-in user, in a handler's fields.
 
@@ -542,4 +544,4 @@ The whole run takes about 5 seconds, most of it waiting for the DNS change to ta
 
 ---
 
-[← Previous](../35-ef-core/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-unit-testing/README.md)
+[← Previous](../35-ef-core/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-observability/README.md)

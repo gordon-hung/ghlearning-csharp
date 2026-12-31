@@ -116,10 +116,10 @@ Section 7 of the example allocates a million `byte[100]` arrays (about 127 MB); 
 From outside the program, use `dotnet-counters` to watch a running process live (install it with `dotnet tool install --global dotnet-counters`):
 
 ```
-dotnet-counters monitor --name 21-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
+dotnet-counters monitor --name 27-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
 ```
 
-`dotnet.gc.collections` lists collection counts for `gen0`/`gen1`/`gen2`, and `dotnet.gc.last_collection.heap.size` lists the size of `gen0`, `gen1`, `gen2`, `loh`, and `poh`. These `System.Runtime` metrics are available starting with .NET 9; for apps on .NET 8 or earlier, the tool falls back to the older EventCounters (such as `gen-0-gc-count`). `dotnet-counters` is meant for long-running programs such as web services; this chapter's example finishes in under a second, so it wasn't actually observed with the tool.
+`dotnet.gc.collections` lists collection counts for `gen0`/`gen1`/`gen2`, and `dotnet.gc.last_collection.heap.size` lists the size of `gen0`, `gen1`, `gen2`, `loh`, and `poh`. These `System.Runtime` metrics are available starting with .NET 9; for apps on .NET 8 or earlier, the tool falls back to the older EventCounters (such as `gen-0-gc-count`). `dotnet-counters` is meant for long-running programs such as web services; this chapter's example finishes in under a second, so it wasn't actually observed with the tool. For real output, and for finding what keeps memory alive with `dotnet-gcdump` and `dotnet-dump`, see [Chapter 37](../37-observability/README.md).
 
 #### Results measured with BenchmarkDotNet
 

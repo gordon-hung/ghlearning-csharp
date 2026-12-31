@@ -1,4 +1,4 @@
-# Chapter 37: Unit testing (MSTest, xUnit, `TimeProvider` and test quality)
+# Chapter 38: Unit testing (MSTest, xUnit, `TimeProvider` and test quality)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -26,9 +26,9 @@ Tests are kept apart from production code, so the published program doesn't carr
 
 | Project | Contents |
 | --- | --- |
-| `07-advanced-topics/37-unit-testing` | The code under test, which is also a runnable console project |
-| `tests/37-unit-testing-tests` | The MSTest version of the tests, referencing the first project with a `ProjectReference` |
-| `tests/37-unit-testing-xunit-tests` | The xUnit version of the tests, also referencing the first project |
+| `07-advanced-topics/38-unit-testing` | The code under test, which is also a runnable console project |
+| `tests/38-unit-testing-tests` | The MSTest version of the tests, referencing the first project with a `ProjectReference` |
+| `tests/38-unit-testing-xunit-tests` | The xUnit version of the tests, also referencing the first project |
 
 You can create a test project with `dotnet new mstest`. The common .NET test frameworks are MSTest, xUnit and NUnit. The ideas are the same; mostly the names of the attributes and `Assert` methods differ. The explanations below use MSTest first; for the xUnit equivalents, see [Choosing between MSTest and xUnit](#choosing-between-mstest-and-xunit). A test project can only use the `public` types of the project under test, so the example's classes are marked `public`.
 
@@ -299,7 +299,7 @@ Output (the answer in part 1 depends on when you run it):
 
 In order, the output shows: whether it is happy hour right now; the same question asked with the clock fixed at 14:00, 15:00, 16:00 and 17:00; an order saved with the real clock; and the correct version and the three broken ones (`>` instead of `>=`, discount forgotten, 0 cups not rejected) against the three kinds of check, where 通過 means passed and 失敗 means failed.
 
-The MSTest version of the tests ([`tests/37-unit-testing-tests/Tests.cs`](../../tests/37-unit-testing-tests/Tests.cs)):
+The MSTest version of the tests ([`tests/38-unit-testing-tests/Tests.cs`](../../tests/38-unit-testing-tests/Tests.cs)):
 
 ```csharp
 using Microsoft.Extensions.Time.Testing;
@@ -446,7 +446,7 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 
 `[assembly: Parallelize(...)]` runs the tests at the same time. That only works if tests share no changing data, so each test creates its own fakes.
 
-The xUnit version of the tests ([`tests/37-unit-testing-xunit-tests/Tests.cs`](../../tests/37-unit-testing-xunit-tests/Tests.cs)):
+The xUnit version of the tests ([`tests/38-unit-testing-xunit-tests/Tests.cs`](../../tests/38-unit-testing-xunit-tests/Tests.cs)):
 
 ```csharp
 using Microsoft.Extensions.Time.Testing;
@@ -613,25 +613,25 @@ All links were opened and checked on 2026-12-31. The example uses MSTest 4.5.3, 
 The example code is in [`Program.cs`](Program.cs). Run it from this folder:
 
 ```
-cd 07-advanced-topics/37-unit-testing
+cd 07-advanced-topics/38-unit-testing
 dotnet run
 ```
 
 Run the tests from the repository root. The first run downloads the packages from NuGet:
 
 ```
-dotnet test tests/37-unit-testing-tests
-dotnet test tests/37-unit-testing-xunit-tests
+dotnet test tests/38-unit-testing-tests
+dotnet test tests/38-unit-testing-xunit-tests
 ```
 
-An xUnit v3 test project is itself an executable program, so `dotnet run --project tests/37-unit-testing-xunit-tests` works too.
+An xUnit v3 test project is itself an executable program, so `dotnet run --project tests/38-unit-testing-xunit-tests` works too.
 
 Run only the tests whose names match:
 
 ```
-dotnet test tests/37-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
+dotnet test tests/38-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
 ```
 
 ---
 
-[← Previous](../36-ihttpclientfactory/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/38-roslyn-sdk/README.md)
+[← Previous](../37-observability/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/39-roslyn-sdk/README.md)

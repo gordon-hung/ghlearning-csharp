@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\07-advanced-topics\37-unit-testing\37-unit-testing.csproj" />
+    <ProjectReference Include="..\..\07-advanced-topics\38-unit-testing\38-unit-testing.csproj" />
   </ItemGroup>
 
   <ItemGroup>

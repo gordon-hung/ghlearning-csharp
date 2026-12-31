@@ -460,7 +460,7 @@ SQL 裡的 `RETURNING 1` 是 SQLite 用來回報有沒有更新到資料的寫�
 - **用字串拼接 SQL**：`FromSqlRaw("... WHERE Name = '" + name + "'")` 會有 SQL 注入的問題。改用 `FromSql($"... WHERE Name = {name}")`，EF Core 會把插值的部分轉成參數。
 - **以為有 `DbUpdateConcurrencyException` 就安全了**：沒有設定並行權杖的實體不會檢查值有沒有被改過，後存的人直接蓋掉前面的人。
 - **在開了自動重試（例如 `EnableRetryOnFailure`）時自己開交易**：兩者不能直接混用，要透過 `CreateExecutionStrategy()` 把整個交易包起來重試。
-- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工見[第 37 章](../37-unit-testing/README.zh-TW.md)）。
+- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工見[第 38 章](../38-unit-testing/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 

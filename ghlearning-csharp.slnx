@@ -35,8 +35,9 @@
   <Project Path="07-advanced-topics/34-generic-host/34-generic-host.csproj" />
   <Project Path="07-advanced-topics/35-ef-core/35-ef-core.csproj" />
   <Project Path="07-advanced-topics/36-ihttpclientfactory/36-ihttpclientfactory.csproj" />
-  <Project Path="07-advanced-topics/37-unit-testing/37-unit-testing.csproj" />
-  <Project Path="08-roslyn-sdk/38-roslyn-sdk/38-roslyn-sdk.csproj" />
+  <Project Path="07-advanced-topics/37-observability/37-observability.csproj" />
+  <Project Path="07-advanced-topics/38-unit-testing/38-unit-testing.csproj" />
+  <Project Path="08-roslyn-sdk/39-roslyn-sdk/39-roslyn-sdk.csproj" />
   <Project Path="benchmarks/24-reflection-benchmarks/24-reflection-benchmarks.csproj" />
   <Project Path="benchmarks/26-expression-tree-benchmarks/26-expression-tree-benchmarks.csproj" />
   <Project Path="benchmarks/27-gc-benchmarks/27-gc-benchmarks.csproj" />
@@ -45,6 +46,6 @@
   <Project Path="benchmarks/31-producer-consumer-benchmarks/31-producer-consumer-benchmarks.csproj" />
   <Project Path="benchmarks/32-locking-benchmarks/32-locking-benchmarks.csproj" />
   <Project Path="benchmarks/33-lazy-benchmarks/33-lazy-benchmarks.csproj" />
-  <Project Path="tests/37-unit-testing-tests/37-unit-testing-tests.csproj" />
-  <Project Path="tests/37-unit-testing-xunit-tests/37-unit-testing-xunit-tests.csproj" />
+  <Project Path="tests/38-unit-testing-tests/38-unit-testing-tests.csproj" />
+  <Project Path="tests/38-unit-testing-xunit-tests/38-unit-testing-xunit-tests.csproj" />
 </Solution>

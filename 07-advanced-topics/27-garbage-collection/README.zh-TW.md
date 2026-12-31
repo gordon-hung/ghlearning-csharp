@@ -116,10 +116,10 @@ GC 只管受控記憶體。檔案 handle、視窗 handle、網路連線、用 `M
 在程式外，用 `dotnet-counters` 即時觀察執行中的行程（安裝：`dotnet tool install --global dotnet-counters`）：
 
 ```
-dotnet-counters monitor --name 21-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
+dotnet-counters monitor --name 27-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
 ```
 
-`dotnet.gc.collections` 依 `gen0`／`gen1`／`gen2` 分別列出回收次數，`dotnet.gc.last_collection.heap.size` 依 `gen0`、`gen1`、`gen2`、`loh`、`poh` 列出各區域大小。這些 `System.Runtime` 計量從 .NET 9 開始提供，.NET 8 以前的程式會改顯示舊的 EventCounters（例如 `gen-0-gc-count`）。`dotnet-counters` 適合觀察長時間執行的程式，例如 Web 服務；本章的範例不到一秒就結束，沒有實際用它觀察。
+`dotnet.gc.collections` 依 `gen0`／`gen1`／`gen2` 分別列出回收次數，`dotnet.gc.last_collection.heap.size` 依 `gen0`、`gen1`、`gen2`、`loh`、`poh` 列出各區域大小。這些 `System.Runtime` 計量從 .NET 9 開始提供，.NET 8 以前的程式會改顯示舊的 EventCounters（例如 `gen-0-gc-count`）。`dotnet-counters` 適合觀察長時間執行的程式，例如 Web 服務；本章的範例不到一秒就結束，沒有實際用它觀察。實際的輸出，以及用 `dotnet-gcdump`、`dotnet-dump` 找出誰留住記憶體，見[第 37 章](../37-observability/README.zh-TW.md)。
 
 #### 用 BenchmarkDotNet 量測的結果
 

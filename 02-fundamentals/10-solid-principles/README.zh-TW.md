@@ -60,7 +60,7 @@ SOLID 是五條物件導向設計原則的字首，目的都一樣：需求改�
 **違反 → 改善：** `OrderServiceBad` 在類別裡直接 `new EmailSender()`，訂單服務就和 Email 綁死了：要改成簡訊得改程式，寫測試時也會真的寄出 Email。改善後 `OrderService` 只依賴 `INotifier` 介面，由建構函式從外面傳入實作：
 
 - 傳入 `EmailNotifier` 就寄 Email，傳入 `SmsNotifier` 就發簡訊，`OrderService` 不用改。
-- 測試時傳入 `FakeNotifier`，它只把訊息記在清單裡，可以檢查「有沒有通知、通知了什麼」，不會真的寄出（單元測試見[第 37 章](../../07-advanced-topics/37-unit-testing/README.zh-TW.md)）。
+- 測試時傳入 `FakeNotifier`，它只把訊息記在清單裡，可以檢查「有沒有通知、通知了什麼」，不會真的寄出（單元測試見[第 38 章](../../07-advanced-topics/38-unit-testing/README.zh-TW.md)）。
 
 「反轉」的意思是：原本高層的 `OrderService` 依賴低層的 `EmailSender`；改善後兩者都依賴中間的 `INotifier`，而且這個介面是照高層的需要定義的，低層反過來配合它。
 
