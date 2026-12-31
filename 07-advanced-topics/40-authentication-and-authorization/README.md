@@ -401,7 +401,7 @@ The times in the JWT differ on every run, so the example replaces them with fixe
 - **Writing tokens or passwords to the log**: many people can usually read the logs.
 - **Calling an API with an ID token**: an ID token tells the website that signed you in who you are; an API needs an access token.
 
-Permission rules are well suited to integration tests (see [Chapter 45](../45-integration-testing/README.md)): for each endpoint, test at least "not signed in", "signed in without permission" and "someone else's data".
+Permission rules are well suited to integration tests (see [Chapter 46](../46-integration-testing/README.md)): for each endpoint, test at least "not signed in", "signed in without permission" and "someone else's data".
 
 ### Sources and further reading
 

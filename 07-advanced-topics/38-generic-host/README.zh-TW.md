@@ -86,7 +86,7 @@ Options 模式把一段設定對應到一個類別，用的人拿到的是有型
 - `$"訂單 {orderId} ..."`：`State` 裡只有一整串文字，沒辦法查「`OrderId` 是 1001 的所有日誌」；而且就算這個等級沒有開啟，字串還是會先組好
 - `"訂單 {OrderId} ...", orderId`：`State` 裡有 `OrderId` 與 `Amount` 欄位
 
-[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 46 章](../../08-roslyn-sdk/46-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 43 章](../43-observability/README.zh-TW.md)。
+[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 47 章](../../08-roslyn-sdk/47-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 44 章](../44-observability/README.zh-TW.md)。
 
 另外兩個常用功能：
 

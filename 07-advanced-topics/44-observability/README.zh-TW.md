@@ -1,4 +1,4 @@
-# 第 43 章：可觀測性與診斷（OpenTelemetry、dotnet-counters、dotnet-trace）
+# 第 44 章：可觀測性與診斷（OpenTelemetry、dotnet-counters、dotnet-trace）
 
 [English](README.md) ｜ 繁體中文
 
@@ -127,13 +127,13 @@ dotnet run -c Release -- load 60
 在第二個終端機依序試：
 
 ```
-dotnet-counters monitor --name 43-observability --counters Shop.Orders,System.Runtime
-dotnet-stack report --name 43-observability
-dotnet-trace collect --name 43-observability --duration 00:00:00:05 -o app.nettrace
+dotnet-counters monitor --name 44-observability --counters Shop.Orders,System.Runtime
+dotnet-stack report --name 44-observability
+dotnet-trace collect --name 44-observability --duration 00:00:00:05 -o app.nettrace
 dotnet-trace report app.nettrace topN -n 5
-dotnet-gcdump collect --name 43-observability -o app.gcdump
+dotnet-gcdump collect --name 44-observability -o app.gcdump
 dotnet-gcdump report app.gcdump
-dotnet-dump collect --name 43-observability --type Heap -o app.dmp
+dotnet-dump collect --name 44-observability --type Heap -o app.dmp
 dotnet-dump analyze app.dmp
 ```
 
@@ -151,7 +151,7 @@ dotnet.gc.heap.total_allocated (By / 1 sec)              209632
 Top 5 Functions (Exclusive)                                                  Inclusive           Exclusive
 1. WaitHandle.WaitForMultipleObjectsIgnoringSyncContext(int*,int32,bool,i    33.33%              33.33%
 2. RuntimeType.GetCorElementType()                                           33.33%              33.33%
-3. 43-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
+3. 44-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
 4. Thread.Sleep(int32)                                                       3.24%               3.24%
 5. Stopwatch.get_Elapsed()                                                   0.01%               0.01%
 ```
@@ -542,10 +542,10 @@ shop.queue.length：2
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載套件；執行時不需要網路。
 
 ```
-cd 07-advanced-topics/43-observability
+cd 07-advanced-topics/44-observability
 dotnet run
 ```
 
 ---
 
-[← 上一章](../42-ihttpclientfactory/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../44-unit-testing/README.zh-TW.md)
+[← 上一章](../43-caching-and-resilience/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../45-unit-testing/README.zh-TW.md)

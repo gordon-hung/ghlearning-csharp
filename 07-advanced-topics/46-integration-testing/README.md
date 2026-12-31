@@ -1,10 +1,10 @@
-# Chapter 45: Integration testing (`WebApplicationFactory`, Testcontainers)
+# Chapter 46: Integration testing (`WebApplicationFactory`, Testcontainers)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
 Every part works on its own, yet the assembled program doesn't: a URL doesn't match, a JSON field has a different name, the database rejects the data. Unit tests replace external dependencies with fakes, so they can't see this kind of problem. This chapter starts a complete ASP.NET Core application inside a test and sends it real HTTP requests, then uses Testcontainers to run a real PostgreSQL and shows what testing only with SQLite would miss.
 
-Background: [Chapter 39 ASP.NET Core web APIs](../39-aspnet-core-web-api/README.md), [Chapter 44 Unit testing](../44-unit-testing/README.md), [Chapter 41 EF Core](../41-ef-core/README.md), [Chapter 38 The Generic Host](../38-generic-host/README.md) (dependency injection and configuration).
+Background: [Chapter 39 ASP.NET Core web APIs](../39-aspnet-core-web-api/README.md), [Chapter 45 Unit testing](../45-unit-testing/README.md), [Chapter 41 EF Core](../41-ef-core/README.md), [Chapter 38 The Generic Host](../38-generic-host/README.md) (dependency injection and configuration).
 
 ### At a glance
 
@@ -95,8 +95,8 @@ This chapter has two projects:
 
 | Project | Contents |
 | --- | --- |
-| `07-advanced-topics/45-integration-testing` | The code under test, a small order API |
-| `tests/45-integration-testing-tests` | Integration tests with MSTest |
+| `07-advanced-topics/46-integration-testing` | The code under test, a small order API |
+| `tests/46-integration-testing-tests` | Integration tests with MSTest |
 
 The code under test (`Program.cs`) uses the web project SDK (`Microsoft.NET.Sdk.Web`) and references the EF Core packages for SQLite and PostgreSQL. The comments are in Traditional Chinese; the API stores an order (10% off for 10 cups or more), then sends a receipt:
 
@@ -217,7 +217,7 @@ Location: /orders/1
 {"title":"One or more validation errors occurred.","status":400,"errors":{"Cups":["The field Cups must be between 1 and 100."]}}
 ```
 
-The tests ([`tests/45-integration-testing-tests/Tests.cs`](../../tests/45-integration-testing-tests/Tests.cs)):
+The tests ([`tests/46-integration-testing-tests/Tests.cs`](../../tests/46-integration-testing-tests/Tests.cs)):
 
 ```csharp
 using System.Net;
@@ -428,22 +428,22 @@ All links were opened and checked on 2026-12-31. The tests were run on Windows w
 The example code is in [`Program.cs`](Program.cs). The first build downloads the packages from NuGet. Without a connection string it uses in-memory SQLite, so it needs no database, and the data disappears when the program ends.
 
 ```
-cd 07-advanced-topics/45-integration-testing
+cd 07-advanced-topics/46-integration-testing
 dotnet run -- --urls http://localhost:5039
 ```
 
 Run the tests from the repository root. With Docker, the first run downloads the `postgres:19.0-alpine` image (about 450 MB) and the Ryuk image:
 
 ```
-dotnet test tests/45-integration-testing-tests
+dotnet test tests/46-integration-testing-tests
 ```
 
 Run only the tests that don't need Docker:
 
 ```
-dotnet test tests/45-integration-testing-tests --filter "FullyQualifiedName~Sqlite"
+dotnet test tests/46-integration-testing-tests --filter "FullyQualifiedName~Sqlite"
 ```
 
 ---
 
-[← Previous](../44-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/46-roslyn-sdk/README.md)
+[← Previous](../45-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/47-roslyn-sdk/README.md)

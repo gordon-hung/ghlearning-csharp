@@ -102,7 +102,7 @@ When the structure is fixed, defining a type is still better: the compiler tells
 
 #### The source generator
 
-By default, the serializer uses reflection at run time to find out which properties a type has. That's unreliable when you publish with trimming or Native AOT (see [Chapter 26](../26-reflection-and-attributes/README.md)). The solution is a `partial` class that derives from `JsonSerializerContext` and registers the types to convert with `[JsonSerializable(typeof(Drink))]`; the compiler then generates the code needed (for how source generators work, see [Chapter 46](../../08-roslyn-sdk/46-roslyn-sdk/README.md)).
+By default, the serializer uses reflection at run time to find out which properties a type has. That's unreliable when you publish with trimming or Native AOT (see [Chapter 26](../26-reflection-and-attributes/README.md)). The solution is a `partial` class that derives from `JsonSerializerContext` and registers the types to convert with `[JsonSerializable(typeof(Drink))]`; the compiler then generates the code needed (for how source generators work, see [Chapter 47](../../08-roslyn-sdk/47-roslyn-sdk/README.md)).
 
 - Pass `ShopJsonContext.Default.Drink` in the call, or set `TypeInfoResolver = ShopJsonContext.Default` in the options, which lets you combine it with your own `Encoder` and other settings.
 - **Types that aren't registered can't be converted**, and the exception only comes at run time. Types used by properties are included automatically, so you only register the outermost type.

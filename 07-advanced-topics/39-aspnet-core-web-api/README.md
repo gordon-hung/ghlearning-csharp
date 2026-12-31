@@ -2,7 +2,7 @@
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-ASP.NET Core is the .NET framework for websites and web APIs. An incoming HTTP request first passes through a series of middleware; routing then finds the matching endpoint, the URL and JSON become method parameters, and the return value becomes the response. This chapter follows that whole path with a drink shop API, and looks at what comes back when the order is wrong, the input is invalid or the code throws. Sign-in and permissions are in [Chapter 40](../40-authentication-and-authorization/README.md); caching is a separate topic and isn't covered here.
+ASP.NET Core is the .NET framework for websites and web APIs. An incoming HTTP request first passes through a series of middleware; routing then finds the matching endpoint, the URL and JSON become method parameters, and the return value becomes the response. This chapter follows that whole path with a drink shop API, and looks at what comes back when the order is wrong, the input is invalid or the code throws. Sign-in and permissions are in [Chapter 40](../40-authentication-and-authorization/README.md), and caching is in [Chapter 43](../43-caching-and-resilience/README.md).
 
 Background: [Chapter 38 The Generic Host](../38-generic-host/README.md) (dependency injection, configuration, `Scoped`), [Chapter 37 System.Text.Json](../37-system-text-json/README.md), [Chapter 16 Exception handling](../../02-fundamentals/16-exception-handling/README.md), [Chapter 22 async/await](../../05-asynchronous-programming/22-async-await/README.md).
 
@@ -94,7 +94,7 @@ When a method can return several kinds of result, put them in the return type wi
 
 Write the rules on the type with attributes such as `[Required]`, `[StringLength]` and `[Range]`. After you call `AddValidation()` (.NET 10 and later), an invalid request gets a 400 listing the problem with each field before it reaches the endpoint. The checking code is generated at compile time by a source generator.
 
-- **Without `AddValidation()` the attributes do nothing at all.** In testing, an empty name and a price of 0 went straight through, with no warning and no log entry. That makes an integration test that sends bad data well worth writing (see [Chapter 45](../45-integration-testing/README.md)).
+- **Without `AddValidation()` the attributes do nothing at all.** In testing, an empty name and a price of 0 went straight through, with no warning and no log entry. That makes an integration test that sends bad data well worth writing (see [Chapter 46](../46-integration-testing/README.md)).
 - **"Non-nullable" in C# doesn't mean required**: when the JSON has no `name`, `string Name` is `null`, so add `[Required]`. A missing `int` is 0 and `[Required]` can't catch it; use `[Range]`, the `required` keyword, or `int?` with `[Required]`.
 - **Rules that need the database**: from .NET 11 you can derive from `AsyncValidationAttribute` to check asynchronously. Rules about the current state (stock, duplicates) can still change after the check, so the final word belongs to a database constraint.
 - **Give input its own type**: `NewDrink` has no `Id`, so callers can't choose one. Accepting your database entity class directly lets outsiders set any field.
@@ -104,7 +104,7 @@ Write the rules on the type with attributes such as `[Required]`, `[StringLength
 `ProblemDetails` is the standard format for HTTP API errors (RFC 9457), with fields such as `type`, `title`, `status` and `detail`. Use it everywhere and callers only need one kind of error handling. Three parts work together:
 
 - **`AddProblemDetails()`** registers the service that produces the format.
-- **`UseExceptionHandler()`** catches unhandled exceptions and returns 500. The content **doesn't include the exception message**, so "the database password is 1234" in the example isn't sent out; the details go to the log, and `traceId` links the two (see [Chapter 43](../43-observability/README.md)).
+- **`UseExceptionHandler()`** catches unhandled exceptions and returns 500. The content **doesn't include the exception message**, so "the database password is 1234" in the example isn't sent out; the details go to the log, and `traceId` links the two (see [Chapter 44](../44-observability/README.md)).
 - **`UseStatusCodePages()`** adds `ProblemDetails` to 4xx and 5xx responses that have no content. Without it, a 404 is empty.
 
 For exceptions you expect, implement `IExceptionHandler` to turn them into a suitable status code. The example turns `SoldOutException` into a 409 and returns `false` for the others, leaving them to the default. For results you can foresee, it's better to return them directly (`NotFound()` when nothing is found) and keep exceptions for cases that interrupt the flow.
@@ -123,7 +123,7 @@ The Development environment shows exception details automatically to help debugg
 
 Both can live in one project and share the middleware, routing and container. Section 6 of the example does the same job with a controller and gives the same responses. Don't leave out `[ApiController]`: in testing, invalid input then reached the method, and you'd have to check `ModelState.IsValid` yourself.
 
-With many endpoints, `Program.cs` gets long. Move each group of mappings into an extension method such as `app.MapDrinks()`, with one file per feature (a good match for the slices of [Chapter 14](../../02-fundamentals/14-vertical-slice-architecture/README.md)). Keep business rules in ordinary classes and let endpoints only translate HTTP into method calls, so the rules can be checked with the unit tests of [Chapter 44](../44-unit-testing/README.md).
+With many endpoints, `Program.cs` gets long. Move each group of mappings into an extension method such as `app.MapDrinks()`, with one file per feature (a good match for the slices of [Chapter 14](../../02-fundamentals/14-vertical-slice-architecture/README.md)). Keep business rules in ordinary classes and let endpoints only translate HTTP into method calls, so the rules can be checked with the unit tests of [Chapter 45](../45-unit-testing/README.md).
 
 ### Example code
 
@@ -452,7 +452,7 @@ cd 07-advanced-topics/39-aspnet-core-web-api
 dotnet run
 ```
 
-For an API that keeps running and uses a database, see [Chapter 45](../45-integration-testing/README.md).
+For an API that keeps running and uses a database, see [Chapter 46](../46-integration-testing/README.md).
 
 Comments, prompts and output in the example code are in Traditional Chinese.
 

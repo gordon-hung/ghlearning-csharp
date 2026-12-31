@@ -1,4 +1,4 @@
-# Chapter 43: Observability and diagnostics (OpenTelemetry, dotnet-counters, dotnet-trace)
+# Chapter 44: Observability and diagnostics (OpenTelemetry, dotnet-counters, dotnet-trace)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -127,13 +127,13 @@ dotnet run -c Release -- load 60
 In a second terminal, try these in order:
 
 ```
-dotnet-counters monitor --name 43-observability --counters Shop.Orders,System.Runtime
-dotnet-stack report --name 43-observability
-dotnet-trace collect --name 43-observability --duration 00:00:00:05 -o app.nettrace
+dotnet-counters monitor --name 44-observability --counters Shop.Orders,System.Runtime
+dotnet-stack report --name 44-observability
+dotnet-trace collect --name 44-observability --duration 00:00:00:05 -o app.nettrace
 dotnet-trace report app.nettrace topN -n 5
-dotnet-gcdump collect --name 43-observability -o app.gcdump
+dotnet-gcdump collect --name 44-observability -o app.gcdump
 dotnet-gcdump report app.gcdump
-dotnet-dump collect --name 43-observability --type Heap -o app.dmp
+dotnet-dump collect --name 44-observability --type Heap -o app.dmp
 dotnet-dump analyze app.dmp
 ```
 
@@ -151,7 +151,7 @@ The report from **`dotnet-trace`**:
 Top 5 Functions (Exclusive)                                                  Inclusive           Exclusive
 1. WaitHandle.WaitForMultipleObjectsIgnoringSyncContext(int*,int32,bool,i    33.33%              33.33%
 2. RuntimeType.GetCorElementType()                                           33.33%              33.33%
-3. 43-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
+3. 44-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
 4. Thread.Sleep(int32)                                                       3.24%               3.24%
 5. Stopwatch.get_Elapsed()                                                   0.01%               0.01%
 ```
@@ -544,10 +544,10 @@ All links were opened and checked on 2026-12-31. `HttpClient` sending `tracepare
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). The first build downloads the packages from NuGet; running it needs no network.
 
 ```
-cd 07-advanced-topics/43-observability
+cd 07-advanced-topics/44-observability
 dotnet run
 ```
 
 ---
 
-[← Previous](../42-ihttpclientfactory/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../44-unit-testing/README.md)
+[← Previous](../43-caching-and-resilience/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../45-unit-testing/README.md)

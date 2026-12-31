@@ -62,7 +62,7 @@
 
 具型用戶端登記為 `Transient`。把它注入 `Singleton` 等於一直留著同一個 `HttpClient`；`Singleton` 裡應該注入 `IHttpClientFactory`，要用時再 `CreateClient`。
 
-[Refit](https://github.com/reactiveui/refit) 是第三方套件（MIT 授權），用屬性標記（見[第 26 章](../26-reflection-and-attributes/README.zh-TW.md)）描述 API。範例使用的 18.2.1 版在編譯時產生實作，預設不用反射，所以登記方法是 `AddRefitGeneratedClient`，JSON 也要傳入原始碼產生器做出來的 `JsonSerializerContext`（見[第 37 章](../37-system-text-json/README.zh-TW.md)；原始碼產生器見[第 46 章](../../08-roslyn-sdk/46-roslyn-sdk/README.zh-TW.md)）。Microsoft Learn 的範例與網路上許多文章寫的是 `AddRefitClient`，在這一版只參考 `Refit.HttpClientFactory` 時無法編譯。
+[Refit](https://github.com/reactiveui/refit) 是第三方套件（MIT 授權），用屬性標記（見[第 26 章](../26-reflection-and-attributes/README.zh-TW.md)）描述 API。範例使用的 18.2.1 版在編譯時產生實作，預設不用反射，所以登記方法是 `AddRefitGeneratedClient`，JSON 也要傳入原始碼產生器做出來的 `JsonSerializerContext`（見[第 37 章](../37-system-text-json/README.zh-TW.md)；原始碼產生器見[第 47 章](../../08-roslyn-sdk/47-roslyn-sdk/README.zh-TW.md)）。Microsoft Learn 的範例與網路上許多文章寫的是 `AddRefitClient`，在這一版只參考 `Refit.HttpClientFactory` 時無法編譯。
 
 #### .NET 9 起的行為變化
 
@@ -85,7 +85,7 @@
 LoggingHandler → CorrelationIdHandler → SocketsHttpHandler → 網路
 ```
 
-範例的 `X-Correlation-Id` 是為了示範 handler。要把好幾個服務的紀錄串起來，用 `HttpClient` 會自動帶上的標準標頭 `traceparent`，見[第 43 章](../43-observability/README.zh-TW.md)。
+範例的 `X-Correlation-Id` 是為了示範 handler。要把好幾個服務的紀錄串起來，用 `HttpClient` 會自動帶上的標準標頭 `traceparent`，見[第 44 章](../44-observability/README.zh-TW.md)。
 
 handler 類別要登記成 `Transient`。工廠替每個 handler 建立自己的 DI scope，而且會跨多個請求重複使用，所以不要在 handler 的欄位裡存「這一次請求」的資料，例如目前登入的使用者。
 
@@ -511,7 +511,7 @@ GET /slow：每次都超過 300 ms，重試用完後丟出 TimeoutRejectedExcept
 - **對 `POST` 重試**：可能重複建立資料，見上方「重試與逾時」。
 - **疊了好幾個韌性 handler**：重試次數會相乘，例如外層 3 次重試、內層 3 次重試，最多會送出 16 個請求。只加一個，要客製就用 `AddResilienceHandler`。
 - **只抓 `TaskCanceledException` 處理逾時**：`HttpClient.Timeout` 逾時丟的是 `TaskCanceledException`，韌性管線的逾時丟的是 Polly 的 `TimeoutRejectedException`。
-- **在 `DelegatingHandler` 裡直接重送同一個請求迴圈，卻沒有上限或等待**：對方已經忙不過來時只會雪上加霜。用現成的韌性套件，它有退避、抖動和斷路器。
+- **在 `DelegatingHandler` 裡直接重送同一個請求迴圈，卻沒有上限或等待**：對方已經忙不過來時只會雪上加霜。用現成的韌性套件，它有退避、抖動和斷路器（各策略的細節見[第 43 章](../43-caching-and-resilience/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 
@@ -542,4 +542,4 @@ dotnet run
 
 ---
 
-[← 上一章](../41-ef-core/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../43-observability/README.zh-TW.md)
+[← 上一章](../41-ef-core/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../43-caching-and-resilience/README.zh-TW.md)
