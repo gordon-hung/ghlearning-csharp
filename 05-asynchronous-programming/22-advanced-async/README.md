@@ -39,7 +39,7 @@ To handle whichever finishes first, use `Task.WhenEach` (since .NET 9) with `awa
 
 With ten thousand ids, `Task.WhenAll(ids.Select(QueryAsync))` sends ten thousand queries at once and quickly runs out of database connections. `Parallel.ForEachAsync` sets a limit with `MaxDegreeOfParallelism`, and starts the next item only when one finishes.
 
-When the two sides run at different speeds and work needs to queue up, use the `Channel<T>` from [Chapter 31](../../07-advanced-topics/31-producer-consumer-queues/README.md). To limit just one small section of code, use the `SemaphoreSlim` from [Chapter 32](../../07-advanced-topics/32-locking-in-dotnet/README.md).
+When the two sides run at different speeds and work needs to queue up, use the `Channel<T>` from [Chapter 32](../../07-advanced-topics/32-producer-consumer-queues/README.md). To limit just one small section of code, use the `SemaphoreSlim` from [Chapter 33](../../07-advanced-topics/33-locking-in-dotnet/README.md).
 
 #### `ValueTask<T>`: when the result is often already there
 
@@ -410,7 +410,7 @@ For the C# 7.0 and C# 8 features, see [Chapter 18](../../03-whats-new/18-csharp-
 - **Storing a `ValueTask` and awaiting it twice**: it sometimes happens to work, then gives wrong results or exceptions when the implementation changes. Analyzer rule CA2012 catches some cases.
 - **Leaving `[EnumeratorCancellation]` off the token of an `IAsyncEnumerable<T>` method**: the token passed to `WithCancellation` never arrives. The compiler gives warning CS8425.
 - **Wrapping database queries in `Task.Run` in ASP.NET Core**: requests already run on the thread pool, so this only adds a thread switch. Keep `Task.Run` for heavy computation that mustn't block a UI.
-- **Fire and forget (calling without waiting)**: nobody sees the exceptions, and the work is cut off when the program shuts down. For background work, put it in a queue from [Chapter 31](../../07-advanced-topics/31-producer-consumer-queues/README.md) and let a dedicated consumer run it (write it as a `BackgroundService`; see [Chapter 34](../../07-advanced-topics/34-generic-host/README.md)).
+- **Fire and forget (calling without waiting)**: nobody sees the exceptions, and the work is cut off when the program shuts down. For background work, put it in a queue from [Chapter 32](../../07-advanced-topics/32-producer-consumer-queues/README.md) and let a dedicated consumer run it (write it as a `BackgroundService`; see [Chapter 35](../../07-advanced-topics/35-generic-host/README.md)).
 
 ### Sources and further reading
 

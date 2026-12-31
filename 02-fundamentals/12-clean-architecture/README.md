@@ -49,7 +49,7 @@ Something has to decide which implementation `IOrderRepository` gets. That place
 
 #### Checking the dependency direction
 
-At the end, the example uses reflection (see [Chapter 24](../../07-advanced-topics/24-reflection-and-attributes/README.md)) to list which layers each layer's types use in their fields, properties, constructors, methods and implemented interfaces. The result:
+At the end, the example uses reflection (see [Chapter 25](../../07-advanced-topics/25-reflection-and-attributes/README.md)) to list which layers each layer's types use in their fields, properties, constructors, methods and implemented interfaces. The result:
 
 ```
 Domain         → （無）
@@ -62,7 +62,7 @@ Presentation   → Application
 
 #### When it's worth it
 
-- **Worth it**: long-lived systems with many business rules that keep changing; when you need lots of unit tests for the business rules (see [Chapter 38](../../07-advanced-topics/38-unit-testing/README.md)); when the database or external services may be replaced later.
+- **Worth it**: long-lived systems with many business rules that keep changing; when you need lots of unit tests for the business rules (see [Chapter 39](../../07-advanced-topics/39-unit-testing/README.md)); when the database or external services may be replaced later.
 - **Not worth it**: prototypes, short-lived projects, and CRUD apps that mostly store data and read it back. The extra projects and interfaces cost more than the independence they buy.
 
 Clean Architecture is about **dependency direction**, not folder names, and it doesn't require CQRS or packages such as MediatR. A small program can start as a single project with folders for the layers, and split later when it needs to.

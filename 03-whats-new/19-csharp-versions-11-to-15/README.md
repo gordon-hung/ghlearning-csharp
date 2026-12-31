@@ -23,7 +23,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | Raw string literals | text wrapped in `"""`: no escaping for quotes or new lines | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | List patterns | `[1, ..]` matches an array that "starts with 1" | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
 | `required` members | must be given a value when creating the object, or it won't compile | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
-| Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | [Chapter 25](../../07-advanced-topics/25-interfaces-and-variance/README.md) |
+| Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | [Chapter 26](../../07-advanced-topics/26-interfaces-and-variance/README.md) |
 | UTF-8 string literals | `"C#"u8` gives the UTF-8 bytes directly | |
 | `file` types | visible only in the file that declares them | |
 | Others | new lines inside interpolations, generic attributes, auto-default structs, `ref` fields, extended `nameof` scope | |
@@ -34,7 +34,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | --- | --- | --- |
 | Primary constructors | `class BankAccount(string owner, decimal initialBalance)` | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md), [Chapter 10](../../02-fundamentals/10-solid-principles/README.md), [Chapter 12](../../02-fundamentals/12-clean-architecture/README.md) |
 | Collection expressions | `[1, 2, 3]`, with the spread `..` to join other collections | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
-| Default lambda parameters | `(string who = "朋友") => ...` | [Chapter 23](../../06-csharp-concepts/23-methods/README.md) |
+| Default lambda parameters | `(string who = "朋友") => ...` | [Chapter 23](../../06-csharp-concepts/23-methods/README.md), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) |
 | Aliases for any type | `using Point = (int X, int Y);` | |
 | Others | inline arrays, `ref readonly` parameters, the experimental attribute, interceptors (experimental preview) | |
 
@@ -43,10 +43,10 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | `params` collections | `params` works with `List<int>`, `Span<T>` and more, not just arrays | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
-| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Chapter 32](../../07-advanced-topics/32-locking-in-dotnet/README.md) |
+| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Chapter 33](../../07-advanced-topics/33-locking-in-dotnet/README.md) |
 | The `\e` escape | stands for the ESC character (U+001B) | |
 | `^` in object initializers | `Slots = { [^1] = 1 }` counts from the end | |
-| Others | partial properties and indexers, `ref struct` types can implement interfaces, overload resolution priority | [Chapter 29](../../07-advanced-topics/29-span-and-stackalloc/README.md) (`ref struct`) |
+| Others | partial properties and indexers, `ref struct` types can implement interfaces, overload resolution priority | [Chapter 30](../../07-advanced-topics/30-span-and-stackalloc/README.md) (`ref struct`) |
 
 #### C# 14 (November 2025, .NET 10)
 
@@ -56,10 +56,10 @@ C# 14 is the default language version for .NET 10; the example projects in these
 | --- | --- | --- |
 | Extension members | `extension` blocks add properties and static members to existing types, not just methods | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md) |
 | The `field` keyword | inside a property accessor, `field` stands for the compiler-generated backing field | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md) |
-| Null-conditional assignment | `profile?.Nickname = "小明";` skips the whole statement when the left side is null | [Chapter 3](../../01-get-started/03-input-output/README.md) |
+| Null-conditional assignment | `profile?.Nickname = "小明";` skips the whole statement when the left side is null | [Chapter 3](../../01-get-started/03-input-output/README.md), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) (subscribing to events) |
 | `nameof` with unbound generics | `nameof(List<>)` gives `"List"` | |
 | Modifiers on simple lambda parameters | `(text, out result) => ...` adds `out` without writing the types | |
-| Others | more implicit `Span<T>` conversions, partial constructors and events, user-defined compound assignment operators | [Chapter 29](../../07-advanced-topics/29-span-and-stackalloc/README.md) (`Span<T>`) |
+| Others | more implicit `Span<T>` conversions, partial constructors and events, user-defined compound assignment operators | [Chapter 30](../../07-advanced-topics/30-span-and-stackalloc/README.md) (`Span<T>`), [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) (partial events) |
 
 How extension members are written: inside a static class, write an `extension(receiver)` block, and its members behave as if they belonged to the receiver type. With only a type and no parameter name, the block holds static extension members:
 

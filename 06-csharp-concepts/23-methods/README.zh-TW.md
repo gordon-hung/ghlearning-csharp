@@ -98,4 +98,4 @@ dotnet run
 
 ---
 
-[← 上一章](../../05-asynchronous-programming/22-advanced-async/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../07-advanced-topics/24-reflection-and-attributes/README.zh-TW.md)
+[← 上一章](../../05-asynchronous-programming/22-advanced-async/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../24-delegates-and-events/README.zh-TW.md)

@@ -19,7 +19,7 @@ A Dictionary finds data by "name", and LINQ filters, sorts and summarizes a whol
 
 **LINQ analogy:** telling an assistant "pick out the passing scores and sort them from highest to lowest". You only say what you want; you don't write a loop to check each one yourself.
 
-**Lambda `s => s >= 60`:** read it as "for each s, ask whether it is at least 60". The left of the arrow is "what each element is called"; the right is "what to do with it".
+**Lambda `s => s >= 60`:** read it as "for each s, ask whether it is at least 60". The left of the arrow is "what each element is called"; the right is "what to do with it". [Chapter 24](../../06-csharp-concepts/24-delegates-and-events/README.md) covers the types behind lambdas (`Func`, `Action`) and the traps of capturing outside variables.
 
 | LINQ method | What it does | Example |
 | --- | --- | --- |
@@ -145,11 +145,11 @@ Methods such as `Where` and `Select` are themselves "extension methods". C# 14 a
 - **Looking up a missing key**: `stock["西瓜"]` throws `KeyNotFoundException`. When unsure whether a key exists, use `TryGetValue` or check `ContainsKey` first.
 - **Calling `Add` twice with the same key**: `stock.Add("蘋果", 1)` fails when the key already exists; `stock["蘋果"] = 1` overwrites instead.
 - **Forgetting that a LINQ result is not a List**: `Console.WriteLine(passed)` prints a type name. Use `string.Join` or `.ToList()`.
-- **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Chapter 30: Dictionary vs ConcurrentDictionary](../../07-advanced-topics/30-dictionary-vs-concurrent-dictionary/README.md).
+- **Sharing a Dictionary between threads**: a `Dictionary` is only safe for concurrent reads. When several threads write to it, see [Chapter 31: Dictionary vs ConcurrentDictionary](../../07-advanced-topics/31-dictionary-vs-concurrent-dictionary/README.md).
 - **Note:** the five kinds in the table above plus `GroupBy` are enough to start with.
 - **Thinking a query is done once it's written**: a deferred query runs again every time you walk through it, so its result changes when the source changes. When you need a fixed result, or use the same query many times, call `ToList()` first.
 - **Expecting `join` to keep everything**: `join` keeps only the items that match on both sides (an inner join). 阿傑 in the example has no member record, so he doesn't appear in the result.
-- **Assuming LINQ against a database works like LINQ against a `List`**: when querying a database (with EF Core, for example), the lambda becomes an expression tree that is then translated into SQL, and not every method can be translated. See [Chapter 26: Expression trees](../../07-advanced-topics/26-expression-trees/README.md) and [Chapter 35](../../07-advanced-topics/35-ef-core/README.md).
+- **Assuming LINQ against a database works like LINQ against a `List`**: when querying a database (with EF Core, for example), the lambda becomes an expression tree that is then translated into SQL, and not every method can be translated. See [Chapter 27: Expression trees](../../07-advanced-topics/27-expression-trees/README.md) and [Chapter 36](../../07-advanced-topics/36-ef-core/README.md).
 
 ### Sources and further reading
 

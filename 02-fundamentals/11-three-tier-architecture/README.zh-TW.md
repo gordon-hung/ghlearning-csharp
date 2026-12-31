@@ -33,7 +33,7 @@
 
 #### 依賴方向：由上往下
 
-範例最後用反射（見[第 24 章](../../07-advanced-topics/24-reflection-and-attributes/README.zh-TW.md)）列出每一層用到了哪些層：
+範例最後用反射（見[第 25 章](../../07-advanced-topics/25-reflection-and-attributes/README.zh-TW.md)）列出每一層用到了哪些層：
 
 ```
 Presentation   → BusinessLogic, DataAccess

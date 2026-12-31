@@ -60,7 +60,7 @@ SOLID 是五條物件導向設計原則的字首，目的都一樣：需求改�
 **違反 → 改善：** `OrderServiceBad` 在類別裡直接 `new EmailSender()`，訂單服務就和 Email 綁死了：要改成簡訊得改程式，寫測試時也會真的寄出 Email。改善後 `OrderService` 只依賴 `INotifier` 介面，由建構函式從外面傳入實作：
 
 - 傳入 `EmailNotifier` 就寄 Email，傳入 `SmsNotifier` 就發簡訊，`OrderService` 不用改。
-- 測試時傳入 `FakeNotifier`，它只把訊息記在清單裡，可以檢查「有沒有通知、通知了什麼」，不會真的寄出（單元測試見[第 38 章](../../07-advanced-topics/38-unit-testing/README.zh-TW.md)）。
+- 測試時傳入 `FakeNotifier`，它只把訊息記在清單裡，可以檢查「有沒有通知、通知了什麼」，不會真的寄出（單元測試見[第 39 章](../../07-advanced-topics/39-unit-testing/README.zh-TW.md)）。
 
 「反轉」的意思是：原本高層的 `OrderService` 依賴低層的 `EmailSender`；改善後兩者都依賴中間的 `INotifier`，而且這個介面是照高層的需要定義的，低層反過來配合它。
 
@@ -411,8 +411,8 @@ record 見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-
 - **用 `is` 或型別名稱判斷子類別**：`if (shape is Square)` 這類判斷散在各處，新增子類別就要到處補，違反開放封閉；通常該把行為放回各個類別裡（多型）。
 - **子類別丟出 `NotSupportedException` 或忽略父類別的設定**：違反里氏替換，呼叫端只能靠「記得哪些子類別不能用」來避開。
 - **以為用了 DI 容器就符合依賴反轉**：如果類別在方法裡又 `new` 具體類別，或從容器手動拿服務（`provider.GetService` 寫在商業邏輯裡），依賴還是藏在裡面。依賴應該寫在建構函式參數上，一眼就看得出來。
-- **生命週期搭配錯誤**：`Singleton` 的服務依賴 `Scoped` 的服務，`Scoped` 會被一直留著，變成整個程式共用。原則是長壽的服務不要依賴短命的服務；實際的錯誤與正確寫法見[第 34 章](../../07-advanced-topics/34-generic-host/README.zh-TW.md)。`HttpClient` 是常見的例子，見[第 36 章](../../07-advanced-topics/36-ihttpclientfactory/README.zh-TW.md)。
-- **忘了 `Dispose` 容器**：`ServiceProvider` 會負責釋放它建立、實作了 `IDisposable` 的服務，範例用 `using` 確保結束時釋放（`Dispose` 與 `using` 見[第 16 章](../16-exception-handling/README.zh-TW.md)與[第 27 章](../../07-advanced-topics/27-garbage-collection/README.zh-TW.md)）。
+- **生命週期搭配錯誤**：`Singleton` 的服務依賴 `Scoped` 的服務，`Scoped` 會被一直留著，變成整個程式共用。原則是長壽的服務不要依賴短命的服務；實際的錯誤與正確寫法見[第 35 章](../../07-advanced-topics/35-generic-host/README.zh-TW.md)。`HttpClient` 是常見的例子，見[第 37 章](../../07-advanced-topics/37-ihttpclientfactory/README.zh-TW.md)。
+- **忘了 `Dispose` 容器**：`ServiceProvider` 會負責釋放它建立、實作了 `IDisposable` 的服務，範例用 `using` 確保結束時釋放（`Dispose` 與 `using` 見[第 16 章](../16-exception-handling/README.zh-TW.md)與[第 28 章](../../07-advanced-topics/28-garbage-collection/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 

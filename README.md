@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-## C# Learning Notes: 40 Chapters from Zero to Advanced
+## C# Learning Notes: 41 Chapters from Zero to Advanced
 
-Forty chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ and async, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, garbage collection, performance, native interop, the Generic Host, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Forty-one chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ, async, delegates and events, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, garbage collection, performance, native interop, the Generic Host, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
-Chapters are numbered consecutively across the repository (1–40), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
+Chapters are numbered consecutively across the repository (1–41), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
 
 ### Get started (`01-get-started/`)
 
@@ -66,50 +66,51 @@ Chapters 11–15 (three-tier architecture, Clean Architecture, DDD, Vertical Sli
 | # | Topic |
 | --- | --- |
 | 23 | [Methods](06-csharp-concepts/23-methods/README.md) |
+| 24 | [Delegates and events: `Func`/`Action`, lambdas, closures and unsubscribing](06-csharp-concepts/24-delegates-and-events/README.md) |
 
 ### Advanced topics (`07-advanced-topics/`)
 
-Chapter 27 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 30–33 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 34 (the Generic Host, configuration, logging and background services) comes from [.NET Generic Host](https://learn.microsoft.com/dotnet/core/extensions/generic-host) and related pages in the .NET fundamentals documentation, also outside the C# table of contents; it comes before `IHttpClientFactory` because the factory is registered in the same container. Chapter 35 (data access with EF Core) comes from the [Entity Framework Core documentation](https://learn.microsoft.com/ef/core/), also outside the C# table of contents; it follows the Generic Host because the lifetime of a `DbContext` builds on dependency injection scopes. Chapter 36 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 37 (observability and diagnostics) comes from the [diagnostics](https://learn.microsoft.com/dotnet/core/diagnostics/) section of the .NET fundamentals documentation, also outside the C# table of contents; it follows `IHttpClientFactory` because traces travel with HTTP requests to the next service. Chapter 38 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents. Chapter 39 (integration testing) comes from [Integration tests](https://learn.microsoft.com/aspnet/core/test/integration-tests) in the ASP.NET Core documentation and [Testing](https://learn.microsoft.com/ef/core/testing/) in the EF Core documentation, and follows unit testing. The test projects for both are under `tests/`.
+Chapter 28 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 31–34 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 35 (the Generic Host, configuration, logging and background services) comes from [.NET Generic Host](https://learn.microsoft.com/dotnet/core/extensions/generic-host) and related pages in the .NET fundamentals documentation, also outside the C# table of contents; it comes before `IHttpClientFactory` because the factory is registered in the same container. Chapter 36 (data access with EF Core) comes from the [Entity Framework Core documentation](https://learn.microsoft.com/ef/core/), also outside the C# table of contents; it follows the Generic Host because the lifetime of a `DbContext` builds on dependency injection scopes. Chapter 37 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 38 (observability and diagnostics) comes from the [diagnostics](https://learn.microsoft.com/dotnet/core/diagnostics/) section of the .NET fundamentals documentation, also outside the C# table of contents; it follows `IHttpClientFactory` because traces travel with HTTP requests to the next service. Chapter 39 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents. Chapter 40 (integration testing) comes from [Integration tests](https://learn.microsoft.com/aspnet/core/test/integration-tests) in the ASP.NET Core documentation and [Testing](https://learn.microsoft.com/ef/core/testing/) in the EF Core documentation, and follows unit testing. The test projects for both are under `tests/`.
 
 | # | Topic |
 | --- | --- |
-| 24 | [Reflection and attributes](07-advanced-topics/24-reflection-and-attributes/README.md) |
-| 25 | [Interface implementation, default interface methods, covariance and contravariance](07-advanced-topics/25-interfaces-and-variance/README.md) |
-| 26 | [Expression trees](07-advanced-topics/26-expression-trees/README.md) |
-| 27 | [Garbage collection: the managed heap, generations, LOH/POH, the dispose pattern and observation tools](07-advanced-topics/27-garbage-collection/README.md) |
-| 28 | [Native interop: P/Invoke, `LibraryImport` and `unsafe` code](07-advanced-topics/28-native-interop/README.md) |
-| 29 | [`Span<T>`, `ref struct` and `stackalloc` (with `ArrayPool<T>`)](07-advanced-topics/29-span-and-stackalloc/README.md) |
-| 30 | [Dictionary vs ConcurrentDictionary](07-advanced-topics/30-dictionary-vs-concurrent-dictionary/README.md) |
-| 31 | [Producer/consumer queues: `Channel<T>`, `ConcurrentQueue<T>`, `BlockingCollection<T>` and TPL Dataflow](07-advanced-topics/31-producer-consumer-queues/README.md) |
-| 32 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](07-advanced-topics/32-locking-in-dotnet/README.md) |
-| 33 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](07-advanced-topics/33-lazy-and-thread-local/README.md) |
-| 34 | [The Generic Host: dependency injection, configuration (`IOptions`), logging and background services](07-advanced-topics/34-generic-host/README.md) |
-| 35 | [Data access with EF Core: tracking, N+1, transactions and concurrency conflicts](07-advanced-topics/35-ef-core/README.md) |
-| 36 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/36-ihttpclientfactory/README.md) |
-| 37 | [Observability and diagnostics: OpenTelemetry, `dotnet-counters`, `dotnet-trace` and dumps](07-advanced-topics/37-observability/README.md) |
-| 38 | [Unit testing: MSTest, xUnit, `TimeProvider` and test quality](07-advanced-topics/38-unit-testing/README.md) |
-| 39 | [Integration testing: `WebApplicationFactory` and Testcontainers](07-advanced-topics/39-integration-testing/README.md) |
+| 25 | [Reflection and attributes](07-advanced-topics/25-reflection-and-attributes/README.md) |
+| 26 | [Interface implementation, default interface methods, covariance and contravariance](07-advanced-topics/26-interfaces-and-variance/README.md) |
+| 27 | [Expression trees](07-advanced-topics/27-expression-trees/README.md) |
+| 28 | [Garbage collection: the managed heap, generations, LOH/POH, the dispose pattern and observation tools](07-advanced-topics/28-garbage-collection/README.md) |
+| 29 | [Native interop: P/Invoke, `LibraryImport` and `unsafe` code](07-advanced-topics/29-native-interop/README.md) |
+| 30 | [`Span<T>`, `ref struct` and `stackalloc` (with `ArrayPool<T>`)](07-advanced-topics/30-span-and-stackalloc/README.md) |
+| 31 | [Dictionary vs ConcurrentDictionary](07-advanced-topics/31-dictionary-vs-concurrent-dictionary/README.md) |
+| 32 | [Producer/consumer queues: `Channel<T>`, `ConcurrentQueue<T>`, `BlockingCollection<T>` and TPL Dataflow](07-advanced-topics/32-producer-consumer-queues/README.md) |
+| 33 | [Locking in .NET — lock vs System.Threading.Lock vs SemaphoreSlim](07-advanced-topics/33-locking-in-dotnet/README.md) |
+| 34 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>` (with `[ThreadStatic]` and `AsyncLocal<T>`)](07-advanced-topics/34-lazy-and-thread-local/README.md) |
+| 35 | [The Generic Host: dependency injection, configuration (`IOptions`), logging and background services](07-advanced-topics/35-generic-host/README.md) |
+| 36 | [Data access with EF Core: tracking, N+1, transactions and concurrency conflicts](07-advanced-topics/36-ef-core/README.md) |
+| 37 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/37-ihttpclientfactory/README.md) |
+| 38 | [Observability and diagnostics: OpenTelemetry, `dotnet-counters`, `dotnet-trace` and dumps](07-advanced-topics/38-observability/README.md) |
+| 39 | [Unit testing: MSTest, xUnit, `TimeProvider` and test quality](07-advanced-topics/39-unit-testing/README.md) |
+| 40 | [Integration testing: `WebApplicationFactory` and Testcontainers](07-advanced-topics/40-integration-testing/README.md) |
 
 ### Roslyn SDK (`08-roslyn-sdk/`)
 
 | # | Topic |
 | --- | --- |
-| 40 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/40-roslyn-sdk/README.md) |
+| 41 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/41-roslyn-sdk/README.md) |
 
 ### Benchmarks
 
-The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 25, 28, 34, 35, 36, 37, 38, 39 and 40 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
+The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 26, 29, 35, 36, 37, 38, 39, 40 and 41 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
-| 24 | [Reflection and attributes](benchmarks/24-reflection-benchmarks/README.md) | [property reads](benchmarks/24-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/24-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
-| 26 | [Expression trees](benchmarks/26-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/26-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
-| 27 | [Garbage collection](benchmarks/27-gc-benchmarks/README.md) | [object allocation](benchmarks/27-gc-benchmarks/results/ObjectAllocationBenchmarks-report-github.md), [arrays and the LOH](benchmarks/27-gc-benchmarks/results/ArrayAllocationBenchmarks-report-github.md), [workstation vs server GC](benchmarks/27-gc-benchmarks/results/GcFlavorBenchmarks-report-github.md) |
-| 29 | [Span<T> and temporary buffers](benchmarks/29-span-benchmarks/README.md) | [string-splitting sum](benchmarks/29-span-benchmarks/results/CsvSumBenchmarks-report-github.md), [temporary buffers](benchmarks/29-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
-| 30 | [Dictionary vs ConcurrentDictionary](benchmarks/30-dictionary-benchmarks/README.md) | [single thread](benchmarks/30-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/30-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
-| 31 | [Producer/consumer queues](benchmarks/31-producer-consumer-benchmarks/README.md) | [unbounded](benchmarks/31-producer-consumer-benchmarks/results/UnboundedQueueBenchmarks-report-github.md), [bounded](benchmarks/31-producer-consumer-benchmarks/results/BoundedQueueBenchmarks-report-github.md) |
-| 32 | [lock vs Lock vs SemaphoreSlim](benchmarks/32-locking-benchmarks/README.md) | [uncontended](benchmarks/32-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/32-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
-| 33 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/33-lazy-benchmarks/README.md) | [read after initialization](benchmarks/33-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/33-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
+| 25 | [Reflection and attributes](benchmarks/25-reflection-benchmarks/README.md) | [property reads](benchmarks/25-reflection-benchmarks/results/PropertyReadBenchmarks-report-github.md), [attribute lookups](benchmarks/25-reflection-benchmarks/results/AttributeLookupBenchmarks-report-github.md) |
+| 27 | [Expression trees](benchmarks/27-expression-tree-benchmarks/README.md) | [running and compiling](benchmarks/27-expression-tree-benchmarks/results/ExpressionInvokeBenchmarks-report-github.md) |
+| 28 | [Garbage collection](benchmarks/28-gc-benchmarks/README.md) | [object allocation](benchmarks/28-gc-benchmarks/results/ObjectAllocationBenchmarks-report-github.md), [arrays and the LOH](benchmarks/28-gc-benchmarks/results/ArrayAllocationBenchmarks-report-github.md), [workstation vs server GC](benchmarks/28-gc-benchmarks/results/GcFlavorBenchmarks-report-github.md) |
+| 30 | [Span<T> and temporary buffers](benchmarks/30-span-benchmarks/README.md) | [string-splitting sum](benchmarks/30-span-benchmarks/results/CsvSumBenchmarks-report-github.md), [temporary buffers](benchmarks/30-span-benchmarks/results/TempBufferBenchmarks-report-github.md) |
+| 31 | [Dictionary vs ConcurrentDictionary](benchmarks/31-dictionary-benchmarks/README.md) | [single thread](benchmarks/31-dictionary-benchmarks/results/SingleThreadBenchmarks-report-github.md), [concurrent writes](benchmarks/31-dictionary-benchmarks/results/ConcurrentWriteBenchmarks-report-github.md) |
+| 32 | [Producer/consumer queues](benchmarks/32-producer-consumer-benchmarks/README.md) | [unbounded](benchmarks/32-producer-consumer-benchmarks/results/UnboundedQueueBenchmarks-report-github.md), [bounded](benchmarks/32-producer-consumer-benchmarks/results/BoundedQueueBenchmarks-report-github.md) |
+| 33 | [lock vs Lock vs SemaphoreSlim](benchmarks/33-locking-benchmarks/README.md) | [uncontended](benchmarks/33-locking-benchmarks/results/UncontendedBenchmarks-report-github.md), [contended](benchmarks/33-locking-benchmarks/results/ContendedBenchmarks-report-github.md) |
+| 34 | [`Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](benchmarks/34-lazy-benchmarks/README.md) | [read after initialization](benchmarks/34-lazy-benchmarks/results/ReadAfterInitBenchmarks-report-github.md), [first access](benchmarks/34-lazy-benchmarks/results/FirstAccessBenchmarks-report-github.md) |
 
 ## Suggested reading order
 
@@ -119,16 +120,16 @@ Chapter numbers follow the sections of the official table of contents, not a beg
 2. **Procedural basics (Chapters 2–5, 23, 6)**: variables, conditions, loops, methods and collections are the foundation shared by every language. Chapter 23, Methods, sits under "C# concepts" in the official table of contents, but it's best read right after loops. Jumping into OOP too early makes it hard to follow "what's running inside the object".
 3. **OOP in three steps, then design principles (Chapters 7–10)**: classes and objects → encapsulation → inheritance and interfaces, one idea at a time, building on the same "pet" and "bank account" examples. Chapter 10 then uses the SOLID principles to show how to split classes and interfaces so that code stays easy to change.
 4. **Application architecture (Chapters 11–15)**: SOLID scaled up to a whole program: first the original three-tier architecture and its problems, then how Clean Architecture points dependencies inward, DDD puts the rules on the objects, Vertical Slice organizes by feature, and the last chapter compares them and suggests how to choose. They make more sense once you've written a few larger programs and started to feel that "one change touches many places".
-5. **Advanced collections, exceptions and async (Chapters 20, 16, 21, 22)**: all three only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work. Chapter 22, Advanced async, can wait until you're used to the techniques in Chapter 21, but read it before you start on back-end code and the advanced topics.
-6. **How C# evolved (Chapters 17–19)**: what each C# version added, from 1.0 to 15, and which version the syntax in the other chapters comes from. Chapters 1–16 and 20–23 each have a "C# version notes" section that links here.
-7. **Advanced topics and the Roslyn SDK (Chapters 24–40)**: topics that build on the fundamentals, such as reflection, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, the Generic Host, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. Read them once the basics are comfortable.
+5. **Advanced collections, delegates and events, exceptions and async (Chapters 20, 24, 16, 21, 22)**: these only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work. Chapter 24, Delegates and events, also sits under "C# concepts" in the official table of contents; read it after Chapter 20, once you've used a few lambdas. Chapter 22, Advanced async, can wait until you're used to the techniques in Chapter 21, but read it before you start on back-end code and the advanced topics.
+6. **How C# evolved (Chapters 17–19)**: what each C# version added, from 1.0 to 15, and which version the syntax in the other chapters comes from. Chapters 1–16 and 20–24 each have a "C# version notes" section that links here.
+7. **Advanced topics and the Roslyn SDK (Chapters 25–41)**: topics that build on the fundamentals, such as reflection, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, the Generic Host, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. Read them once the basics are comfortable.
 
 ## How each chapter is organized
 
 - **At a glance**: the concepts covered, in one short list.
 - **Concepts**: one idea at a time, an everyday analogy first, then code.
 - **Example code**: the `Program.cs` in the chapter folder, ready to run.
-- **C# version notes** (Chapters 1–16 and 20–23): which C# version the syntax in the chapter comes from, with links to Chapters 17–19.
+- **C# version notes** (Chapters 1–16 and 20–24): which C# version the syntax in the chapter comes from, with links to Chapters 17–19.
 - **Common mistakes**: where beginners get stuck most often, and how to get unstuck.
 - **Sources and further reading**: the official documentation (Microsoft Learn, the .NET Blog, dotnet on GitHub) each chapter is based on; every link was opened and checked.
 
@@ -171,28 +172,28 @@ Or name the project from the root:
 dotnet run --project 01-get-started/05-loops
 ```
 
-Examples in the other sections run the same way, for example `dotnet run --project 07-advanced-topics/30-dictionary-vs-concurrent-dictionary`.
+Examples in the other sections run the same way, for example `dotnet run --project 07-advanced-topics/31-dictionary-vs-concurrent-dictionary`.
 
 Benchmarks live under `benchmarks/` and must run in the Release configuration (a full run takes several minutes):
 
 ```
-dotnet run -c Release --project benchmarks/30-dictionary-benchmarks
+dotnet run -c Release --project benchmarks/31-dictionary-benchmarks
 ```
 
-Run the unit tests for Chapter 38:
+Run the unit tests for Chapter 39:
 
 ```
-dotnet test tests/38-unit-testing-tests
-dotnet test tests/38-unit-testing-xunit-tests
+dotnet test tests/39-unit-testing-tests
+dotnet test tests/39-unit-testing-xunit-tests
 ```
 
-Run the integration tests for Chapter 39 (half of them need Docker and are skipped without it):
+Run the integration tests for Chapter 40 (half of them need Docker and are skipped without it):
 
 ```
-dotnet test tests/39-integration-testing-tests
+dotnet test tests/40-integration-testing-tests
 ```
 
-Build all 51 projects at once: the examples for the 40 chapters, the 8 benchmark projects and the 3 test projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 52 projects at once: the examples for the 41 chapters, the 8 benchmark projects and the 3 test projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -223,23 +224,23 @@ ghlearning-csharp/
 ├── 03-whats-new/              What's new: Chapters 17–19
 ├── 04-linq/                   LINQ: Chapter 20
 ├── 05-asynchronous-programming/  Asynchronous programming: Chapters 21–22
-├── 06-csharp-concepts/        C# concepts: Chapter 23
-├── 07-advanced-topics/        Advanced topics: Chapters 24–39
-├── 08-roslyn-sdk/             Roslyn SDK: Chapter 40
-├── tests/                     test projects for Chapters 38 and 39
-│   ├── 38-unit-testing-tests/        MSTest version
-│   ├── 38-unit-testing-xunit-tests/  xUnit version
-│   └── 39-integration-testing-tests/ integration tests (MSTest, Testcontainers)
+├── 06-csharp-concepts/        C# concepts: Chapters 23–24
+├── 07-advanced-topics/        Advanced topics: Chapters 25–40
+├── 08-roslyn-sdk/             Roslyn SDK: Chapter 41
+├── tests/                     test projects for Chapters 39 and 40
+│   ├── 39-unit-testing-tests/        MSTest version
+│   ├── 39-unit-testing-xunit-tests/  xUnit version
+│   └── 40-integration-testing-tests/ integration tests (MSTest, Testcontainers)
 └── benchmarks/
-    ├── 24-reflection-benchmarks/   BenchmarkDotNet project for Chapter 24 (same number as the chapter)
+    ├── 25-reflection-benchmarks/   BenchmarkDotNet project for Chapter 25 (same number as the chapter)
     │   └── results/                BenchmarkDotNet reports (Markdown)
-    ├── 26-expression-tree-benchmarks/
-    ├── 27-gc-benchmarks/
-    ├── 29-span-benchmarks/
-    ├── 30-dictionary-benchmarks/
-    ├── 31-producer-consumer-benchmarks/
-    ├── 32-locking-benchmarks/
-    └── 33-lazy-benchmarks/
+    ├── 27-expression-tree-benchmarks/
+    ├── 28-gc-benchmarks/
+    ├── 30-span-benchmarks/
+    ├── 31-dictionary-benchmarks/
+    ├── 32-producer-consumer-benchmarks/
+    ├── 33-locking-benchmarks/
+    └── 34-lazy-benchmarks/
 ```
 
 ## Sources

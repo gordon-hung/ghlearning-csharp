@@ -100,4 +100,4 @@ Comments, prompts and output in the example code are in Traditional Chinese.
 
 ---
 
-[← Previous](../../05-asynchronous-programming/22-advanced-async/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../07-advanced-topics/24-reflection-and-attributes/README.md)
+[← Previous](../../05-asynchronous-programming/22-advanced-async/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../24-delegates-and-events/README.md)
