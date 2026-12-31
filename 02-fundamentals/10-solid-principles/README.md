@@ -60,7 +60,7 @@ Another common violation: a subclass overrides a base-class method with `throw n
 **Violation → improvement:** `OrderServiceBad` does `new EmailSender()` inside the class, so the order service is welded to email: switching to text messages means changing the code, and a test would really send an email. The improved `OrderService` depends only on an `INotifier` interface, and the implementation is passed in through the constructor:
 
 - Pass an `EmailNotifier` and it sends email; pass an `SmsNotifier` and it sends a text message. `OrderService` doesn't change.
-- In a test, pass a `FakeNotifier`, which just records the messages in a list, so you can check whether a notification was sent and what it said, without sending anything (for unit testing, see [Chapter 34](../../07-advanced-topics/34-unit-testing/README.md)).
+- In a test, pass a `FakeNotifier`, which just records the messages in a list, so you can check whether a notification was sent and what it said, without sending anything (for unit testing, see [Chapter 35](../../07-advanced-topics/35-unit-testing/README.md)).
 
 "Inversion" means this: originally the high-level `OrderService` depended on the low-level `EmailSender`. Now both depend on `INotifier` in between, and that interface is defined by what the high-level code needs, with the low-level code adapting to it.
 
@@ -413,8 +413,8 @@ For records see [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/READM
 - **Checking for subclasses with `is` or type names**: checks like `if (shape is Square)` scattered around the code have to be updated everywhere when a subclass is added, which breaks open/closed. Usually the behavior belongs back in each class (polymorphism).
 - **A subclass that throws `NotSupportedException` or ignores the base class's settings**: this breaks Liskov substitution, and callers can only avoid it by remembering which subclasses not to use.
 - **Thinking that using a DI container means you follow dependency inversion**: if a class still `new`s concrete classes inside its methods, or pulls services from the container by hand (`provider.GetService` inside business logic), the dependencies are still hidden. Dependencies should be constructor parameters, visible at a glance.
-- **Mismatched lifetimes**: if a `Singleton` service depends on a `Scoped` service, the scoped one is held forever and ends up shared by the whole program. The rule: a long-lived service shouldn't depend on a short-lived one. `HttpClient` is a common example; see [Chapter 33](../../07-advanced-topics/33-ihttpclientfactory/README.md).
-- **Forgetting to dispose the container**: `ServiceProvider` disposes the services it created that implement `IDisposable`. The example uses `using` so they're released at the end (for `Dispose` and `using`, see [Chapter 16](../16-exception-handling/README.md) and [Chapter 26](../../07-advanced-topics/26-garbage-collection/README.md)).
+- **Mismatched lifetimes**: if a `Singleton` service depends on a `Scoped` service, the scoped one is held forever and ends up shared by the whole program. The rule: a long-lived service shouldn't depend on a short-lived one. `HttpClient` is a common example; see [Chapter 34](../../07-advanced-topics/34-ihttpclientfactory/README.md).
+- **Forgetting to dispose the container**: `ServiceProvider` disposes the services it created that implement `IDisposable`. The example uses `using` so they're released at the end (for `Dispose` and `using`, see [Chapter 16](../16-exception-handling/README.md) and [Chapter 27](../../07-advanced-topics/27-garbage-collection/README.md)).
 
 ### Sources and further reading
 

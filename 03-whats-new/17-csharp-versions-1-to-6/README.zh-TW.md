@@ -20,7 +20,7 @@ C# 從 2002 年的 1.0 版一路長成今天的樣子。這一章看前六個主
 
 #### C# 1.0（2002 年 1 月，Visual Studio .NET）
 
-目標是「簡單、現代、通用的物件導向語言」，當時看起來很像 Java。主要功能：類別、結構、介面、事件、屬性、委派、運算子與運算式、陳述式、屬性標記（attribute，見[第 23 章](../../07-advanced-topics/23-reflection-and-attributes/README.zh-TW.md)）。這時還沒有泛型、LINQ，也沒有內建的非同步寫法。
+目標是「簡單、現代、通用的物件導向語言」，當時看起來很像 Java。主要功能：類別、結構、介面、事件、屬性、委派、運算子與運算式、陳述式、屬性標記（attribute，見[第 24 章](../../07-advanced-topics/24-reflection-and-attributes/README.zh-TW.md)）。這時還沒有泛型、LINQ，也沒有內建的非同步寫法。
 
 - **結構 `struct`**：和類別很像，但是「值」，適合小而輕的資料，例如座標點。值型別和參考型別的差別見 [第 7 章](../../02-fundamentals/07-classes-and-objects/README.zh-TW.md)。
 - **列舉 `enum`、抽象類別 `abstract`、`sealed`**：也都是第一版就有，見 [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)（列舉）和 [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)（抽象類別與 `sealed`）。
@@ -39,7 +39,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | 匿名方法 | `delegate (int x) { return x * 2; }`，Lambda 的前身 | |
 | 部分型別 | `partial` 讓一個類別分散在多個檔案 | |
 | `get`／`set` 不同存取權限 | 例如 `{ get; private set; }` 的基礎 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
-| 其他 | 靜態類別、方法群組轉換、共變與反變 | [第 24 章](../../07-advanced-topics/24-interfaces-and-variance/README.zh-TW.md) |
+| 其他 | 靜態類別、方法群組轉換、共變與反變 | [第 25 章](../../07-advanced-topics/25-interfaces-and-variance/README.zh-TW.md) |
 
 泛型是這一版的重點。以前的集合（例如 `ArrayList`）什麼都能放，取出來要自己轉型，放錯型別要到執行時才會出錯。
 
@@ -56,7 +56,7 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 | Lambda 運算式 | `s => s >= 60` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
 | 擴充方法 | 替現有型別「加」方法，例如 `"hello".Shout()` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
 | 查詢運算式 | `from s in scores where s >= 60 select s` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
-| 其他 | 運算式樹（表達式樹）、部分方法 | [第 25 章](../../07-advanced-topics/25-expression-trees/README.zh-TW.md) |
+| 其他 | 運算式樹（表達式樹）、部分方法 | [第 26 章](../../07-advanced-topics/26-expression-trees/README.zh-TW.md) |
 
 有了 LINQ，算平均不必再寫 `for` 迴圈，`list.Average()` 一行就好。
 
@@ -64,9 +64,9 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| 具名引數與選擇性參數 | 參數可以有預設值，呼叫時可以寫出參數名稱 | [第 22 章](../../06-csharp-concepts/22-methods/README.zh-TW.md) |
+| 具名引數與選擇性參數 | 參數可以有預設值，呼叫時可以寫出參數名稱 | [第 23 章](../../06-csharp-concepts/23-methods/README.zh-TW.md) |
 | `dynamic` | 型別到執行時才決定 | |
-| 其他 | 泛型共變與反變、內嵌 Interop 型別 | [第 24 章](../../07-advanced-topics/24-interfaces-and-variance/README.zh-TW.md) |
+| 其他 | 泛型共變與反變、內嵌 Interop 型別 | [第 25 章](../../07-advanced-topics/25-interfaces-and-variance/README.zh-TW.md) |
 
 `dynamic` 讓 C# 能寫出類似 JavaScript 的寫法：`dynamic x = "a string";` 之後還能改放數字。它很有彈性，但打錯字要到執行時才會發現，一般程式碼很少用。
 
@@ -81,16 +81,16 @@ C# 1.2（2003 年 4 月）只有小幅改進：`foreach` 結束時，如果列�
 
 #### C# 6.0（2015 年 7 月，Visual Studio 2015）
 
-這一版加了很多小功能，共同方向是「少寫樣板程式碼」。同一年，C# 編譯器 Roslyn 也開源，而且改用 C# 自己寫成。Roslyn 把編譯的每個步驟開放成 API，分析器和原始碼產生器都建立在它上面，見[第 35 章](../../08-roslyn-sdk/35-roslyn-sdk/README.zh-TW.md)。
+這一版加了很多小功能，共同方向是「少寫樣板程式碼」。同一年，C# 編譯器 Roslyn 也開源，而且改用 C# 自己寫成。Roslyn 把編譯的每個步驟開放成 API，分析器和原始碼產生器都建立在它上面，見[第 36 章](../../08-roslyn-sdk/36-roslyn-sdk/README.zh-TW.md)。
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | 字串插值 | `$"姓名：{name}"` | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | `nameof` | `nameof(age)` 得到 `"age"` | [第 16 章](../../02-fundamentals/16-exception-handling/README.zh-TW.md) |
 | Null 條件運算子 `?.` | 遇到 null 直接得到 null，不會當掉 | [第 3 章](../../01-get-started/03-input-output/README.zh-TW.md) |
-| 運算式主體成員 | `public string Label => ...;` | [第 22 章](../../06-csharp-concepts/22-methods/README.zh-TW.md) |
+| 運算式主體成員 | `public string Label => ...;` | [第 23 章](../../06-csharp-concepts/23-methods/README.zh-TW.md) |
 | 自動屬性初始設定式、唯讀自動屬性 | `public string Title { get; set; } = "（未命名）";` | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md) |
-| 例外篩選 | `catch (...) when (條件)` | [第 16 章](../../02-fundamentals/16-exception-handling/README.zh-TW.md) |
+| 例外篩選 | `catch (...) when (條件)` | [第 16 章](../../02-fundamentals/16-exception-handling/README.zh-TW.md)、[第 22 章](../../05-asynchronous-programming/22-advanced-async/README.zh-TW.md) |
 | 索引初始設定式 | `new Dictionary<string, int> { ["蘋果"] = 10 }` | [第 20 章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) |
 | 靜態匯入 | `using static System.Math;` 後直接寫 `Sqrt(16)` | |
 | 其他 | `catch`／`finally` 裡可以 `await` | [第 21 章](../../05-asynchronous-programming/21-async-await/README.zh-TW.md) |

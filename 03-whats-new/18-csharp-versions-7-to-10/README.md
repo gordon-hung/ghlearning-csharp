@@ -20,13 +20,14 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | `out` variables | `int.TryParse("123", out int parsed)` declares it at the call | [Chapter 20](../../04-linq/20-dictionary-and-linq/README.md), [Chapter 16](../../02-fundamentals/16-exception-handling/README.md) |
-| Tuples and deconstruction | `(int min, int max) = MinMax(data);` gets two values back at once | [Chapter 22](../../06-csharp-concepts/22-methods/README.md) |
+| Tuples and deconstruction | `(int min, int max) = MinMax(data);` gets two values back at once | [Chapter 23](../../06-csharp-concepts/23-methods/README.md) |
 | Pattern matching | `value is int number`: check the type and extract the value together; `x is null` checks for null | [Chapter 4](../../01-get-started/04-conditionals/README.md), [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md) |
-| Local functions | methods written inside a method (or the main program) | [Chapter 22](../../06-csharp-concepts/22-methods/README.md) |
+| Local functions | methods written inside a method (or the main program) | [Chapter 23](../../06-csharp-concepts/23-methods/README.md) |
 | More expression-bodied members | constructors and accessors can use `=>` too | |
 | Discards `_` | throw away values you don't need, e.g. `out _` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
 | Binary literals, digit separators | `0b1010_1010`, `1_000_000` | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | Throw expressions | `input ?? throw new ArgumentNullException(...)` | [Chapter 16](../../02-fundamentals/16-exception-handling/README.md) |
+| Generalized async return types | `async` methods can return types other than `Task`, such as `ValueTask<T>` | [Chapter 22](../../05-asynchronous-programming/22-advanced-async/README.md) |
 | Others | `ref` locals, `ref` returns | |
 
 #### C# 7.1, 7.2, 7.3 (August 2017–May 2018)
@@ -35,7 +36,7 @@ From C# 7 on there were point releases (7.1, 7.2, 7.3), and from C# 8 on a new v
 - **7.2**: non-trailing named arguments (`Describe(name: "小明", 20)`), leading underscores in numeric literals (`0x_FF`), `private protected`, `in` parameters, `readonly struct`, `ref struct`.
 - **7.3**: tuples can be compared with `==` and `!=`, plus more improvements that let safe code run as fast as unsafe code.
 
-Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 28](../../07-advanced-topics/28-span-and-stackalloc/README.md).
+Features like `in` and `ref struct` are mainly about performance; at the start, knowing the names is enough. For how to use `Span<T>`, `ref struct` and `stackalloc`, with measurements, see [Chapter 29](../../07-advanced-topics/29-span-and-stackalloc/README.md).
 
 #### C# 8 (September 2019, .NET Core 3.0)
 
@@ -49,9 +50,9 @@ The first major version aimed specifically at .NET Core; some features need newe
 | Indices and ranges | `week[^1]` is the last element, `week[0..5]` the first five | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
 | Null-coalescing assignment `??=` | assign only when null | [Chapter 3](../../01-get-started/03-input-output/README.md) |
 | `using` declarations | `using var sw = ...;` releases automatically at the end of the scope | [Chapter 16](../../02-fundamentals/16-exception-handling/README.md) |
-| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 24](../../07-advanced-topics/24-interfaces-and-variance/README.md) |
-| Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 21](../../05-asynchronous-programming/21-async-await/README.md) |
-| Others | readonly members, static local functions, disposable `ref struct` | [Chapter 28](../../07-advanced-topics/28-span-and-stackalloc/README.md) |
+| Default interface members | interfaces can contain a default implementation | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 25](../../07-advanced-topics/25-interfaces-and-variance/README.md) |
+| Async streams | `IAsyncEnumerable<T>` with `await foreach` | [Chapter 21](../../05-asynchronous-programming/21-async-await/README.md), [Chapter 22](../../05-asynchronous-programming/22-advanced-async/README.md) |
+| Others | readonly members, static local functions, disposable `ref struct` | [Chapter 29](../../07-advanced-topics/29-span-and-stackalloc/README.md) |
 
 #### C# 9 (November 2020, .NET 5)
 
@@ -65,7 +66,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 | Top-level statements | no `namespace`, `class Program` or `static void Main` needed | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | Relational and logical patterns | `>= 15 and < 26`, `is not null` | [Chapter 4](../../01-get-started/04-conditionals/README.md), [Chapter 11](../../02-fundamentals/11-three-tier-architecture/README.md), [Chapter 14](../../02-fundamentals/14-vertical-slice-architecture/README.md) |
 | Target-typed `new` | `Person a = new("小明", 20);` | [Chapter 7](../../02-fundamentals/07-classes-and-objects/README.md), [Chapter 15](../../02-fundamentals/15-architecture-comparison/README.md) |
-| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Chapter 27](../../07-advanced-topics/27-native-interop/README.md) (function pointers) |
+| Others | native-sized integers, function pointers, module initializers, covariant return types, `static` anonymous functions, lambda discard parameters | [Chapter 28](../../07-advanced-topics/28-native-interop/README.md) (function pointers) |
 
 #### C# 10 (November 2021, .NET 6)
 

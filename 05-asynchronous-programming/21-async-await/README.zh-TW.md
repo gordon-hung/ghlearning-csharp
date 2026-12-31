@@ -29,7 +29,7 @@
 
 - **`Task.WhenAny`**：`WhenAll` 是「全部完成才繼續」，`WhenAny` 是「任何一個完成就繼續」，回傳先完成的那個 `Task`。比喻：同時叫兩台計程車，先到的那台上車。注意另一個工作不會因此停下來，會繼續跑完。
 - **取消**：呼叫的人建立 `CancellationTokenSource`（可以設定幾秒後自動取消），把它的 `Token` 傳進非同步方法；方法再把 token 傳給 `Task.Delay` 這類支援取消的 API。時間到了，等待中的 `Task.Delay` 會丟出 `OperationCanceledException`，呼叫的人接住它就知道「被取消了」。比喻：叫外送時說好「半小時沒到就取消訂單」。
-- **例外**：非同步方法裡丟出的例外會存在 `Task` 裡，`await` 時再丟出來，所以照常用 `try`／`catch` 接。用 `WhenAll` 等好幾個工作、而且不只一個失敗時，`await` 只會丟出其中一個；全部的例外都在那個 `Task` 的 `Exception.InnerExceptions` 裡。
+- **例外**：非同步方法裡丟出的例外會存在 `Task` 裡，`await` 時再丟出來，所以照常用 `try`／`catch` 接。用 `WhenAll` 等好幾個工作、而且不只一個失敗時，`await` 只會丟出其中一個；全部的例外都在那個 `Task` 的 `Exception.InnerExceptions` 裡。逾時與取消的分辨、逐一檢查每個工作的結果，見[第 22 章](../22-advanced-async/README.zh-TW.md)。
 
 ### 範例程式
 
@@ -142,21 +142,21 @@ await foreach (int tick in TicksAsync(3))
 }
 ```
 
-完整範例見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)。
+完整範例見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，提早離開與取消的行為見[第 22 章](../22-advanced-async/README.zh-TW.md)。
 
 ### 常見錯誤
 
 - **忘了 `await`**：呼叫 `BoilWaterAsync();` 後沒有等，程式可能在水開之前就結束，而且編譯器只給警告。把黃色警告當成紅色錯誤看待。
-- **想在 `lock` 裡 `await`**：編譯器不允許（CS1996）。有 `await` 的程式碼要一次只讓一個人執行時，改用 `SemaphoreSlim`，見[第 31 章：.NET 的鎖](../../07-advanced-topics/31-locking-in-dotnet/README.zh-TW.md)。
-- **用 `ThreadLocal<T>` 或 `[ThreadStatic]` 跨 `await` 傳資料**：`await` 之後的程式可能在另一條執行緒繼續，讀到的是那條執行緒的值。要讓資料跟著 async 流程走，改用 `AsyncLocal<T>`，見[第 32 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](../../07-advanced-topics/32-lazy-and-thread-local/README.zh-TW.md)。
+- **想在 `lock` 裡 `await`**：編譯器不允許（CS1996）。有 `await` 的程式碼要一次只讓一個人執行時，改用 `SemaphoreSlim`，見[第 32 章：.NET 的鎖](../../07-advanced-topics/32-locking-in-dotnet/README.zh-TW.md)。
+- **用 `ThreadLocal<T>` 或 `[ThreadStatic]` 跨 `await` 傳資料**：`await` 之後的程式可能在另一條執行緒繼續，讀到的是那條執行緒的值。要讓資料跟著 async 流程走，改用 `AsyncLocal<T>`，見[第 33 章：`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`](../../07-advanced-topics/33-lazy-and-thread-local/README.zh-TW.md)。
 - **用 `Thread.Sleep` 取代 `Task.Delay`**：`Thread.Sleep` 會真的卡住整個執行緒，就是「站在爐子前什麼都不做」。
 - **以為 `async` 等於「開新執行緒」**：入門階段不必深究執行緒，先掌握「等待時不佔住程式」這個觀念就夠。
 - **`Stopwatch` 找不到**：要加上第一行 `using System.Diagnostics;`。`using` 是「告訴編譯器去哪個工具區找」。
 - **為什麼要這樣寫？** 後端程式大部分時間都在等網路和資料庫，等的時候去服務別的使用者，同一台伺服器就能接更多人。
 - **寫 `async void` 方法**：呼叫的人沒辦法 `await` 它，也接不到它丟出的例外。`async void` 只用在事件處理常式，其他一律回傳 `Task` 或 `Task<T>`。
-- **用 `.Result` 或 `.Wait()` 等結果**：會卡住執行緒，例外還會被包成 `AggregateException`。用 `await`。
-- **拿到 `CancellationToken` 卻沒有往下傳**：取消只是「請求」，方法要把 token 傳給 `Task.Delay`、`HttpClient` 這類 API，或自己檢查，否則喊停也沒有用。`HttpClient` 該怎麼建立、怎麼設定逾時，見[第 33 章](../../07-advanced-topics/33-ihttpclientfactory/README.zh-TW.md)。
-- **在 `async` 程式裡用會卡住執行緒的佇列**：`BlockingCollection<T>` 的 `Take` 會佔住執行緒等資料。生產者和消費者都是 `async` 時改用 `Channel<T>`，見[第 30 章](../../07-advanced-topics/30-producer-consumer-queues/README.zh-TW.md)。
+- **用 `.Result` 或 `.Wait()` 等結果**：會卡住執行緒，例外還會被包成 `AggregateException`，在 UI 程式裡甚至會死結（原因見[第 22 章](../22-advanced-async/README.zh-TW.md)）。用 `await`。
+- **拿到 `CancellationToken` 卻沒有往下傳**：取消只是「請求」，方法要把 token 傳給 `Task.Delay`、`HttpClient` 這類 API，或自己檢查，否則喊停也沒有用。`HttpClient` 該怎麼建立、怎麼設定逾時，見[第 34 章](../../07-advanced-topics/34-ihttpclientfactory/README.zh-TW.md)。
+- **在 `async` 程式裡用會卡住執行緒的佇列**：`BlockingCollection<T>` 的 `Take` 會佔住執行緒等資料。生產者和消費者都是 `async` 時改用 `Channel<T>`，見[第 31 章](../../07-advanced-topics/31-producer-consumer-queues/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
@@ -185,4 +185,4 @@ dotnet run
 
 ---
 
-[← 上一章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../06-csharp-concepts/22-methods/README.zh-TW.md)
+[← 上一章](../../04-linq/20-dictionary-and-linq/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../22-advanced-async/README.zh-TW.md)
