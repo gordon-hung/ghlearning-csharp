@@ -585,7 +585,7 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 - **測試之間共用 `static` 資料**：單獨跑會過、一起跑會失敗，或換個順序就失敗。
 - **一個測試檢查很多件事**：第一個 `Assert` 失敗，後面就不會執行，也看不出是哪條規則壞了。拆成幾個測試，或用 `[DataRow]`。
 - **測試內部的寫法，而不是結果**：檢查「有沒有呼叫某個私有方法」，重構時行為沒變測試卻壞了。測公開方法的結果。
-- **單元測試連真的資料庫或網路**：變慢，而且對方出問題時測試也會失敗。需要驗證真的連線時，另外寫整合測試。
+- **單元測試連真的資料庫或網路**：變慢，而且對方出問題時測試也會失敗。需要驗證真的連線時，另外寫整合測試（見[第 39 章](../39-integration-testing/README.zh-TW.md)）。
 - **追求 100% 涵蓋率**：為了數字補上沒有檢查結果的測試，只會得到錯誤的安全感。
 
 ### 資料來源與延伸閱讀
@@ -632,4 +632,4 @@ dotnet test tests/38-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
 
 ---
 
-[← 上一章](../37-observability/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/39-roslyn-sdk/README.zh-TW.md)
+[← 上一章](../37-observability/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../39-integration-testing/README.zh-TW.md)

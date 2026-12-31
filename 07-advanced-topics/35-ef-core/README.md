@@ -464,7 +464,7 @@ The `RETURNING 1` in the SQL is how the SQLite provider finds out whether a row 
 - **Building SQL by joining strings**: `FromSqlRaw("... WHERE Name = '" + name + "'")` is open to SQL injection. Use `FromSql($"... WHERE Name = {name}")`, which turns the interpolated parts into parameters.
 - **Assuming `DbUpdateConcurrencyException` always protects you**: without a concurrency token, an entity isn't checked for changed values, and the last one to save overwrites the others.
 - **Opening your own transaction with automatic retries on (such as `EnableRetryOnFailure`)**: the two can't be combined directly; wrap the whole transaction with `CreateExecutionStrategy()` so that it's retried as a unit.
-- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, see [Chapter 38](../38-unit-testing/README.md)).
+- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, and for testing against a real PostgreSQL with Testcontainers, see [Chapter 39](../39-integration-testing/README.md)).
 
 ### Sources and further reading
 

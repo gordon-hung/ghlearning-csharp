@@ -587,7 +587,7 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 - **Sharing `static` data between tests**: tests pass alone but fail together, or fail when the order changes.
 - **Checking many things in one test**: once the first `Assert` fails the rest don't run, and it isn't clear which rule broke. Split the test, or use `[DataRow]`.
 - **Testing how the code works instead of its result**: a test that checks whether a private method was called breaks when you refactor, even though the behavior is the same. Test the results of public methods.
-- **Connecting to a real database or network in a unit test**: it is slow, and fails whenever the other side has a problem. When you need to verify the real connection, write a separate integration test.
+- **Connecting to a real database or network in a unit test**: it is slow, and fails whenever the other side has a problem. When you need to verify the real connection, write a separate integration test (see [Chapter 39](../39-integration-testing/README.md)).
 - **Chasing 100% coverage**: adding tests that check nothing just to raise the number only gives a false sense of safety.
 
 ### Sources and further reading
@@ -634,4 +634,4 @@ dotnet test tests/38-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
 
 ---
 
-[← Previous](../37-observability/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/39-roslyn-sdk/README.md)
+[← Previous](../37-observability/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../39-integration-testing/README.md)

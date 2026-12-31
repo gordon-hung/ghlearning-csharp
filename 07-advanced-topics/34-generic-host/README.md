@@ -86,7 +86,7 @@ Logs aren't only read by people; they're also sent to log systems and searched. 
 - `$"Order {orderId} ..."`: `State` holds a single piece of text, so you can't search for "every log where `OrderId` is 1001"; the string is also built even when that level is turned off
 - `"Order {OrderId} ...", orderId`: `State` has `OrderId` and `Amount` fields
 
-[Chapter 27](../27-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 39](../../08-roslyn-sdk/39-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time. For linking logs to traces and metrics, see [Chapter 37](../37-observability/README.md).
+[Chapter 27](../27-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 40](../../08-roslyn-sdk/40-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time. For linking logs to traces and metrics, see [Chapter 37](../37-observability/README.md).
 
 Two more features you'll use often:
 
