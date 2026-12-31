@@ -1,10 +1,10 @@
-# 第 41 章：可觀測性與診斷（OpenTelemetry、dotnet-counters、dotnet-trace）
+# 第 42 章：可觀測性與診斷（OpenTelemetry、dotnet-counters、dotnet-trace）
 
 [English](README.md) ｜ 繁體中文
 
 程式在自己的電腦上出問題，可以設中斷點慢慢看；上線之後不行，只能靠程式平常留下的資料判斷發生了什麼事。這一章先用 .NET 內建的 API 記錄追蹤與指標，交給 OpenTelemetry 收集，並和日誌對起來；再用 `dotnet-counters`、`dotnet-trace`、`dotnet-dump` 等工具，從外面檢查一個正在執行的程式。
 
-前置知識：[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)（依賴注入與結構化日誌）、[第 30 章 記憶體回收](../30-garbage-collection/README.zh-TW.md)、[第 40 章 `IHttpClientFactory`](../40-ihttpclientfactory/README.zh-TW.md)。
+前置知識：[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)（依賴注入與結構化日誌）、[第 30 章 記憶體回收](../30-garbage-collection/README.zh-TW.md)、[第 41 章 `IHttpClientFactory`](../41-ihttpclientfactory/README.zh-TW.md)。
 
 ### 重點摘要
 
@@ -127,13 +127,13 @@ dotnet run -c Release -- load 60
 在第二個終端機依序試：
 
 ```
-dotnet-counters monitor --name 41-observability --counters Shop.Orders,System.Runtime
-dotnet-stack report --name 41-observability
-dotnet-trace collect --name 41-observability --duration 00:00:00:05 -o app.nettrace
+dotnet-counters monitor --name 42-observability --counters Shop.Orders,System.Runtime
+dotnet-stack report --name 42-observability
+dotnet-trace collect --name 42-observability --duration 00:00:00:05 -o app.nettrace
 dotnet-trace report app.nettrace topN -n 5
-dotnet-gcdump collect --name 41-observability -o app.gcdump
+dotnet-gcdump collect --name 42-observability -o app.gcdump
 dotnet-gcdump report app.gcdump
-dotnet-dump collect --name 41-observability --type Heap -o app.dmp
+dotnet-dump collect --name 42-observability --type Heap -o app.dmp
 dotnet-dump analyze app.dmp
 ```
 
@@ -151,7 +151,7 @@ dotnet.gc.heap.total_allocated (By / 1 sec)              209632
 Top 5 Functions (Exclusive)                                                  Inclusive           Exclusive
 1. WaitHandle.WaitForMultipleObjectsIgnoringSyncContext(int*,int32,bool,i    33.33%              33.33%
 2. RuntimeType.GetCorElementType()                                           33.33%              33.33%
-3. 41-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
+3. 42-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
 4. Thread.Sleep(int32)                                                       3.24%               3.24%
 5. Stopwatch.get_Elapsed()                                                   0.01%               0.01%
 ```
@@ -542,10 +542,10 @@ shop.queue.length：2
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載套件；執行時不需要網路。
 
 ```
-cd 07-advanced-topics/41-observability
+cd 07-advanced-topics/42-observability
 dotnet run
 ```
 
 ---
 
-[← 上一章](../40-ihttpclientfactory/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../42-unit-testing/README.zh-TW.md)
+[← 上一章](../41-ihttpclientfactory/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../43-unit-testing/README.zh-TW.md)

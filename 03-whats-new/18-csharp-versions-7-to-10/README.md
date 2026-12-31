@@ -76,7 +76,7 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 | `global using` | a `using` shared by the whole project; `ImplicitUsings` relies on it | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | File-scoped namespaces | `namespace Ledger.Models;` saves one level of braces | |
 | Extended property patterns | `{ Address.City: "台中" }` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
-| Lambda improvements | natural types (assignable to `var`), explicit return types, attributes on lambdas | [Chapter 25](../../06-csharp-concepts/25-delegates-and-events/README.md) |
+| Lambda improvements | natural types (assignable to `var`), explicit return types, attributes on lambdas | [Chapter 25](../../06-csharp-concepts/25-delegates-and-events/README.md), [Chapter 39](../../07-advanced-topics/39-aspnet-core-web-api/README.md) |
 | Constant interpolated strings | `const` can use `$"..."` when every part is constant | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | Others | struct improvements, interpolated string handlers, `CallerArgumentExpression`, assignment and declaration in the same deconstruction | |
 

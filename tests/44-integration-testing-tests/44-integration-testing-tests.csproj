@@ -7,12 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageReference Include="MSTest" Version="4.5.3" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\07-advanced-topics\42-unit-testing\42-unit-testing.csproj" />
+    <ProjectReference Include="..\..\07-advanced-topics\44-integration-testing\44-integration-testing.csproj" />
   </ItemGroup>
 
   <ItemGroup>

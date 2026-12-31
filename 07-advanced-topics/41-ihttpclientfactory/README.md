@@ -1,4 +1,4 @@
-# Chapter 40: `IHttpClientFactory` and using `HttpClient` correctly
+# Chapter 41: `IHttpClientFactory` and using `HttpClient` correctly
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -62,7 +62,7 @@ The example calls `CreateClient` 20 times and sends one request with each; the s
 
 Typed clients are registered as `Transient`. Injecting one into a `Singleton` amounts to keeping the same `HttpClient` forever; in a `Singleton`, inject `IHttpClientFactory` and call `CreateClient` when you need a client.
 
-[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 26](../26-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (see [Chapter 37](../37-system-text-json/README.md); for source generators, see [Chapter 44](../../08-roslyn-sdk/44-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
+[Refit](https://github.com/reactiveui/refit) is a third-party package (MIT license) that describes an API with attributes (see [Chapter 26](../26-reflection-and-attributes/README.md)). Version 18.2.1, used here, generates the implementation at compile time and doesn't use reflection by default, so the registration method is `AddRefitGeneratedClient`, and JSON needs a `JsonSerializerContext` produced by a source generator (see [Chapter 37](../37-system-text-json/README.md); for source generators, see [Chapter 45](../../08-roslyn-sdk/45-roslyn-sdk/README.md)). The Microsoft Learn sample and many articles use `AddRefitClient`, which doesn't compile with this version when only `Refit.HttpClientFactory` is referenced.
 
 #### What changed in .NET 9
 
@@ -85,7 +85,7 @@ Add them with `AddHttpMessageHandler<T>()`. **The first one added is the outermo
 LoggingHandler → CorrelationIdHandler → SocketsHttpHandler → network
 ```
 
-The `X-Correlation-Id` in the example is there to demonstrate handlers. To link records across services, use the standard `traceparent` header that `HttpClient` sends automatically; see [Chapter 41](../41-observability/README.md).
+The `X-Correlation-Id` in the example is there to demonstrate handlers. To link records across services, use the standard `traceparent` header that `HttpClient` sends automatically; see [Chapter 42](../42-observability/README.md).
 
 Register the handler class as `Transient`. The factory creates a separate DI scope for each handler and reuses the handler across requests, so don't keep data about "this request", such as the signed-in user, in a handler's fields.
 
@@ -536,7 +536,7 @@ All links were opened and checked on 2026-12-29. The connection counts, DNS upda
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). The first build downloads the packages from NuGet; running it only connects to the local machine and needs no network.
 
 ```
-cd 07-advanced-topics/40-ihttpclientfactory
+cd 07-advanced-topics/41-ihttpclientfactory
 dotnet run
 ```
 
@@ -544,4 +544,4 @@ The whole run takes about 5 seconds, most of it waiting for the DNS change to ta
 
 ---
 
-[← Previous](../39-ef-core/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../41-observability/README.md)
+[← Previous](../40-ef-core/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../42-observability/README.md)

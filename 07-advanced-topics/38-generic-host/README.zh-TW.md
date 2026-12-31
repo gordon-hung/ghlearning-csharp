@@ -31,7 +31,7 @@ Generic Host（泛型主機）是 .NET 程式的「外殼」：它把依賴注�
 
 環境名稱來自環境變數 `DOTNET_ENVIRONMENT`，沒設就是 `Production`。範例為了結果固定，直接在 `HostApplicationBuilderSettings` 指定環境，並用 `ClearProviders()` 拿掉預設的日誌輸出。
 
-Web 程式用的 `WebApplication.CreateBuilder(args)` 有同樣的 `Services`、`Configuration`、`Logging`，這一章的內容都適用。網路上舊文章寫的 `Host.CreateDefaultBuilder(args)` 是以回呼函式設定的舊寫法，還能用，新專案建議用這裡的寫法。
+Web 程式用的 `WebApplication.CreateBuilder(args)` 有同樣的 `Services`、`Configuration`、`Logging`，這一章的內容都適用（Web 程式見[第 39 章](../39-aspnet-core-web-api/README.zh-TW.md)）。網路上舊文章寫的 `Host.CreateDefaultBuilder(args)` 是以回呼函式設定的舊寫法，還能用，新專案建議用這裡的寫法。
 
 #### 設定來源的順序
 
@@ -86,7 +86,7 @@ Options 模式把一段設定對應到一個類別，用的人拿到的是有型
 - `$"訂單 {orderId} ..."`：`State` 裡只有一整串文字，沒辦法查「`OrderId` 是 1001 的所有日誌」；而且就算這個等級沒有開啟，字串還是會先組好
 - `"訂單 {OrderId} ...", orderId`：`State` 裡有 `OrderId` 與 `Amount` 欄位
 
-[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 44 章](../../08-roslyn-sdk/44-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 41 章](../41-observability/README.zh-TW.md)。
+[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 45 章](../../08-roslyn-sdk/45-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 42 章](../42-observability/README.zh-TW.md)。
 
 另外兩個常用功能：
 
@@ -428,7 +428,7 @@ FailingWorker 出錯，主機停止，RunAsync 丟出：連不到訂單資料庫
 
 ### 常見錯誤
 
-- **`Singleton` 注入 `Scoped` 的服務，例如 `DbContext`**：Production 不會報錯，只會出現「資料怎麼是別人的」這類怪問題。注入 `IServiceScopeFactory`，並在 Development 環境跑過一次；`DbContext` 還可以改用工廠，見[第 39 章](../39-ef-core/README.zh-TW.md)。
+- **`Singleton` 注入 `Scoped` 的服務，例如 `DbContext`**：Production 不會報錯，只會出現「資料怎麼是別人的」這類怪問題。注入 `IServiceScopeFactory`，並在 Development 環境跑過一次；`DbContext` 還可以改用工廠，見[第 40 章](../40-ef-core/README.zh-TW.md)。
 - **從 `host.Services` 直接拿 `Scoped` 服務**：沒有開 scope，等於把它變成 `Singleton`，到程式結束才釋放。先 `CreateScope()`，再從 `scope.ServiceProvider` 拿。
 - **找不到 `appsettings.json` 卻沒有任何錯誤**：預設的設定檔是選用的（optional），找不到就略過。內容根目錄是目前的工作目錄，從別的資料夾執行時就找不到；主控台專案要讓檔案出現在輸出資料夾，還得在 `.csproj` 設定 `CopyToOutputDirectory`。
 - **改了 `appsettings.json` 卻沒有生效**：先看是不是被環境變數或命令列參數蓋掉，再看用的是不是 `IOptions<T>`。
@@ -468,4 +468,4 @@ dotnet run
 
 ---
 
-[← 上一章](../37-system-text-json/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../39-ef-core/README.zh-TW.md)
+[← 上一章](../37-system-text-json/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../39-aspnet-core-web-api/README.zh-TW.md)

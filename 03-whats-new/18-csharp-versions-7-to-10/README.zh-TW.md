@@ -76,7 +76,7 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 | `global using` | 整個專案共用的 `using`，`ImplicitUsings` 就是靠它 | [第 1 章](../../01-get-started/01-environment/README.zh-TW.md) |
 | 檔案範圍命名空間 | `namespace Ledger.Models;` 少一層大括號 | |
 | 擴充屬性模式 | `{ Address.City: "台中" }` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
-| Lambda 改進 | 自然型別（可以用 `var` 接）、明確傳回型別、可加屬性標記 | [第 25 章](../../06-csharp-concepts/25-delegates-and-events/README.zh-TW.md) |
+| Lambda 改進 | 自然型別（可以用 `var` 接）、明確傳回型別、可加屬性標記 | [第 25 章](../../06-csharp-concepts/25-delegates-and-events/README.zh-TW.md)、[第 39 章](../../07-advanced-topics/39-aspnet-core-web-api/README.zh-TW.md) |
 | 常數插值字串 | 內容都是常數時，`const` 也能用 `$"..."` | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | 其他 | 結構型別改進、插值字串處理常式、`CallerArgumentExpression`、同一個解構裡同時指派與宣告 | |
 

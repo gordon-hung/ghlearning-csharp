@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp
 
 [English](README.md) ｜ 繁體中文
 
-## C# 學習筆記：從零基礎到進階的 44 章
+## C# 學習筆記：從零基礎到進階的 45 章
 
-這份筆記共 44 章，從沒寫過程式的人也能從頭讀起：從安裝工具開始，打好 C# 的基礎觀念，認識 LINQ、非同步、委派與事件，並整理 C# 從 1.0 到 15 的版本演進。基礎打穩之後，再延伸到 SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice），以及反射、泛型深入、記憶體回收、效能、原生互通性、`System.Text.Json`、Generic Host、EF Core、`IHttpClientFactory`、可觀測性、單元測試、整合測試與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
+這份筆記共 45 章，從沒寫過程式的人也能從頭讀起：從安裝工具開始，打好 C# 的基礎觀念，認識 LINQ、非同步、委派與事件，並整理 C# 從 1.0 到 15 的版本演進。基礎打穩之後，再延伸到 SOLID 設計原則與應用程式架構（三層架構、Clean Architecture、DDD、Vertical Slice），以及反射、泛型深入、記憶體回收、效能、原生互通性、`System.Text.Json`、Generic Host、ASP.NET Core Web API、EF Core、`IHttpClientFactory`、可觀測性、單元測試、整合測試與 Roslyn SDK 等進階主題。資料夾依 [Microsoft Learn C# 文件](https://learn.microsoft.com/zh-tw/dotnet/csharp/)的目錄分區，每一章都是一個資料夾，裡面有筆記（英文 `README.md`、繁體中文 `README.zh-TW.md`）和可以直接執行的範例專案。
 
 ## 目錄
 
-章號在全 repo 連續編號（1–44），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
+章號在全 repo 連續編號（1–45），依資料夾順序排列。資料夾對應 Microsoft Learn C# 文件的頂層區塊（入門、基礎、新功能、LINQ、非同步程式設計、語言概念、進階主題、Roslyn SDK），沒有內容的區塊（教學、操作說明、程式設計手冊、語言參考與規格）不另建資料夾。
 
 ### 入門（`01-get-started/`）
 
@@ -71,7 +71,7 @@ Gordon Hung Learning CSharp
 
 ### 進階主題（`07-advanced-topics/`）
 
-第 27 章（泛型深入）的入門部分在官方目錄的「基礎」區，已經寫在第 6 章；這一章談的約束、執行階段行為與靜態抽象成員，分散在程式設計手冊與進階主題，所以放在這裡，緊接在介面與共變數／反變數之前。第 30 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 33–36 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的後半。第 37 章（System.Text.Json）出自 .NET 基礎文件的 [JSON 序列化](https://learn.microsoft.com/zh-tw/dotnet/standard/serialization/system-text-json/overview)區，也不在 C# 目錄裡；放在 Generic Host 之前，因為後面幾章的設定檔、HTTP 請求與整合測試都用 JSON。第 38 章（Generic Host、設定、日誌與背景服務）出自 .NET 基礎文件的[.NET 泛型主機](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/generic-host)與相關頁面，也不在 C# 目錄裡；放在 `IHttpClientFactory` 之前，因為後者就是登記在同一個容器裡。第 39 章（EF Core 資料存取）出自 [Entity Framework Core 文件](https://learn.microsoft.com/zh-tw/ef/core/)，同樣不在 C# 目錄裡；放在 Generic Host 之後，因為 `DbContext` 的生命週期建立在依賴注入的 scope 上。第 40 章（`IHttpClientFactory`）出自 .NET 基礎文件的[使用 IHttpClientFactory](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/httpclient-factory)，同樣不在 C# 目錄裡。第 41 章（可觀測性與診斷）出自 .NET 基礎文件的[診斷與檢測](https://learn.microsoft.com/zh-tw/dotnet/core/diagnostics/)區，同樣不在 C# 目錄裡；放在 `IHttpClientFactory` 之後，因為追蹤會隨著 HTTP 請求傳到下一個服務。第 42 章（單元測試）出自 .NET 基礎文件的[在 .NET 中測試](https://learn.microsoft.com/zh-tw/dotnet/core/testing/)，也不在 C# 目錄裡。第 43 章（整合測試）出自 ASP.NET Core 文件的[整合測試](https://learn.microsoft.com/zh-tw/aspnet/core/test/integration-tests)與 EF Core 文件的[測試](https://learn.microsoft.com/zh-tw/ef/core/testing/)，接在單元測試之後。這兩章的測試專案在 `tests/`。
+第 27 章（泛型深入）的入門部分在官方目錄的「基礎」區，已經寫在第 6 章；這一章談的約束、執行階段行為與靜態抽象成員，分散在程式設計手冊與進階主題，所以放在這裡，緊接在介面與共變數／反變數之前。第 30 章（記憶體回收）出自 .NET 基礎文件的[記憶體回收](https://learn.microsoft.com/zh-tw/dotnet/standard/garbage-collection/)區，C# 目錄裡沒有；放在原生互通性與 `Span<T>` 之前，因為這兩章都建立在 GC 的觀念上。第 33–36 章（執行緒安全的集合、生產者／消費者佇列、鎖、延遲初始化與執行緒區域資料）在官方目錄也沒有對應的頁面，放在這個區塊的後半。第 37 章（System.Text.Json）出自 .NET 基礎文件的 [JSON 序列化](https://learn.microsoft.com/zh-tw/dotnet/standard/serialization/system-text-json/overview)區，也不在 C# 目錄裡；放在 Generic Host 之前，因為後面幾章的設定檔、HTTP 請求與整合測試都用 JSON。第 38 章（Generic Host、設定、日誌與背景服務）出自 .NET 基礎文件的[.NET 泛型主機](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/generic-host)與相關頁面，也不在 C# 目錄裡；放在 `IHttpClientFactory` 之前，因為後者就是登記在同一個容器裡。第 39 章（ASP.NET Core Web API）出自 [ASP.NET Core 文件](https://learn.microsoft.com/zh-tw/aspnet/core/fundamentals/apis)，也不在 C# 目錄裡；放在 Generic Host 之後，因為網站就是建立在同一個主機上，再往後的可觀測性與整合測試也會用到它。第 40 章（EF Core 資料存取）出自 [Entity Framework Core 文件](https://learn.microsoft.com/zh-tw/ef/core/)，同樣不在 C# 目錄裡；也放在 Generic Host 之後，因為 `DbContext` 的生命週期建立在依賴注入的 scope 上。第 41 章（`IHttpClientFactory`）出自 .NET 基礎文件的[使用 IHttpClientFactory](https://learn.microsoft.com/zh-tw/dotnet/core/extensions/httpclient-factory)，同樣不在 C# 目錄裡。第 42 章（可觀測性與診斷）出自 .NET 基礎文件的[診斷與檢測](https://learn.microsoft.com/zh-tw/dotnet/core/diagnostics/)區，同樣不在 C# 目錄裡；放在 `IHttpClientFactory` 之後，因為追蹤會隨著 HTTP 請求傳到下一個服務。第 43 章（單元測試）出自 .NET 基礎文件的[在 .NET 中測試](https://learn.microsoft.com/zh-tw/dotnet/core/testing/)，也不在 C# 目錄裡。第 44 章（整合測試）出自 ASP.NET Core 文件的[整合測試](https://learn.microsoft.com/zh-tw/aspnet/core/test/integration-tests)與 EF Core 文件的[測試](https://learn.microsoft.com/zh-tw/ef/core/testing/)，接在單元測試之後。這兩章的測試專案在 `tests/`。
 
 | 章 | 主題 |
 | --- | --- |
@@ -88,21 +88,22 @@ Gordon Hung Learning CSharp
 | 36 | [`Lazy<T>`、`LazyInitializer` 與 `ThreadLocal<T>`（含 `[ThreadStatic]` 與 `AsyncLocal<T>`）](07-advanced-topics/36-lazy-and-thread-local/README.zh-TW.md) |
 | 37 | [System.Text.Json：物件與 JSON 的轉換](07-advanced-topics/37-system-text-json/README.zh-TW.md) |
 | 38 | [Generic Host：依賴注入、設定（`IOptions`）、日誌與背景服務](07-advanced-topics/38-generic-host/README.zh-TW.md) |
-| 39 | [EF Core 資料存取：追蹤、N+1、交易與並行衝突](07-advanced-topics/39-ef-core/README.zh-TW.md) |
-| 40 | [`IHttpClientFactory` 與 `HttpClient` 的正確用法（含 `DelegatingHandler`、重試與逾時）](07-advanced-topics/40-ihttpclientfactory/README.zh-TW.md) |
-| 41 | [可觀測性與診斷：OpenTelemetry、`dotnet-counters`、`dotnet-trace` 與傾印](07-advanced-topics/41-observability/README.zh-TW.md) |
-| 42 | [單元測試：MSTest、xUnit、`TimeProvider` 與測試的品質](07-advanced-topics/42-unit-testing/README.zh-TW.md) |
-| 43 | [整合測試：`WebApplicationFactory` 與 Testcontainers](07-advanced-topics/43-integration-testing/README.zh-TW.md) |
+| 39 | [ASP.NET Core Web API：請求從進來到回應](07-advanced-topics/39-aspnet-core-web-api/README.zh-TW.md) |
+| 40 | [EF Core 資料存取：追蹤、N+1、交易與並行衝突](07-advanced-topics/40-ef-core/README.zh-TW.md) |
+| 41 | [`IHttpClientFactory` 與 `HttpClient` 的正確用法（含 `DelegatingHandler`、重試與逾時）](07-advanced-topics/41-ihttpclientfactory/README.zh-TW.md) |
+| 42 | [可觀測性與診斷：OpenTelemetry、`dotnet-counters`、`dotnet-trace` 與傾印](07-advanced-topics/42-observability/README.zh-TW.md) |
+| 43 | [單元測試：MSTest、xUnit、`TimeProvider` 與測試的品質](07-advanced-topics/43-unit-testing/README.zh-TW.md) |
+| 44 | [整合測試：`WebApplicationFactory` 與 Testcontainers](07-advanced-topics/44-integration-testing/README.zh-TW.md) |
 
 ### Roslyn SDK（`08-roslyn-sdk/`）
 
 | 章 | 主題 |
 | --- | --- |
-| 44 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/44-roslyn-sdk/README.zh-TW.md) |
+| 45 | [Roslyn SDK：語法樹、語意模型、分析器與原始碼產生器](08-roslyn-sdk/45-roslyn-sdk/README.zh-TW.md) |
 
 ### 效能量測
 
-進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 27、28、31、37、38、39、40、41、42、43、44 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
+進階主題裡的效能數據用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。有效能比較的章在 `benchmarks/` 有自己的量測專案，資料夾編號和章號相同（第 27、28、31、37、38、39、40、41、42、43、44、45 章沒有效能比較，所以沒有），產生的報告（含機器與 .NET 版本）也放在 repo 裡：
 
 | 章 | 量測專案 | 報告 |
 | --- | --- | --- |
@@ -125,7 +126,7 @@ Gordon Hung Learning CSharp
 4. **應用程式架構（第 11–15 章）**：把 SOLID 的想法放大到整個程式：先看最早的三層架構和它的問題，再看 Clean Architecture 怎麼讓依賴朝內、DDD 把規則寫進物件、Vertical Slice 依功能切片，最後一章比較它們並給選擇建議。寫過幾個比較大的程式、開始覺得「改一處要動很多地方」時再讀，體會會更深。
 5. **集合進階、委派與事件、例外、非同步（第 20、25、21、16、22、23 章）**：這幾個主題都要先懂方法和物件才有意義，也是銜接 Web API 與後端開發最常用到的部分。第 25 章「委派與事件」在官方目錄同樣歸在「語言概念」，建議在第 20 章用過 Lambda 之後接著讀，再讀第 21 章「LINQ 深入」。第 23 章「非同步進階」可以等第 22 章的寫法用熟了再讀，但要在開始寫後端程式和進階主題之前讀完。
 6. **C# 版本演進（第 17–19 章）**：C# 從 1.0 到 15 每個版本加了什麼，以及其他各章的寫法來自哪一版。第 1–16、20–25 章各有一節「C# 版本小知識」連到這裡。
-7. **進階主題與 Roslyn SDK（第 26–44 章）**：建立在基礎之上的主題，例如反射、泛型的約束與泛型數學、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列、`System.Text.Json`、Generic Host、EF Core、`IHttpClientFactory`、可觀測性、單元測試、整合測試與 Roslyn SDK。熟悉前面的基礎之後再讀。
+7. **進階主題與 Roslyn SDK（第 26–45 章）**：建立在基礎之上的主題，例如反射、泛型的約束與泛型數學、介面的進階寫法、表達式樹、記憶體回收、原生互通性、`Span<T>` 與效能、執行緒安全、生產者／消費者佇列、`System.Text.Json`、Generic Host、ASP.NET Core Web API、EF Core、`IHttpClientFactory`、可觀測性、單元測試、整合測試與 Roslyn SDK。熟悉前面的基礎之後再讀。
 
 ## 每章的結構
 
@@ -183,20 +184,20 @@ dotnet run --project 01-get-started/05-loops
 dotnet run -c Release --project benchmarks/33-dictionary-benchmarks
 ```
 
-執行第 42 章的單元測試：
+執行第 43 章的單元測試：
 
 ```
-dotnet test tests/42-unit-testing-tests
-dotnet test tests/42-unit-testing-xunit-tests
+dotnet test tests/43-unit-testing-tests
+dotnet test tests/43-unit-testing-xunit-tests
 ```
 
-執行第 43 章的整合測試（其中一半需要 Docker，沒有時會略過）：
+執行第 44 章的整合測試（其中一半需要 Docker，沒有時會略過）：
 
 ```
-dotnet test tests/43-integration-testing-tests
+dotnet test tests/44-integration-testing-tests
 ```
 
-一次建置全部 55 個專案，也就是 44 章的範例、8 個量測專案和 3 個測試專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
+一次建置全部 56 個專案，也就是 45 章的範例、8 個量測專案和 3 個測試專案（方案檔 `ghlearning-csharp.slnx` 串起所有專案，也可以用 VS Code 的 C# Dev Kit 開啟）：
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -228,12 +229,12 @@ ghlearning-csharp/
 ├── 04-linq/                   LINQ：第 20–21 章
 ├── 05-asynchronous-programming/  非同步程式設計：第 22–23 章
 ├── 06-csharp-concepts/        語言概念：第 24–25 章
-├── 07-advanced-topics/        進階主題：第 26–43 章
-├── 08-roslyn-sdk/             Roslyn SDK：第 44 章
-├── tests/                     第 42、43 章的測試專案
-│   ├── 42-unit-testing-tests/        MSTest 版
-│   ├── 42-unit-testing-xunit-tests/  xUnit 版
-│   └── 43-integration-testing-tests/ 整合測試（MSTest、Testcontainers）
+├── 07-advanced-topics/        進階主題：第 26–44 章
+├── 08-roslyn-sdk/             Roslyn SDK：第 45 章
+├── tests/                     第 43、44 章的測試專案
+│   ├── 43-unit-testing-tests/        MSTest 版
+│   ├── 43-unit-testing-xunit-tests/  xUnit 版
+│   └── 44-integration-testing-tests/ 整合測試（MSTest、Testcontainers）
 └── benchmarks/
     ├── 26-reflection-benchmarks/   第 26 章的 BenchmarkDotNet 專案（編號與章號相同）
     │   └── results/                BenchmarkDotNet 量測報告（Markdown）

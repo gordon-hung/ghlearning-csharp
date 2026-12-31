@@ -102,7 +102,7 @@ C# 15 的聯集型別（`union`，見[第 9 章](../../02-fundamentals/09-inheri
 
 #### 原始碼產生器
 
-預設的做法是執行時用反射查出型別有哪些屬性。發佈時開啟修剪或原生 AOT，這種做法就不可靠了（見[第 26 章](../26-reflection-and-attributes/README.zh-TW.md)）。解法是寫一個繼承 `JsonSerializerContext` 的 `partial` 類別，用 `[JsonSerializable(typeof(Drink))]` 登記要轉換的型別，編譯器就會產生需要的程式碼（原始碼產生器的原理見[第 44 章](../../08-roslyn-sdk/44-roslyn-sdk/README.zh-TW.md)）。
+預設的做法是執行時用反射查出型別有哪些屬性。發佈時開啟修剪或原生 AOT，這種做法就不可靠了（見[第 26 章](../26-reflection-and-attributes/README.zh-TW.md)）。解法是寫一個繼承 `JsonSerializerContext` 的 `partial` 類別，用 `[JsonSerializable(typeof(Drink))]` 登記要轉換的型別，編譯器就會產生需要的程式碼（原始碼產生器的原理見[第 45 章](../../08-roslyn-sdk/45-roslyn-sdk/README.zh-TW.md)）。
 
 - 呼叫時傳入 `ShopJsonContext.Default.Drink`，或在選項設定 `TypeInfoResolver = ShopJsonContext.Default`，後者可以同時使用自己的 `Encoder` 等設定。
 - **沒有登記的型別不能轉換**，執行時才丟例外。屬性用到的型別會自動包含，只要登記最外層的型別。

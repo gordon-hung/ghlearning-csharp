@@ -1,10 +1,10 @@
-# Chapter 41: Observability and diagnostics (OpenTelemetry, dotnet-counters, dotnet-trace)
+# Chapter 42: Observability and diagnostics (OpenTelemetry, dotnet-counters, dotnet-trace)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
 When a program misbehaves on your own machine, you can set a breakpoint and look around. In production you can't; you have to work out what happened from the data the program leaves behind. This chapter first records traces and metrics with the APIs built into .NET, collects them with OpenTelemetry and links them to the logs. It then uses tools such as `dotnet-counters`, `dotnet-trace` and `dotnet-dump` to examine a running program from the outside.
 
-Background: [Chapter 38 The Generic Host](../38-generic-host/README.md) (dependency injection and structured logging), [Chapter 30 Garbage collection](../30-garbage-collection/README.md), [Chapter 40 `IHttpClientFactory`](../40-ihttpclientfactory/README.md).
+Background: [Chapter 38 The Generic Host](../38-generic-host/README.md) (dependency injection and structured logging), [Chapter 30 Garbage collection](../30-garbage-collection/README.md), [Chapter 41 `IHttpClientFactory`](../41-ihttpclientfactory/README.md).
 
 ### At a glance
 
@@ -127,13 +127,13 @@ dotnet run -c Release -- load 60
 In a second terminal, try these in order:
 
 ```
-dotnet-counters monitor --name 41-observability --counters Shop.Orders,System.Runtime
-dotnet-stack report --name 41-observability
-dotnet-trace collect --name 41-observability --duration 00:00:00:05 -o app.nettrace
+dotnet-counters monitor --name 42-observability --counters Shop.Orders,System.Runtime
+dotnet-stack report --name 42-observability
+dotnet-trace collect --name 42-observability --duration 00:00:00:05 -o app.nettrace
 dotnet-trace report app.nettrace topN -n 5
-dotnet-gcdump collect --name 41-observability -o app.gcdump
+dotnet-gcdump collect --name 42-observability -o app.gcdump
 dotnet-gcdump report app.gcdump
-dotnet-dump collect --name 41-observability --type Heap -o app.dmp
+dotnet-dump collect --name 42-observability --type Heap -o app.dmp
 dotnet-dump analyze app.dmp
 ```
 
@@ -151,7 +151,7 @@ The report from **`dotnet-trace`**:
 Top 5 Functions (Exclusive)                                                  Inclusive           Exclusive
 1. WaitHandle.WaitForMultipleObjectsIgnoringSyncContext(int*,int32,bool,i    33.33%              33.33%
 2. RuntimeType.GetCorElementType()                                           33.33%              33.33%
-3. 41-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
+3. 42-observability!LoadDemo.BurnCpu()                                       30.08%              30.08%
 4. Thread.Sleep(int32)                                                       3.24%               3.24%
 5. Stopwatch.get_Elapsed()                                                   0.01%               0.01%
 ```
@@ -544,10 +544,10 @@ All links were opened and checked on 2026-12-31. `HttpClient` sending `tracepare
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). The first build downloads the packages from NuGet; running it needs no network.
 
 ```
-cd 07-advanced-topics/41-observability
+cd 07-advanced-topics/42-observability
 dotnet run
 ```
 
 ---
 
-[← Previous](../40-ihttpclientfactory/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../42-unit-testing/README.md)
+[← Previous](../41-ihttpclientfactory/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../43-unit-testing/README.md)
