@@ -149,7 +149,7 @@ Methods such as `Where` and `Select` are themselves "extension methods". C# 14 a
 - **Note:** the five kinds in the table above plus `GroupBy` are enough to start with.
 - **Thinking a query is done once it's written**: a deferred query runs again every time you walk through it, so its result changes when the source changes. When you need a fixed result, or use the same query many times, call `ToList()` first.
 - **Expecting `join` to keep everything**: `join` keeps only the items that match on both sides (an inner join). 阿傑 in the example has no member record, so he doesn't appear in the result.
-- **Assuming LINQ against a database works like LINQ against a `List`**: when querying a database (with EF Core, for example), the lambda becomes an expression tree that is then translated into SQL, and not every method can be translated. See [Chapter 26: Expression trees](../../07-advanced-topics/26-expression-trees/README.md).
+- **Assuming LINQ against a database works like LINQ against a `List`**: when querying a database (with EF Core, for example), the lambda becomes an expression tree that is then translated into SQL, and not every method can be translated. See [Chapter 26: Expression trees](../../07-advanced-topics/26-expression-trees/README.md) and [Chapter 35](../../07-advanced-topics/35-ef-core/README.md).
 
 ### Sources and further reading
 

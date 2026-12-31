@@ -55,7 +55,7 @@ In the example, each feature is a static class containing:
 
 Slices try not to call each other, but some things are always shared:
 
-- **Data access**: the example's `AppDb` stands in for an EF Core `DbContext`. Slices use it directly, without wrapping it in a generic repository.
+- **Data access**: the example's `AppDb` stands in for an EF Core `DbContext`. Slices use it directly, without wrapping it in a generic repository. For EF Core itself, see [Chapter 35](../../07-advanced-topics/35-ef-core/README.md).
 - **Cross-cutting concerns**: things every feature needs, such as logging, timing, transactions and authorization, go in a pipeline (`Pipeline.Run` in the example; in a real project, ASP.NET Core middleware, endpoint filters, or pipeline behaviors from a library such as MediatR). The slices don't need to know about them.
 - **Business rules**: rules that are genuinely complex and that several slices must follow go into a domain model ([Chapter 13](../13-ddd-domain-model/README.md)). Don't build a catch-all `OrderService` just to "share" things; it becomes the new coupling point.
 

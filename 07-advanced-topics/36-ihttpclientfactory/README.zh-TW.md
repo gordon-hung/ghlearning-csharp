@@ -1,4 +1,4 @@
-# 第 35 章：`IHttpClientFactory` 與 `HttpClient` 的正確用法
+# 第 36 章：`IHttpClientFactory` 與 `HttpClient` 的正確用法
 
 [English](README.md) ｜ 繁體中文
 
@@ -62,7 +62,7 @@
 
 具型用戶端登記為 `Transient`。把它注入 `Singleton` 等於一直留著同一個 `HttpClient`；`Singleton` 裡應該注入 `IHttpClientFactory`，要用時再 `CreateClient`。
 
-[Refit](https://github.com/reactiveui/refit) 是第三方套件（MIT 授權），用屬性標記（見[第 24 章](../24-reflection-and-attributes/README.zh-TW.md)）描述 API。範例使用的 18.2.1 版在編譯時產生實作，預設不用反射，所以登記方法是 `AddRefitGeneratedClient`，JSON 也要傳入原始碼產生器做出來的 `JsonSerializerContext`（原始碼產生器見[第 37 章](../../08-roslyn-sdk/37-roslyn-sdk/README.zh-TW.md)）。Microsoft Learn 的範例與網路上許多文章寫的是 `AddRefitClient`，在這一版只參考 `Refit.HttpClientFactory` 時無法編譯。
+[Refit](https://github.com/reactiveui/refit) 是第三方套件（MIT 授權），用屬性標記（見[第 24 章](../24-reflection-and-attributes/README.zh-TW.md)）描述 API。範例使用的 18.2.1 版在編譯時產生實作，預設不用反射，所以登記方法是 `AddRefitGeneratedClient`，JSON 也要傳入原始碼產生器做出來的 `JsonSerializerContext`（原始碼產生器見[第 38 章](../../08-roslyn-sdk/38-roslyn-sdk/README.zh-TW.md)）。Microsoft Learn 的範例與網路上許多文章寫的是 `AddRefitClient`，在這一版只參考 `Refit.HttpClientFactory` 時無法編譯。
 
 #### .NET 9 起的行為變化
 
@@ -532,7 +532,7 @@ GET /slow：每次都超過 300 ms，重試用完後丟出 TimeoutRejectedExcept
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載套件；執行時只連本機，不需要網路。
 
 ```
-cd 07-advanced-topics/35-ihttpclientfactory
+cd 07-advanced-topics/36-ihttpclientfactory
 dotnet run
 ```
 
@@ -540,4 +540,4 @@ dotnet run
 
 ---
 
-[← 上一章](../34-generic-host/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../36-unit-testing/README.zh-TW.md)
+[← 上一章](../35-ef-core/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../37-unit-testing/README.zh-TW.md)

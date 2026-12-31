@@ -86,7 +86,7 @@ Logs aren't only read by people; they're also sent to log systems and searched. 
 - `$"Order {orderId} ..."`: `State` holds a single piece of text, so you can't search for "every log where `OrderId` is 1001"; the string is also built even when that level is turned off
 - `"Order {OrderId} ...", orderId`: `State` has `OrderId` and `Amount` fields
 
-[Chapter 27](../27-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 37](../../08-roslyn-sdk/37-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time.
+[Chapter 27](../27-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 38](../../08-roslyn-sdk/38-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time.
 
 Two more features you'll use often:
 
@@ -430,7 +430,7 @@ In order, the output shows: the value of each key and the source that supplied i
 
 ### Common mistakes
 
-- **Injecting a `Scoped` service such as `DbContext` into a `Singleton`**: Production reports no error, only odd problems like "why is this someone else's data". Inject `IServiceScopeFactory`, and run in the Development environment at least once.
+- **Injecting a `Scoped` service such as `DbContext` into a `Singleton`**: Production reports no error, only odd problems like "why is this someone else's data". Inject `IServiceScopeFactory`, and run in the Development environment at least once; for a `DbContext` you can also use a factory, see [Chapter 35](../35-ef-core/README.md).
 - **Getting a `Scoped` service straight from `host.Services`**: without a scope it effectively becomes a `Singleton`, released only when the program ends. Call `CreateScope()` first and use `scope.ServiceProvider`.
 - **`appsettings.json` isn't found, and nothing tells you**: the default settings files are optional and skipped when missing. The content root is the current working directory, so running from another folder misses the file; in a console project you also need `CopyToOutputDirectory` in the `.csproj` for the file to appear in the output folder.
 - **Editing `appsettings.json` has no effect**: first check whether an environment variable or command-line argument overrides it, then whether the code uses `IOptions<T>`.
@@ -470,4 +470,4 @@ dotnet run
 
 ---
 
-[← Previous](../33-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../35-ihttpclientfactory/README.md)
+[← Previous](../33-lazy-and-thread-local/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../35-ef-core/README.md)

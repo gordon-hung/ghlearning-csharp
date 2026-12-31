@@ -155,7 +155,7 @@ See the full example in [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-
 - **Why write it this way?** Back-end programs spend most of their time waiting on the network and the database; serving other users during that wait lets the same server handle more people.
 - **Writing `async void` methods**: the caller can't `await` them and can't catch the exceptions they throw. Use `async void` only for event handlers; everywhere else return `Task` or `Task<T>`.
 - **Waiting with `.Result` or `.Wait()`**: it blocks the thread, and exceptions get wrapped in an `AggregateException`; in a UI program it can even deadlock (see [Chapter 22](../22-advanced-async/README.md) for why). Use `await`.
-- **Receiving a `CancellationToken` but not passing it on**: cancellation is only a request. The method has to pass the token to APIs such as `Task.Delay` or `HttpClient`, or check it itself; otherwise calling stop does nothing. For how to create an `HttpClient` and set timeouts, see [Chapter 35](../../07-advanced-topics/35-ihttpclientfactory/README.md).
+- **Receiving a `CancellationToken` but not passing it on**: cancellation is only a request. The method has to pass the token to APIs such as `Task.Delay` or `HttpClient`, or check it itself; otherwise calling stop does nothing. For how to create an `HttpClient` and set timeouts, see [Chapter 36](../../07-advanced-topics/36-ihttpclientfactory/README.md).
 - **Using a thread-blocking queue in `async` code**: `BlockingCollection<T>`'s `Take` holds a thread while it waits for data. When both producer and consumer are `async`, use `Channel<T>` instead; see [Chapter 31](../../07-advanced-topics/31-producer-consumer-queues/README.md).
 
 ### Sources and further reading
