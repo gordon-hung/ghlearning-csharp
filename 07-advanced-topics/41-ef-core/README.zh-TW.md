@@ -1,4 +1,4 @@
-# 第 40 章：EF Core 資料存取：追蹤、N+1、交易與並行衝突
+# 第 41 章：EF Core 資料存取：追蹤、N+1、交易與並行衝突
 
 [English](README.md) ｜ 繁體中文
 
@@ -460,7 +460,7 @@ SQL 裡的 `RETURNING 1` 是 SQLite 用來回報有沒有更新到資料的寫�
 - **用字串拼接 SQL**：`FromSqlRaw("... WHERE Name = '" + name + "'")` 會有 SQL 注入的問題。改用 `FromSql($"... WHERE Name = {name}")`，EF Core 會把插值的部分轉成參數。
 - **以為有 `DbUpdateConcurrencyException` 就安全了**：沒有設定並行權杖的實體不會檢查值有沒有被改過，後存的人直接蓋掉前面的人。
 - **在開了自動重試（例如 `EnableRetryOnFailure`）時自己開交易**：兩者不能直接混用，要透過 `CreateExecutionStrategy()` 把整個交易包起來重試。
-- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工，以及用 Testcontainers 對真的 PostgreSQL 測試，見[第 44 章](../44-integration-testing/README.zh-TW.md)）。
+- **用 SQLite 或 InMemory 提供者測試，就以為正式資料庫也沒問題**：不同資料庫的 SQL、型別和限制不一樣，官方也不建議用 InMemory 提供者測試。重要的查詢要對真正使用的資料庫測（單元測試與整合測試的分工，以及用 Testcontainers 對真的 PostgreSQL 測試，見[第 45 章](../45-integration-testing/README.zh-TW.md)）。
 
 ### 資料來源與延伸閱讀
 
@@ -485,10 +485,10 @@ SQL 裡的 `RETURNING 1` 是 SQLite 用來回報有沒有更新到資料的寫�
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載 `Microsoft.EntityFrameworkCore.Sqlite` 套件（內含 SQLite）；執行時不需要網路，也不用安裝資料庫。
 
 ```
-cd 07-advanced-topics/40-ef-core
+cd 07-advanced-topics/41-ef-core
 dotnet run
 ```
 
 ---
 
-[← 上一章](../39-aspnet-core-web-api/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../41-ihttpclientfactory/README.zh-TW.md)
+[← 上一章](../40-authentication-and-authorization/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../42-ihttpclientfactory/README.zh-TW.md)

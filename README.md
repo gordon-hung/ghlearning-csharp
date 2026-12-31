@@ -4,13 +4,13 @@ Gordon Hung Learning CSharp
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-## C# Learning Notes: 45 Chapters from Zero to Advanced
+## C# Learning Notes: 46 Chapters from Zero to Advanced
 
-Forty-five chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ, async, delegates and events, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, generics in depth, garbage collection, performance, native interop, `System.Text.Json`, the Generic Host, ASP.NET Core web APIs, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
+Forty-six chapters of notes you can read from the beginning even if you've never written a program. They start with installing the tools, build up the fundamentals of C#, introduce LINQ, async, delegates and events, and trace how the language evolved from C# 1.0 to C# 15. Once the basics are solid, they go on to the SOLID design principles and application architecture (three-tier, Clean Architecture, DDD, Vertical Slice), and to advanced topics such as reflection, generics in depth, garbage collection, performance, native interop, `System.Text.Json`, the Generic Host, ASP.NET Core web APIs, authentication and authorization, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. The folders follow the table of contents of the [Microsoft Learn C# documentation](https://learn.microsoft.com/dotnet/csharp/). Every chapter folder has a note (`README.md`, with a Traditional Chinese version in `README.zh-TW.md`) and a runnable example project.
 
 ## Contents
 
-Chapters are numbered consecutively across the repository (1–45), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
+Chapters are numbered consecutively across the repository (1–46), in folder order. The folders match the top-level sections of the Microsoft Learn C# documentation (Get started, Fundamentals, What's new, LINQ, Asynchronous programming, C# concepts, Advanced topics, Roslyn SDK); sections with no content here (Tutorials, How-to articles, the programming guide, the language reference and specification) have no folder.
 
 ### Get started (`01-get-started/`)
 
@@ -71,7 +71,7 @@ Chapters 11–15 (three-tier architecture, Clean Architecture, DDD, Vertical Sli
 
 ### Advanced topics (`07-advanced-topics/`)
 
-The introduction to generics is under "Fundamentals" in the official table of contents and is already covered in Chapter 6. Chapter 27 (generics in depth) covers constraints, run-time behavior and static abstract members, which are spread across the programming guide and the advanced topics, so it sits here, right before interfaces and variance. Chapter 30 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 33–36 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 37 (System.Text.Json) comes from the [JSON serialization](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) section of the .NET fundamentals documentation, also outside the C# table of contents; it comes before the Generic Host because the settings files, HTTP requests and integration tests in the following chapters all use JSON. Chapter 38 (the Generic Host, configuration, logging and background services) comes from [.NET Generic Host](https://learn.microsoft.com/dotnet/core/extensions/generic-host) and related pages in the .NET fundamentals documentation, also outside the C# table of contents; it comes before `IHttpClientFactory` because the factory is registered in the same container. Chapter 39 (ASP.NET Core web APIs) comes from the [ASP.NET Core documentation](https://learn.microsoft.com/aspnet/core/fundamentals/apis), also outside the C# table of contents; it follows the Generic Host because a website is built on the same host, and the later chapters on observability and integration testing use it too. Chapter 40 (data access with EF Core) comes from the [Entity Framework Core documentation](https://learn.microsoft.com/ef/core/), also outside the C# table of contents; it also follows the Generic Host, because the lifetime of a `DbContext` builds on dependency injection scopes. Chapter 41 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 42 (observability and diagnostics) comes from the [diagnostics](https://learn.microsoft.com/dotnet/core/diagnostics/) section of the .NET fundamentals documentation, also outside the C# table of contents; it follows `IHttpClientFactory` because traces travel with HTTP requests to the next service. Chapter 43 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents. Chapter 44 (integration testing) comes from [Integration tests](https://learn.microsoft.com/aspnet/core/test/integration-tests) in the ASP.NET Core documentation and [Testing](https://learn.microsoft.com/ef/core/testing/) in the EF Core documentation, and follows unit testing. The test projects for both are under `tests/`.
+The introduction to generics is under "Fundamentals" in the official table of contents and is already covered in Chapter 6. Chapter 27 (generics in depth) covers constraints, run-time behavior and static abstract members, which are spread across the programming guide and the advanced topics, so it sits here, right before interfaces and variance. Chapter 30 (garbage collection) comes from the [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/) section of the .NET fundamentals documentation, which is not part of the C# table of contents; it comes before native interop and `Span<T>` because both chapters build on GC concepts. Chapters 33–36 (thread-safe collections, producer/consumer queues, locking, lazy initialization and thread-local data) also have no matching page in the official table of contents, so they come in the second half of this section. Chapter 37 (System.Text.Json) comes from the [JSON serialization](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) section of the .NET fundamentals documentation, also outside the C# table of contents; it comes before the Generic Host because the settings files, HTTP requests and integration tests in the following chapters all use JSON. Chapter 38 (the Generic Host, configuration, logging and background services) comes from [.NET Generic Host](https://learn.microsoft.com/dotnet/core/extensions/generic-host) and related pages in the .NET fundamentals documentation, also outside the C# table of contents; it comes before `IHttpClientFactory` because the factory is registered in the same container. Chapter 39 (ASP.NET Core web APIs) comes from the [ASP.NET Core documentation](https://learn.microsoft.com/aspnet/core/fundamentals/apis), also outside the C# table of contents; it follows the Generic Host because a website is built on the same host, and the later chapters on observability and integration testing use it too. Chapter 40 (authentication and authorization) comes from the [security](https://learn.microsoft.com/aspnet/core/security/) section of the ASP.NET Core documentation, also outside the C# table of contents; it follows web APIs because it adds permissions to those endpoints. Chapter 41 (data access with EF Core) comes from the [Entity Framework Core documentation](https://learn.microsoft.com/ef/core/), also outside the C# table of contents; it also follows the Generic Host, because the lifetime of a `DbContext` builds on dependency injection scopes. Chapter 42 (`IHttpClientFactory`) comes from [IHttpClientFactory with .NET](https://learn.microsoft.com/dotnet/core/extensions/httpclient-factory) in the .NET fundamentals documentation, which isn't part of the C# table of contents either. Chapter 43 (observability and diagnostics) comes from the [diagnostics](https://learn.microsoft.com/dotnet/core/diagnostics/) section of the .NET fundamentals documentation, also outside the C# table of contents; it follows `IHttpClientFactory` because traces travel with HTTP requests to the next service. Chapter 44 (unit testing) comes from [Testing in .NET](https://learn.microsoft.com/dotnet/core/testing/) in the .NET fundamentals documentation, also outside the C# table of contents. Chapter 45 (integration testing) comes from [Integration tests](https://learn.microsoft.com/aspnet/core/test/integration-tests) in the ASP.NET Core documentation and [Testing](https://learn.microsoft.com/ef/core/testing/) in the EF Core documentation, and follows unit testing. The test projects for both are under `tests/`.
 
 | # | Topic |
 | --- | --- |
@@ -89,21 +89,22 @@ The introduction to generics is under "Fundamentals" in the official table of co
 | 37 | [System.Text.Json: converting between objects and JSON](07-advanced-topics/37-system-text-json/README.md) |
 | 38 | [The Generic Host: dependency injection, configuration (`IOptions`), logging and background services](07-advanced-topics/38-generic-host/README.md) |
 | 39 | [ASP.NET Core web APIs: from request to response](07-advanced-topics/39-aspnet-core-web-api/README.md) |
-| 40 | [Data access with EF Core: tracking, N+1, transactions and concurrency conflicts](07-advanced-topics/40-ef-core/README.md) |
-| 41 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/41-ihttpclientfactory/README.md) |
-| 42 | [Observability and diagnostics: OpenTelemetry, `dotnet-counters`, `dotnet-trace` and dumps](07-advanced-topics/42-observability/README.md) |
-| 43 | [Unit testing: MSTest, xUnit, `TimeProvider` and test quality](07-advanced-topics/43-unit-testing/README.md) |
-| 44 | [Integration testing: `WebApplicationFactory` and Testcontainers](07-advanced-topics/44-integration-testing/README.md) |
+| 40 | [Authentication and authorization: JWT, policies, resource-based authorization and secrets](07-advanced-topics/40-authentication-and-authorization/README.md) |
+| 41 | [Data access with EF Core: tracking, N+1, transactions and concurrency conflicts](07-advanced-topics/41-ef-core/README.md) |
+| 42 | [`IHttpClientFactory` and using `HttpClient` correctly (with `DelegatingHandler`, retries and timeouts)](07-advanced-topics/42-ihttpclientfactory/README.md) |
+| 43 | [Observability and diagnostics: OpenTelemetry, `dotnet-counters`, `dotnet-trace` and dumps](07-advanced-topics/43-observability/README.md) |
+| 44 | [Unit testing: MSTest, xUnit, `TimeProvider` and test quality](07-advanced-topics/44-unit-testing/README.md) |
+| 45 | [Integration testing: `WebApplicationFactory` and Testcontainers](07-advanced-topics/45-integration-testing/README.md) |
 
 ### Roslyn SDK (`08-roslyn-sdk/`)
 
 | # | Topic |
 | --- | --- |
-| 45 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/45-roslyn-sdk/README.md) |
+| 46 | [The Roslyn SDK: syntax trees, semantic models, analyzers and source generators](08-roslyn-sdk/46-roslyn-sdk/README.md) |
 
 ### Benchmarks
 
-The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 27, 28, 31, 37, 38, 39, 40, 41, 42, 43, 44 and 45 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
+The performance figures in the advanced topics are measured with [BenchmarkDotNet](https://benchmarkdotnet.org/). Each chapter with a performance comparison has its own benchmark project under `benchmarks/`, numbered the same as the chapter (Chapters 27, 28, 31, 37, 38, 39, 40, 41, 42, 43, 44, 45 and 46 have none, so they have no project), and the generated reports (with the machine and .NET version) are kept in the repository:
 
 | # | Benchmarks | Reports |
 | --- | --- | --- |
@@ -126,7 +127,7 @@ Chapter numbers follow the sections of the official table of contents, not a beg
 4. **Application architecture (Chapters 11–15)**: SOLID scaled up to a whole program: first the original three-tier architecture and its problems, then how Clean Architecture points dependencies inward, DDD puts the rules on the objects, Vertical Slice organizes by feature, and the last chapter compares them and suggests how to choose. They make more sense once you've written a few larger programs and started to feel that "one change touches many places".
 5. **Advanced collections, delegates and events, exceptions and async (Chapters 20, 25, 21, 16, 22, 23)**: these only make sense once methods and objects are clear, and they're what you use most when moving on to Web APIs and back-end work. Chapter 25, Delegates and events, also sits under "C# concepts" in the official table of contents; read it after Chapter 20, once you've used a few lambdas, and then go on to Chapter 21, LINQ in depth. Chapter 23, Advanced async, can wait until you're used to the techniques in Chapter 22, but read it before you start on back-end code and the advanced topics.
 6. **How C# evolved (Chapters 17–19)**: what each C# version added, from 1.0 to 15, and which version the syntax in the other chapters comes from. Chapters 1–16 and 20–25 each have a "C# version notes" section that links here.
-7. **Advanced topics and the Roslyn SDK (Chapters 26–45)**: topics that build on the fundamentals, such as reflection, generic constraints and generic math, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, `System.Text.Json`, the Generic Host, ASP.NET Core web APIs, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. Read them once the basics are comfortable.
+7. **Advanced topics and the Roslyn SDK (Chapters 26–46)**: topics that build on the fundamentals, such as reflection, generic constraints and generic math, advanced interface techniques, expression trees, garbage collection, native interop, `Span<T>` and performance, thread safety, producer/consumer queues, `System.Text.Json`, the Generic Host, ASP.NET Core web APIs, authentication and authorization, EF Core, `IHttpClientFactory`, observability, unit testing, integration testing and the Roslyn SDK. Read them once the basics are comfortable.
 
 ## How each chapter is organized
 
@@ -184,20 +185,20 @@ Benchmarks live under `benchmarks/` and must run in the Release configuration (a
 dotnet run -c Release --project benchmarks/33-dictionary-benchmarks
 ```
 
-Run the unit tests for Chapter 43:
+Run the unit tests for Chapter 44:
 
 ```
-dotnet test tests/43-unit-testing-tests
-dotnet test tests/43-unit-testing-xunit-tests
+dotnet test tests/44-unit-testing-tests
+dotnet test tests/44-unit-testing-xunit-tests
 ```
 
-Run the integration tests for Chapter 44 (half of them need Docker and are skipped without it):
+Run the integration tests for Chapter 45 (half of them need Docker and are skipped without it):
 
 ```
-dotnet test tests/44-integration-testing-tests
+dotnet test tests/45-integration-testing-tests
 ```
 
-Build all 56 projects at once: the examples for the 45 chapters, the 8 benchmark projects and the 3 test projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
+Build all 57 projects at once: the examples for the 46 chapters, the 8 benchmark projects and the 3 test projects (the `ghlearning-csharp.slnx` solution includes every project and can also be opened with C# Dev Kit in VS Code):
 
 ```
 dotnet build ghlearning-csharp.slnx
@@ -229,12 +230,12 @@ ghlearning-csharp/
 ├── 04-linq/                   LINQ: Chapters 20–21
 ├── 05-asynchronous-programming/  Asynchronous programming: Chapters 22–23
 ├── 06-csharp-concepts/        C# concepts: Chapters 24–25
-├── 07-advanced-topics/        Advanced topics: Chapters 26–44
-├── 08-roslyn-sdk/             Roslyn SDK: Chapter 45
-├── tests/                     test projects for Chapters 43 and 44
-│   ├── 43-unit-testing-tests/        MSTest version
-│   ├── 43-unit-testing-xunit-tests/  xUnit version
-│   └── 44-integration-testing-tests/ integration tests (MSTest, Testcontainers)
+├── 07-advanced-topics/        Advanced topics: Chapters 26–45
+├── 08-roslyn-sdk/             Roslyn SDK: Chapter 46
+├── tests/                     test projects for Chapters 44 and 45
+│   ├── 44-unit-testing-tests/        MSTest version
+│   ├── 44-unit-testing-xunit-tests/  xUnit version
+│   └── 45-integration-testing-tests/ integration tests (MSTest, Testcontainers)
 └── benchmarks/
     ├── 26-reflection-benchmarks/   BenchmarkDotNet project for Chapter 26 (same number as the chapter)
     │   └── results/                BenchmarkDotNet reports (Markdown)

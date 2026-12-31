@@ -2,7 +2,7 @@
 
 [English](README.md) ｜ 繁體中文
 
-ASP.NET Core 是 .NET 寫網站與 Web API 的框架。一個 HTTP 請求進來後，會先經過一串中介軟體，再由路由找到對應的端點，把網址和 JSON 變成方法的參數，最後把回傳值變成回應。這一章用一個飲料店 API 走過整條路，並看看順序放錯、輸入不合格、程式丟出例外時會回應什麼。登入與權限、快取是另外的主題，這裡不展開。
+ASP.NET Core 是 .NET 寫網站與 Web API 的框架。一個 HTTP 請求進來後，會先經過一串中介軟體，再由路由找到對應的端點，把網址和 JSON 變成方法的參數，最後把回傳值變成回應。這一章用一個飲料店 API 走過整條路，並看看順序放錯、輸入不合格、程式丟出例外時會回應什麼。登入與權限見[第 40 章](../40-authentication-and-authorization/README.zh-TW.md)；快取是另外的主題，這裡不展開。
 
 前置知識：[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)（依賴注入、設定、`Scoped`）、[第 37 章 System.Text.Json](../37-system-text-json/README.zh-TW.md)、[第 16 章 例外處理](../../02-fundamentals/16-exception-handling/README.zh-TW.md)、[第 22 章 async／await](../../05-asynchronous-programming/22-async-await/README.zh-TW.md)。
 
@@ -24,7 +24,7 @@ ASP.NET Core 是 .NET 寫網站與 Web API 的框架。一個 HTTP 請求進來�
 `WebApplication.CreateBuilder(args)` 就是[第 38 章](../38-generic-host/README.zh-TW.md)的主機，再加上網頁伺服器 Kestrel。所以依賴注入、設定來源的順序、`IOptions`、日誌和背景服務都一樣，差別是每個 HTTP 請求會自動建立一個 scope。範例第 5 段在同一個請求裡拿兩次 `RequestId`，是同一個物件；下一個請求就換了一個。
 
 - **登記服務**（`builder.Services...`）要在 `Build()` 之前，之後容器就固定了。
-- **`Singleton` 會同時被很多請求使用**，裡面的資料要能安全地多執行緒存取，所以範例的 `DrinkStore` 用 `ConcurrentDictionary`（見[第 33 章](../33-dictionary-vs-concurrent-dictionary/README.zh-TW.md)）。這只是示範，真實的資料放資料庫（見[第 40 章](../40-ef-core/README.zh-TW.md)）。
+- **`Singleton` 會同時被很多請求使用**，裡面的資料要能安全地多執行緒存取，所以範例的 `DrinkStore` 用 `ConcurrentDictionary`（見[第 33 章](../33-dictionary-vs-concurrent-dictionary/README.zh-TW.md)）。這只是示範，真實的資料放資料庫（見[第 41 章](../41-ef-core/README.zh-TW.md)）。
 
 #### 中介軟體管線
 
@@ -39,7 +39,7 @@ ASP.NET Core 是 .NET 寫網站與 Web API 的框架。一個 HTTP 請求進來�
 | 3 | `UseStaticFiles` | 找到檔案就直接回應，後面不必執行 |
 | 4 | `UseCors` | 要在驗證之前 |
 | 5 | `UseAuthentication` | 先知道是誰 |
-| 6 | `UseAuthorization` | 再決定能不能做 |
+| 6 | `UseAuthorization` | 再決定能不能做（見[第 40 章](../40-authentication-and-authorization/README.zh-TW.md)） |
 | 7 | 自己的中介軟體與端點 | |
 
 實測把會丟例外的中介軟體放在 `UseExceptionHandler` 前面，客戶端得到的是沒有內容的 500；放在後面才得到 `ProblemDetails`。
@@ -94,7 +94,7 @@ Minimal API 依下面的順序推斷：
 
 在型別上用 `[Required]`、`[StringLength]`、`[Range]` 等標記寫規則，呼叫 `AddValidation()`（.NET 10 起）後，不合格的請求在進入端點之前就回 400，並列出每個欄位的問題。檢查的程式碼由原始碼產生器在編譯時產生。
 
-- **沒有呼叫 `AddValidation()` 時標記完全沒有作用**。實測空白的名稱與 0 元照樣通過，沒有警告也沒有日誌。所以值得寫一個送出錯誤資料的整合測試（見[第 44 章](../44-integration-testing/README.zh-TW.md)）。
+- **沒有呼叫 `AddValidation()` 時標記完全沒有作用**。實測空白的名稱與 0 元照樣通過，沒有警告也沒有日誌。所以值得寫一個送出錯誤資料的整合測試（見[第 45 章](../45-integration-testing/README.zh-TW.md)）。
 - **C# 的「不可為 null」不等於必填**：JSON 沒有 `name` 時，`string Name` 會是 `null`，要加 `[Required]`。`int` 沒給會是 0，`[Required]` 擋不住，要用 `[Range]`、`required` 關鍵字，或改成 `int?` 再加 `[Required]`。
 - **規則需要查資料庫**：.NET 11 起可以繼承 `AsyncValidationAttribute` 寫非同步的檢查。和目前狀態有關的規則（庫存、是否重複）在檢查之後仍可能改變，最後還是要靠資料庫的約束。
 - **輸入用自己的型別**：`NewDrink` 沒有 `Id`，呼叫的人就不能指定編號。直接用資料庫的實體類別接收，等於讓外面的人能改任何欄位。
@@ -104,7 +104,7 @@ Minimal API 依下面的順序推斷：
 `ProblemDetails` 是 HTTP API 錯誤的標準格式（RFC 9457），有 `type`、`title`、`status`、`detail` 等欄位。統一用它，呼叫的人只要寫一種錯誤處理。三個部分要一起用：
 
 - **`AddProblemDetails()`**：登記產生這個格式的服務。
-- **`UseExceptionHandler()`**：接住沒有處理的例外，回 500。內容**不含例外訊息**，範例的「資料庫密碼是 1234」不會送出去；詳細內容寫在日誌裡，用 `traceId` 對照（見[第 42 章](../42-observability/README.zh-TW.md)）。
+- **`UseExceptionHandler()`**：接住沒有處理的例外，回 500。內容**不含例外訊息**，範例的「資料庫密碼是 1234」不會送出去；詳細內容寫在日誌裡，用 `traceId` 對照（見[第 43 章](../43-observability/README.zh-TW.md)）。
 - **`UseStatusCodePages()`**：替沒有內容的 4xx、5xx 補上 `ProblemDetails`。沒有它，404 的內容是空的。
 
 預期會發生的例外可以實作 `IExceptionHandler`，轉成合適的狀態碼。範例把 `SoldOutException` 轉成 409；其他例外傳回 `false`，交給預設處理。能預期的結果最好直接回傳（例如找不到就 `NotFound()`），例外留給中斷流程的情況。
@@ -123,7 +123,7 @@ Development 環境會自動顯示例外的詳細內容，方便除錯，所以�
 
 兩種可以放在同一個專案，共用中介軟體、路由和容器。範例第 6 段用 Controller 做同樣的事，回應也相同。`[ApiController]` 不能省：實測拿掉之後，不合格的輸入照樣進到方法裡，要自己檢查 `ModelState.IsValid`。
 
-端點一多，`Program.cs` 會變得很長。把同一組的對應寫成擴充方法，例如 `app.MapDrinks()`，每個功能一個檔案（和[第 14 章](../../02-fundamentals/14-vertical-slice-architecture/README.zh-TW.md)的切片很合）。商業規則放在一般的類別裡，端點只負責把 HTTP 轉成方法呼叫，規則才能用[第 43 章](../43-unit-testing/README.zh-TW.md)的單元測試檢查。
+端點一多，`Program.cs` 會變得很長。把同一組的對應寫成擴充方法，例如 `app.MapDrinks()`，每個功能一個檔案（和[第 14 章](../../02-fundamentals/14-vertical-slice-architecture/README.zh-TW.md)的切片很合）。商業規則放在一般的類別裡，端點只負責把 HTTP 轉成方法呼叫，規則才能用[第 44 章](../44-unit-testing/README.zh-TW.md)的單元測試檢查。
 
 ### 範例程式
 
@@ -443,8 +443,8 @@ cd 07-advanced-topics/39-aspnet-core-web-api
 dotnet run
 ```
 
-想看一個會持續執行、接資料庫的 API，見[第 44 章](../44-integration-testing/README.zh-TW.md)。
+想看一個會持續執行、接資料庫的 API，見[第 45 章](../45-integration-testing/README.zh-TW.md)。
 
 ---
 
-[← 上一章](../38-generic-host/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../40-ef-core/README.zh-TW.md)
+[← 上一章](../38-generic-host/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../40-authentication-and-authorization/README.zh-TW.md)

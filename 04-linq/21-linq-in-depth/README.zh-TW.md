@@ -46,7 +46,7 @@
 | 在哪裡執行 | 程式的記憶體裡 | 由提供者決定，例如 EF Core 翻譯成 SQL 給資料庫 |
 | 能用什麼方法 | 任何 C# 方法 | 只有提供者翻譯得了的 |
 
-用哪一個 `Where` 由**變數宣告的型別**決定，不看裡面實際是什麼物件。範例第 3 段只是把同一個 `table` 放進 `IEnumerable<int>` 變數，之後的 `Where` 就不再是查詢的一部分。換成 EF Core，`IQueryable` 的寫法會送出 `WHERE "Price" > 60`；先變成 `IEnumerable` 再篩選，SQL 就沒有 `WHERE`，整張表都會搬到程式裡再挑。所以查資料庫時，篩選、排序、分頁要在變成 `IEnumerable` 或 `ToList()` 之前做完。表達式樹見[第 29 章](../../07-advanced-topics/29-expression-trees/README.zh-TW.md)，EF Core 見[第 40 章](../../07-advanced-topics/40-ef-core/README.zh-TW.md)。
+用哪一個 `Where` 由**變數宣告的型別**決定，不看裡面實際是什麼物件。範例第 3 段只是把同一個 `table` 放進 `IEnumerable<int>` 變數，之後的 `Where` 就不再是查詢的一部分。換成 EF Core，`IQueryable` 的寫法會送出 `WHERE "Price" > 60`；先變成 `IEnumerable` 再篩選，SQL 就沒有 `WHERE`，整張表都會搬到程式裡再挑。所以查資料庫時，篩選、排序、分頁要在變成 `IEnumerable` 或 `ToList()` 之前做完。表達式樹見[第 29 章](../../07-advanced-topics/29-expression-trees/README.zh-TW.md)，EF Core 見[第 41 章](../../07-advanced-topics/41-ef-core/README.zh-TW.md)。
 
 #### `First`、`Single` 與它們的 `OrDefault`
 

@@ -119,7 +119,7 @@ From outside the program, use `dotnet-counters` to watch a running process live 
 dotnet-counters monitor --name 30-garbage-collection --counters System.Runtime[dotnet.gc.collections,dotnet.gc.heap.total_allocated,dotnet.gc.last_collection.heap.size]
 ```
 
-`dotnet.gc.collections` lists collection counts for `gen0`/`gen1`/`gen2`, and `dotnet.gc.last_collection.heap.size` lists the size of `gen0`, `gen1`, `gen2`, `loh`, and `poh`. These `System.Runtime` metrics are available starting with .NET 9; for apps on .NET 8 or earlier, the tool falls back to the older EventCounters (such as `gen-0-gc-count`). `dotnet-counters` is meant for long-running programs such as web services; this chapter's example finishes in under a second, so it wasn't actually observed with the tool. For real output, and for finding what keeps memory alive with `dotnet-gcdump` and `dotnet-dump`, see [Chapter 42](../42-observability/README.md).
+`dotnet.gc.collections` lists collection counts for `gen0`/`gen1`/`gen2`, and `dotnet.gc.last_collection.heap.size` lists the size of `gen0`, `gen1`, `gen2`, `loh`, and `poh`. These `System.Runtime` metrics are available starting with .NET 9; for apps on .NET 8 or earlier, the tool falls back to the older EventCounters (such as `gen-0-gc-count`). `dotnet-counters` is meant for long-running programs such as web services; this chapter's example finishes in under a second, so it wasn't actually observed with the tool. For real output, and for finding what keeps memory alive with `dotnet-gcdump` and `dotnet-dump`, see [Chapter 43](../43-observability/README.md).
 
 #### Results measured with BenchmarkDotNet
 
@@ -436,7 +436,7 @@ The output, section by section (the sizes, counts, and times in sections 3 and 7
 
 ### Common mistakes
 
-- **Forgetting `Dispose` and expecting the GC to handle it**: the GC never calls `Dispose`; it only runs the finalizer much later (or never). Always put objects that implement `IDisposable`, such as files, connections, and `ThreadLocal<T>` (see [Chapter 36](../36-lazy-and-thread-local/README.md)), in `using`. `HttpClient` is the exception: don't create and dispose one per request; see [Chapter 41](../41-ihttpclientfactory/README.md).
+- **Forgetting `Dispose` and expecting the GC to handle it**: the GC never calls `Dispose`; it only runs the finalizer much later (or never). Always put objects that implement `IDisposable`, such as files, connections, and `ThreadLocal<T>` (see [Chapter 36](../36-lazy-and-thread-local/README.md)), in `using`. `HttpClient` is the exception: don't create and dispose one per request; see [Chapter 42](../42-ihttpclientfactory/README.md).
 - **Writing your own finalizer around a native resource**: it's easy to get wrong, and the object has to survive an extra collection. Use `SafeHandle` instead. A class that holds only managed resources needs no finalizer at all.
 - **Writing an empty finalizer**: every object with a finalizer is registered in the finalization queue, so an empty finalizer just slows down allocation and collection for nothing (see the benchmarks below).
 - **Touching other managed objects in a finalizer**: they may already have been finalized. A finalizer (`Dispose(false)`) should release only native resources.

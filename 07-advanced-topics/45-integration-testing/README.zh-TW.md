@@ -1,10 +1,10 @@
-# 第 44 章：整合測試（`WebApplicationFactory`、Testcontainers）
+# 第 45 章：整合測試（`WebApplicationFactory`、Testcontainers）
 
 [English](README.md) ｜ 繁體中文
 
 每個零件單獨測都沒問題，裝在一起卻不能用：網址對不上、JSON 欄位名稱不同、資料庫不接受這筆資料。單元測試把外部依賴換成假的，所以看不到這類問題。這一章在測試裡啟動一個完整的 ASP.NET Core 應用程式，用真的 HTTP 請求測它，再用 Testcontainers 開一個真的 PostgreSQL，看看只用 SQLite 測會漏掉什麼。
 
-前置知識：[第 39 章 ASP.NET Core Web API](../39-aspnet-core-web-api/README.zh-TW.md)、[第 43 章單元測試](../43-unit-testing/README.zh-TW.md)、[第 40 章 EF Core](../40-ef-core/README.zh-TW.md)、[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)（依賴注入與設定）。
+前置知識：[第 39 章 ASP.NET Core Web API](../39-aspnet-core-web-api/README.zh-TW.md)、[第 44 章單元測試](../44-unit-testing/README.zh-TW.md)、[第 41 章 EF Core](../41-ef-core/README.zh-TW.md)、[第 38 章 Generic Host](../38-generic-host/README.zh-TW.md)（依賴注入與設定）。
 
 ### 重點摘要
 
@@ -95,8 +95,8 @@
 
 | 專案 | 內容 |
 | --- | --- |
-| `07-advanced-topics/44-integration-testing` | 被測的程式，一個小型的訂單 API |
-| `tests/44-integration-testing-tests` | MSTest 的整合測試 |
+| `07-advanced-topics/45-integration-testing` | 被測的程式，一個小型的訂單 API |
+| `tests/45-integration-testing-tests` | MSTest 的整合測試 |
 
 被測的程式（`Program.cs`）使用 Web 專案的 SDK（`Microsoft.NET.Sdk.Web`），多參考 SQLite 與 PostgreSQL 的 EF Core 套件：
 
@@ -217,7 +217,7 @@ Location: /orders/1
 {"title":"One or more validation errors occurred.","status":400,"errors":{"Cups":["The field Cups must be between 1 and 100."]}}
 ```
 
-測試（[`tests/44-integration-testing-tests/Tests.cs`](../../tests/44-integration-testing-tests/Tests.cs)）：
+測試（[`tests/45-integration-testing-tests/Tests.cs`](../../tests/45-integration-testing-tests/Tests.cs)）：
 
 ```csharp
 using System.Net;
@@ -428,22 +428,22 @@ Passed!  - Failed:     0, Passed:     7, Skipped:     7, Total:    14
 範例程式放在 [`Program.cs`](Program.cs)。第一次建置時會從 NuGet 下載套件；沒有設定連線字串時使用記憶體裡的 SQLite，不需要資料庫，資料在程式結束後消失。
 
 ```
-cd 07-advanced-topics/44-integration-testing
+cd 07-advanced-topics/45-integration-testing
 dotnet run -- --urls http://localhost:5039
 ```
 
 測試在根目錄執行。有 Docker 時，第一次會下載 `postgres:19.0-alpine`（約 450 MB）和 Ryuk 的映像檔：
 
 ```
-dotnet test tests/44-integration-testing-tests
+dotnet test tests/45-integration-testing-tests
 ```
 
 只跑不需要 Docker 的測試：
 
 ```
-dotnet test tests/44-integration-testing-tests --filter "FullyQualifiedName~Sqlite"
+dotnet test tests/45-integration-testing-tests --filter "FullyQualifiedName~Sqlite"
 ```
 
 ---
 
-[← 上一章](../43-unit-testing/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/45-roslyn-sdk/README.zh-TW.md)
+[← 上一章](../44-unit-testing/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/46-roslyn-sdk/README.zh-TW.md)

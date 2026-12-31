@@ -1,4 +1,4 @@
-# Chapter 40: Data access with EF Core: tracking, N+1, transactions and concurrency conflicts
+# Chapter 41: Data access with EF Core: tracking, N+1, transactions and concurrency conflicts
 
 English ｜ [繁體中文](README.zh-TW.md)
 
@@ -464,7 +464,7 @@ The `RETURNING 1` in the SQL is how the SQLite provider finds out whether a row 
 - **Building SQL by joining strings**: `FromSqlRaw("... WHERE Name = '" + name + "'")` is open to SQL injection. Use `FromSql($"... WHERE Name = {name}")`, which turns the interpolated parts into parameters.
 - **Assuming `DbUpdateConcurrencyException` always protects you**: without a concurrency token, an entity isn't checked for changed values, and the last one to save overwrites the others.
 - **Opening your own transaction with automatic retries on (such as `EnableRetryOnFailure`)**: the two can't be combined directly; wrap the whole transaction with `CreateExecutionStrategy()` so that it's retried as a unit.
-- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, and for testing against a real PostgreSQL with Testcontainers, see [Chapter 44](../44-integration-testing/README.md)).
+- **Testing with SQLite or the InMemory provider and assuming the production database will behave the same**: SQL, types and limits differ between databases, and the official documentation advises against testing with the InMemory provider. Test important queries against the database you really use (for how unit and integration tests divide the work, and for testing against a real PostgreSQL with Testcontainers, see [Chapter 45](../45-integration-testing/README.md)).
 
 ### Sources and further reading
 
@@ -489,10 +489,10 @@ All links were opened and checked on 2026-12-31. The tracking behavior, the numb
 This folder is a runnable console project; the example code is in [`Program.cs`](Program.cs). The first build downloads the `Microsoft.EntityFrameworkCore.Sqlite` package (which includes SQLite) from NuGet; running it needs no network and no database installation.
 
 ```
-cd 07-advanced-topics/40-ef-core
+cd 07-advanced-topics/41-ef-core
 dotnet run
 ```
 
 ---
 
-[← Previous](../39-aspnet-core-web-api/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../41-ihttpclientfactory/README.md)
+[← Previous](../40-authentication-and-authorization/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../42-ihttpclientfactory/README.md)

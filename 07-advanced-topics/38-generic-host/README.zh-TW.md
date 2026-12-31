@@ -47,7 +47,7 @@ Web 程式用的 `WebApplication.CreateBuilder(args)` 有同樣的 `Services`、
 
 階層用冒號表示，例如 `Shop:PageSize`；環境變數改用兩個底線 `Shop__PageSize`，因為有些平台的環境變數名稱不能有冒號。範例的四個鍵各由不同的來源決定，並印出是誰提供的：`Title` 只有基本檔有，`PageSize` 四個來源都有，最後由命令列參數決定。
 
-密碼和連線字串不要寫進會提交到 Git 的 `appsettings.json`。
+密碼和連線字串不要寫進會提交到 Git 的 `appsettings.json`，該放哪裡見[第 40 章](../40-authentication-and-authorization/README.zh-TW.md)。
 
 #### 生命週期陷阱：`Singleton` 抓住 `Scoped`
 
@@ -86,7 +86,7 @@ Options 模式把一段設定對應到一個類別，用的人拿到的是有型
 - `$"訂單 {orderId} ..."`：`State` 裡只有一整串文字，沒辦法查「`OrderId` 是 1001 的所有日誌」；而且就算這個等級沒有開啟，字串還是會先組好
 - `"訂單 {OrderId} ...", orderId`：`State` 裡有 `OrderId` 與 `Amount` 欄位
 
-[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 45 章](../../08-roslyn-sdk/45-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 42 章](../42-observability/README.zh-TW.md)。
+[第 30 章](../30-garbage-collection/README.zh-TW.md)提過短命的小物件也有成本。寫得很頻繁的日誌，可以用 `[LoggerMessage]`：在 `partial` 方法上標記範本，由原始碼產生器（見[第 46 章](../../08-roslyn-sdk/46-roslyn-sdk/README.zh-TW.md)）在編譯時寫好內容，避免數值裝箱（boxing）和執行時解析範本。日誌怎麼和追蹤、指標對起來，見[第 43 章](../43-observability/README.zh-TW.md)。
 
 另外兩個常用功能：
 
@@ -428,7 +428,7 @@ FailingWorker 出錯，主機停止，RunAsync 丟出：連不到訂單資料庫
 
 ### 常見錯誤
 
-- **`Singleton` 注入 `Scoped` 的服務，例如 `DbContext`**：Production 不會報錯，只會出現「資料怎麼是別人的」這類怪問題。注入 `IServiceScopeFactory`，並在 Development 環境跑過一次；`DbContext` 還可以改用工廠，見[第 40 章](../40-ef-core/README.zh-TW.md)。
+- **`Singleton` 注入 `Scoped` 的服務，例如 `DbContext`**：Production 不會報錯，只會出現「資料怎麼是別人的」這類怪問題。注入 `IServiceScopeFactory`，並在 Development 環境跑過一次；`DbContext` 還可以改用工廠，見[第 41 章](../41-ef-core/README.zh-TW.md)。
 - **從 `host.Services` 直接拿 `Scoped` 服務**：沒有開 scope，等於把它變成 `Singleton`，到程式結束才釋放。先 `CreateScope()`，再從 `scope.ServiceProvider` 拿。
 - **找不到 `appsettings.json` 卻沒有任何錯誤**：預設的設定檔是選用的（optional），找不到就略過。內容根目錄是目前的工作目錄，從別的資料夾執行時就找不到；主控台專案要讓檔案出現在輸出資料夾，還得在 `.csproj` 設定 `CopyToOutputDirectory`。
 - **改了 `appsettings.json` 卻沒有生效**：先看是不是被環境變數或命令列參數蓋掉，再看用的是不是 `IOptions<T>`。

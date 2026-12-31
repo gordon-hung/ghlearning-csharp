@@ -47,7 +47,7 @@ When the same key appears in several sources, the one added last wins:
 
 Levels are separated by colons, as in `Shop:PageSize`. Environment variables use two underscores instead, `Shop__PageSize`, because some platforms don't allow colons in their names. In the example, each of the four keys is decided by a different source, and the program prints which one supplied it: only the base file has `Title`, while all four sources have `PageSize`, which the command-line argument decides.
 
-Don't put passwords or connection strings in an `appsettings.json` that gets committed to Git.
+Don't put passwords or connection strings in an `appsettings.json` that gets committed to Git; [Chapter 40](../40-authentication-and-authorization/README.md) covers where to keep them.
 
 #### The lifetime trap: a `Singleton` capturing a `Scoped` service
 
@@ -86,7 +86,7 @@ Logs aren't only read by people; they're also sent to log systems and searched. 
 - `$"Order {orderId} ..."`: `State` holds a single piece of text, so you can't search for "every log where `OrderId` is 1001"; the string is also built even when that level is turned off
 - `"Order {OrderId} ...", orderId`: `State` has `OrderId` and `Amount` fields
 
-[Chapter 30](../30-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 45](../../08-roslyn-sdk/45-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time. For linking logs to traces and metrics, see [Chapter 42](../42-observability/README.md).
+[Chapter 30](../30-garbage-collection/README.md) explained that short-lived small objects have a cost too. For logs written very often, use `[LoggerMessage]`: put the template on a `partial` method, and a source generator (see [Chapter 46](../../08-roslyn-sdk/46-roslyn-sdk/README.md)) writes the body at compile time, which avoids boxing values and parsing the template at run time. For linking logs to traces and metrics, see [Chapter 43](../43-observability/README.md).
 
 Two more features you'll use often:
 
@@ -430,7 +430,7 @@ In order, the output shows: the value of each key and the source that supplied i
 
 ### Common mistakes
 
-- **Injecting a `Scoped` service such as `DbContext` into a `Singleton`**: Production reports no error, only odd problems like "why is this someone else's data". Inject `IServiceScopeFactory`, and run in the Development environment at least once; for a `DbContext` you can also use a factory, see [Chapter 40](../40-ef-core/README.md).
+- **Injecting a `Scoped` service such as `DbContext` into a `Singleton`**: Production reports no error, only odd problems like "why is this someone else's data". Inject `IServiceScopeFactory`, and run in the Development environment at least once; for a `DbContext` you can also use a factory, see [Chapter 41](../41-ef-core/README.md).
 - **Getting a `Scoped` service straight from `host.Services`**: without a scope it effectively becomes a `Singleton`, released only when the program ends. Call `CreateScope()` first and use `scope.ServiceProvider`.
 - **`appsettings.json` isn't found, and nothing tells you**: the default settings files are optional and skipped when missing. The content root is the current working directory, so running from another folder misses the file; in a console project you also need `CopyToOutputDirectory` in the `.csproj` for the file to appear in the output folder.
 - **Editing `appsettings.json` has no effect**: first check whether an environment variable or command-line argument overrides it, then whether the code uses `IOptions<T>`.
