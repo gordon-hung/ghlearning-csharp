@@ -78,7 +78,7 @@
 
 #### 適用情境
 
-- **`Channel<T>`**：ASP.NET Core 背景服務的工作佇列、把 Web API 收到的請求交給背景處理、非同步的串流處理。生產者和消費者都是 `async` 時的預設選擇，滿了怎麼辦也能明確指定。
+- **`Channel<T>`**：ASP.NET Core 背景服務（見[第 34 章](../34-generic-host/README.zh-TW.md)）的工作佇列、把 Web API 收到的請求交給背景處理、非同步的串流處理。生產者和消費者都是 `async` 時的預設選擇，滿了怎麼辦也能明確指定。
 - **TPL Dataflow**：資料要經過好幾個處理步驟（下載 → 解析 → 寫入資料庫），每一步要各自控制平行度與容量時。`BufferBlock<T>` 只是其中最單純的區塊，Dataflow 的價值在 `TransformBlock`、`ActionBlock` 串成的管線。
 - **`BlockingCollection<T>`**：已經是同步、以執行緒為單位設計的程式（例如固定幾條工作執行緒），或需要指定底層集合（`ConcurrentStack<T>` 做後進先出）。
 - **`ConcurrentQueue<T>`**：多條執行緒都要放東西進去、之後再統一處理，不需要「等資料」的情境，例如收集記錄或統計資料。要拿它當會等待的佇列，就得像範例一樣自己補上等待與完成，通常不如直接用 `Channel<T>`。

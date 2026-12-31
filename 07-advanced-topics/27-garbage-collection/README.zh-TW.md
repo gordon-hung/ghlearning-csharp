@@ -434,7 +434,7 @@ sealed class NativeBuffer : IDisposable
 
 ### 常見錯誤
 
-- **忘了 `Dispose`，以為 GC 會處理**：GC 不會呼叫 `Dispose`，只會在很久以後（甚至永遠不會）執行 finalizer。檔案、連線、`ThreadLocal<T>`（見[第 33 章](../33-lazy-and-thread-local/README.zh-TW.md)）這類實作 `IDisposable` 的物件，一律用 `using`。`HttpClient` 是例外：不要每個請求建立再釋放一個，見[第 34 章](../34-ihttpclientfactory/README.zh-TW.md)。
+- **忘了 `Dispose`，以為 GC 會處理**：GC 不會呼叫 `Dispose`，只會在很久以後（甚至永遠不會）執行 finalizer。檔案、連線、`ThreadLocal<T>`（見[第 33 章](../33-lazy-and-thread-local/README.zh-TW.md)）這類實作 `IDisposable` 的物件，一律用 `using`。`HttpClient` 是例外：不要每個請求建立再釋放一個，見[第 35 章](../35-ihttpclientfactory/README.zh-TW.md)。
 - **自己寫 finalizer 包原生資源**：容易寫錯，物件也要多撐一次回收。改用 `SafeHandle`。只有受控資源的類別完全不需要 finalizer。
 - **寫空的 finalizer**：每個有 finalizer 的物件都會登記到 finalization 佇列，空的 finalizer 只會白白拖慢配置與回收（見下方量測）。
 - **在 finalizer 裡存取其他受控物件**：它們可能已經先被 finalize 了。finalizer（`Dispose(false)`）只釋放原生資源。

@@ -436,7 +436,7 @@ The output, section by section (the sizes, counts, and times in sections 3 and 7
 
 ### Common mistakes
 
-- **Forgetting `Dispose` and expecting the GC to handle it**: the GC never calls `Dispose`; it only runs the finalizer much later (or never). Always put objects that implement `IDisposable`, such as files, connections, and `ThreadLocal<T>` (see [Chapter 33](../33-lazy-and-thread-local/README.md)), in `using`. `HttpClient` is the exception: don't create and dispose one per request; see [Chapter 34](../34-ihttpclientfactory/README.md).
+- **Forgetting `Dispose` and expecting the GC to handle it**: the GC never calls `Dispose`; it only runs the finalizer much later (or never). Always put objects that implement `IDisposable`, such as files, connections, and `ThreadLocal<T>` (see [Chapter 33](../33-lazy-and-thread-local/README.md)), in `using`. `HttpClient` is the exception: don't create and dispose one per request; see [Chapter 35](../35-ihttpclientfactory/README.md).
 - **Writing your own finalizer around a native resource**: it's easy to get wrong, and the object has to survive an extra collection. Use `SafeHandle` instead. A class that holds only managed resources needs no finalizer at all.
 - **Writing an empty finalizer**: every object with a finalizer is registered in the finalization queue, so an empty finalizer just slows down allocation and collection for nothing (see the benchmarks below).
 - **Touching other managed objects in a finalizer**: they may already have been finalized. A finalizer (`Dispose(false)`) should release only native resources.

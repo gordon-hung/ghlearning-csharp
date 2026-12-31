@@ -155,7 +155,7 @@ await foreach (int tick in TicksAsync(3))
 - **為什麼要這樣寫？** 後端程式大部分時間都在等網路和資料庫，等的時候去服務別的使用者，同一台伺服器就能接更多人。
 - **寫 `async void` 方法**：呼叫的人沒辦法 `await` 它，也接不到它丟出的例外。`async void` 只用在事件處理常式，其他一律回傳 `Task` 或 `Task<T>`。
 - **用 `.Result` 或 `.Wait()` 等結果**：會卡住執行緒，例外還會被包成 `AggregateException`，在 UI 程式裡甚至會死結（原因見[第 22 章](../22-advanced-async/README.zh-TW.md)）。用 `await`。
-- **拿到 `CancellationToken` 卻沒有往下傳**：取消只是「請求」，方法要把 token 傳給 `Task.Delay`、`HttpClient` 這類 API，或自己檢查，否則喊停也沒有用。`HttpClient` 該怎麼建立、怎麼設定逾時，見[第 34 章](../../07-advanced-topics/34-ihttpclientfactory/README.zh-TW.md)。
+- **拿到 `CancellationToken` 卻沒有往下傳**：取消只是「請求」，方法要把 token 傳給 `Task.Delay`、`HttpClient` 這類 API，或自己檢查，否則喊停也沒有用。`HttpClient` 該怎麼建立、怎麼設定逾時，見[第 35 章](../../07-advanced-topics/35-ihttpclientfactory/README.zh-TW.md)。
 - **在 `async` 程式裡用會卡住執行緒的佇列**：`BlockingCollection<T>` 的 `Take` 會佔住執行緒等資料。生產者和消費者都是 `async` 時改用 `Channel<T>`，見[第 31 章](../../07-advanced-topics/31-producer-consumer-queues/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀

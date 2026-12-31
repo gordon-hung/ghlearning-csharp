@@ -1,4 +1,4 @@
-# 第 35 章：單元測試（MSTest、xUnit、`TimeProvider` 與測試的品質）
+# 第 36 章：單元測試（MSTest、xUnit、`TimeProvider` 與測試的品質）
 
 [English](README.md) ｜ 繁體中文
 
@@ -26,9 +26,9 @@
 
 | 專案 | 內容 |
 | --- | --- |
-| `07-advanced-topics/35-unit-testing` | 被測的程式，也是可以執行的主控台專案 |
-| `tests/35-unit-testing-tests` | MSTest 版的測試，用 `ProjectReference` 參考第一個專案 |
-| `tests/35-unit-testing-xunit-tests` | xUnit 版的測試，同樣參考第一個專案 |
+| `07-advanced-topics/36-unit-testing` | 被測的程式，也是可以執行的主控台專案 |
+| `tests/36-unit-testing-tests` | MSTest 版的測試，用 `ProjectReference` 參考第一個專案 |
+| `tests/36-unit-testing-xunit-tests` | xUnit 版的測試，同樣參考第一個專案 |
 
 測試專案可以用 `dotnet new mstest` 建立。.NET 常見的測試框架有 MSTest、xUnit 和 NUnit，觀念相通，主要差在標記和 `Assert` 方法的名稱。下面先用 MSTest 說明，xUnit 的對應寫法見[MSTest 與 xUnit 怎麼選](#mstest-與-xunit-怎麼選)。測試專案只能使用被測專案裡 `public` 的型別，所以範例的類別都標了 `public`。
 
@@ -58,7 +58,7 @@
 | --- | --- |
 | `DateTime.Now`、`Task.Delay(時間)` | 傳入 `TimeProvider`，`Task.Delay(時間, clock)` |
 | 讀寫資料庫或檔案 | 傳入自己定義的小介面，例如 `IOrderStore` |
-| `new HttpClient()` | 傳入 `HttpClient`，測試時給它假的 handler（見[第 34 章](../34-ihttpclientfactory/README.zh-TW.md)） |
+| `new HttpClient()` | 傳入 `HttpClient`，測試時給它假的 handler（見[第 35 章](../35-ihttpclientfactory/README.zh-TW.md)） |
 | `Guid.NewGuid()`、亂數 | 傳入 `Func<Guid>` 或 `Random` |
 
 只換掉真正妨礙測試的那一個依賴就好，不需要把每個類別都配一個介面。`PriceCalculator` 這種純計算沒有外部依賴，直接測最簡單；把規則盡量寫成純計算，需要假物件的地方就會變少。
@@ -297,7 +297,7 @@ public class RetryingReceiptSender(IReceiptSender inner, TimeProvider clock)
 改壞：沒擋 0 杯：只呼叫不檢查 → 通過，只測 1 和 20 杯 → 通過，加上邊界與錯誤輸入 → 失敗
 ```
 
-MSTest 版的測試（[`tests/35-unit-testing-tests/Tests.cs`](../../tests/35-unit-testing-tests/Tests.cs)）：
+MSTest 版的測試（[`tests/36-unit-testing-tests/Tests.cs`](../../tests/36-unit-testing-tests/Tests.cs)）：
 
 ```csharp
 using Microsoft.Extensions.Time.Testing;
@@ -444,7 +444,7 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 
 `[assembly: Parallelize(...)]` 讓測試同時執行。前提是測試之間不共用會變動的資料，所以每個測試都自己建立假物件。
 
-xUnit 版的測試（[`tests/35-unit-testing-xunit-tests/Tests.cs`](../../tests/35-unit-testing-xunit-tests/Tests.cs)）：
+xUnit 版的測試（[`tests/36-unit-testing-xunit-tests/Tests.cs`](../../tests/36-unit-testing-xunit-tests/Tests.cs)）：
 
 ```csharp
 using Microsoft.Extensions.Time.Testing;
@@ -611,25 +611,25 @@ sealed class FakeReceiptSender(int failures) : IReceiptSender
 範例程式放在 [`Program.cs`](Program.cs)，在這個資料夾執行：
 
 ```
-cd 07-advanced-topics/35-unit-testing
+cd 07-advanced-topics/36-unit-testing
 dotnet run
 ```
 
 測試在根目錄執行，第一次會從 NuGet 下載套件：
 
 ```
-dotnet test tests/35-unit-testing-tests
-dotnet test tests/35-unit-testing-xunit-tests
+dotnet test tests/36-unit-testing-tests
+dotnet test tests/36-unit-testing-xunit-tests
 ```
 
-xUnit v3 的測試專案本身就是可以執行的程式，也能用 `dotnet run --project tests/35-unit-testing-xunit-tests` 執行。
+xUnit v3 的測試專案本身就是可以執行的程式，也能用 `dotnet run --project tests/36-unit-testing-xunit-tests` 執行。
 
 只跑名稱符合的測試：
 
 ```
-dotnet test tests/35-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
+dotnet test tests/36-unit-testing-tests --filter "FullyQualifiedName~HappyHour"
 ```
 
 ---
 
-[← 上一章](../34-ihttpclientfactory/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/36-roslyn-sdk/README.zh-TW.md)
+[← 上一章](../35-ihttpclientfactory/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/37-roslyn-sdk/README.zh-TW.md)

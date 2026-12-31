@@ -410,7 +410,7 @@ For the C# 7.0 and C# 8 features, see [Chapter 18](../../03-whats-new/18-csharp-
 - **Storing a `ValueTask` and awaiting it twice**: it sometimes happens to work, then gives wrong results or exceptions when the implementation changes. Analyzer rule CA2012 catches some cases.
 - **Leaving `[EnumeratorCancellation]` off the token of an `IAsyncEnumerable<T>` method**: the token passed to `WithCancellation` never arrives. The compiler gives warning CS8425.
 - **Wrapping database queries in `Task.Run` in ASP.NET Core**: requests already run on the thread pool, so this only adds a thread switch. Keep `Task.Run` for heavy computation that mustn't block a UI.
-- **Fire and forget (calling without waiting)**: nobody sees the exceptions, and the work is cut off when the program shuts down. For background work, put it in a queue from [Chapter 31](../../07-advanced-topics/31-producer-consumer-queues/README.md) and let a dedicated consumer run it.
+- **Fire and forget (calling without waiting)**: nobody sees the exceptions, and the work is cut off when the program shuts down. For background work, put it in a queue from [Chapter 31](../../07-advanced-topics/31-producer-consumer-queues/README.md) and let a dedicated consumer run it (write it as a `BackgroundService`; see [Chapter 34](../../07-advanced-topics/34-generic-host/README.md)).
 
 ### Sources and further reading
 

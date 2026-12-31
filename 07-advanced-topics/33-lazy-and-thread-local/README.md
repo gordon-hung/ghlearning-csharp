@@ -416,4 +416,4 @@ The whole run takes about 1 to 2 seconds. Multithreaded results can differ from 
 
 ---
 
-[← Previous](../32-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../34-ihttpclientfactory/README.md)
+[← Previous](../32-locking-in-dotnet/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../34-generic-host/README.md)
