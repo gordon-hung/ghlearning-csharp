@@ -1,12 +1,12 @@
-# 第 52 章的量測：發佈與部署
+# 第 54 章的量測：發佈與部署
 
 [English](README.md) ｜ 繁體中文
 
-[第 52 章：發佈與部署](../../07-advanced-topics/52-publishing-and-deployment/README.zh-TW.md)裡大小與啟動時間的依據，用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。量測程式在 [`Program.cs`](Program.cs)。
+[第 54 章：發佈與部署](../../07-advanced-topics/54-publishing-and-deployment/README.zh-TW.md)裡大小與啟動時間的依據，用 [BenchmarkDotNet](https://benchmarkdotnet.org/) 量測。量測程式在 [`Program.cs`](Program.cs)。
 
 ### 量測內容
 
-程式先把第 52 章的範例用六種模式各發佈一次，再量啟動時間：
+程式先把第 54 章的範例用六種模式各發佈一次，再量啟動時間：
 
 - `1 framework-dep.`：預設的 framework-dependent
 - `2 self-contained`：帶著 runtime
@@ -26,10 +26,10 @@
 
 ### 執行量測
 
-量測一定要用 Release 組態，全部跑完大約 2 分鐘。原生 AOT 需要 C++ 連結工具（見第 52 章）：
+量測一定要用 Release 組態，全部跑完大約 2 分鐘。原生 AOT 需要 C++ 連結工具（見第 54 章）：
 
 ```
-cd benchmarks/52-publishing-benchmarks
+cd benchmarks/54-publishing-benchmarks
 dotnet run -c Release
 ```
 
@@ -37,4 +37,4 @@ dotnet run -c Release
 
 ---
 
-[第 52 章](../../07-advanced-topics/52-publishing-and-deployment/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)
+[第 54 章](../../07-advanced-topics/54-publishing-and-deployment/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)

@@ -1,10 +1,10 @@
-# 第 52 章：發佈與部署（發佈模式、原生 AOT 與容器）
+# 第 54 章：發佈與部署（發佈模式、原生 AOT 與容器）
 
 [English](README.md) ｜ 繁體中文
 
 程式在自己的電腦跑得起來，只完成了一半；還要把它放到別的機器上，用那裡的設定執行，出問題時能被發現，更新時不打斷使用者。這一章用同一個小網站，實際走過各種發佈模式、原生 AOT 和容器映像檔，比較大小與啟動時間。
 
-前置知識：[第 43 章 Generic Host](../43-generic-host/README.zh-TW.md)（設定的來源與順序）、[第 44 章 ASP.NET Core Web API](../44-aspnet-core-web-api/README.zh-TW.md)、[第 42 章 System.Text.Json](../42-system-text-json/README.zh-TW.md)（原始碼產生器）。
+前置知識：[第 43 章 Generic Host](../43-generic-host/README.zh-TW.md)（設定的來源與順序）、[第 44 章 ASP.NET Core Web API](../44-aspnet-core-web-api/README.zh-TW.md)、[第 42 章 System.Text.Json](../42-system-text-json/README.zh-TW.md)（原始碼產生器）、[第 52 章 MSBuild](../52-msbuild/README.zh-TW.md)（專案檔的屬性與 `-p:`）。
 
 ### 重點摘要
 
@@ -49,7 +49,7 @@
 | 單一檔案＋修剪＋ReadyToRun | 5 | 40.9 MB | 185 ms |
 | 原生 AOT | 3 | 13.1 MB | 63 ms |
 
-量測環境：Intel Core i7-12700、Windows 11、.NET 11.0.1，完整報告見[量測專案](../../benchmarks/52-publishing-benchmarks/README.zh-TW.md)。換一台機器數字會不同，看相對的差距就好。
+量測環境：Intel Core i7-12700、Windows 11、.NET 11.0.1，完整報告見[量測專案](../../benchmarks/54-publishing-benchmarks/README.zh-TW.md)。換一台機器數字會不同，看相對的差距就好。
 
 - **只修剪反而最慢。** .NET 內建的程式庫原本就帶著預先編譯好的機器碼，修剪會改寫這些組件，那些機器碼就沒了，啟動時全部要重新 JIT。加上 ReadyToRun 重新編譯，啟動就變快，檔案也跟著變大。
 - **這個範例只對自己的程式碼開 ReadyToRun 幾乎沒有差別**（這項沒有放進量測專案），因為自己的程式碼很少，官方文件也這麼說。
@@ -100,8 +100,8 @@ WORKDIR /app
 COPY --from=build /app .
 USER $APP_UID
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./52-publishing-and-deployment", "healthcheck"]
-ENTRYPOINT ["./52-publishing-and-deployment"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./54-publishing-and-deployment", "healthcheck"]
+ENTRYPOINT ["./54-publishing-and-deployment"]
 CMD ["serve"]
 ```
 
@@ -110,7 +110,7 @@ CMD ["serve"]
 - **`ENTRYPOINT` 用陣列的寫法**，程式才會直接收到停止訊號。
 - **`.dockerignore`** 排除 `bin/`、`obj/`，避免把 Windows 上的建置結果帶進去。
 
-不用 AOT 時，第一階段改用 `sdk:11.0`、一般的 `dotnet publish`，第二階段改用 `aspnet:11.0-resolute-chiseled`，進入點改成 `["dotnet", "52-publishing-and-deployment.dll"]`。
+不用 AOT 時，第一階段改用 `sdk:11.0`、一般的 `dotnet publish`，第二階段改用 `aspnet:11.0-resolute-chiseled`，進入點改成 `["dotnet", "54-publishing-and-deployment.dll"]`。
 
 | 映像檔 | 基礎映像檔 | 下載大小 | 磁碟用量 | 裡面有 shell |
 | --- | --- | --- | --- | --- |
@@ -432,7 +432,7 @@ runtime：跟著程式一起發佈
 這個資料夾是一個 Web 專案，範例程式放在 [`Program.cs`](Program.cs)。示範只在 `127.0.0.1` 開由系統挑選的連接埠，跑完自動結束，不需要 Docker。
 
 ```
-cd 07-advanced-topics/52-publishing-and-deployment
+cd 07-advanced-topics/54-publishing-and-deployment
 dotnet run
 ```
 
@@ -440,7 +440,7 @@ dotnet run
 
 ```
 dotnet publish -c Release -r win-x64 -p:PublishAot=true
-bin/Release/net11.0/win-x64/publish/52-publishing-and-deployment.exe
+bin/Release/net11.0/win-x64/publish/54-publishing-and-deployment.exe
 ```
 
 建立容器並執行。`-p 127.0.0.1::8080` 讓 Docker 挑一個空的埠，用 `docker port` 查詢：
@@ -461,4 +461,4 @@ docker rmi learn-csharp-publishing:aot
 
 ---
 
-[← 上一章](../51-integration-testing/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/53-roslyn-sdk/README.zh-TW.md)
+[← 上一章](../53-nuget-and-dependencies/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../../08-roslyn-sdk/55-roslyn-sdk/README.zh-TW.md)

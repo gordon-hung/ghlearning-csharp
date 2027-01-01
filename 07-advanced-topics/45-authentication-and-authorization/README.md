@@ -100,7 +100,7 @@ Three techniques look alike but have different purposes:
 
 #### Known vulnerabilities in packages
 
-Security includes the packages you use, and **the packages they depend on**. `dotnet restore` checks and warns (NU1901–NU1904), and you can run `dotnet list package --vulnerable --include-transitive`. This chapter ran into one: `Microsoft.Bcl.Cryptography` 10.0.2, used indirectly by `JwtBearer` 11.0.1, has a high-severity denial-of-service vulnerability (CVE-2026-128145). Referencing the fixed 11.0.1 directly in the project file made the warning go away. Don't silence this kind of warning with `NoWarn`.
+Security includes the packages you use, and **the packages they depend on**. `dotnet restore` checks and warns (NU1901–NU1904), and you can run `dotnet list package --vulnerable --include-transitive`. This chapter ran into one: `Microsoft.Bcl.Cryptography` 10.0.2, used indirectly by `JwtBearer` 11.0.1, has a high-severity denial-of-service vulnerability (CVE-2026-128145). Referencing the fixed 11.0.1 directly in the project file made the warning go away. Don't silence this kind of warning with `NoWarn`. [Chapter 53](../53-nuget-and-dependencies/README.md) shows how to find who brought a package in, and the other ways to fix it.
 
 ### Example code
 

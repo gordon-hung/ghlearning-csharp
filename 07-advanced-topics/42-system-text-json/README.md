@@ -102,7 +102,7 @@ When the structure is fixed, defining a type is still better: the compiler tells
 
 #### The source generator
 
-By default, the serializer uses reflection at run time to find out which properties a type has. That's unreliable when you publish with trimming or Native AOT (see [Chapter 30](../30-reflection-and-attributes/README.md)). The solution is a `partial` class that derives from `JsonSerializerContext` and registers the types to convert with `[JsonSerializable(typeof(Drink))]`; the compiler then generates the code needed (for how source generators work, see [Chapter 53](../../08-roslyn-sdk/53-roslyn-sdk/README.md)).
+By default, the serializer uses reflection at run time to find out which properties a type has. That's unreliable when you publish with trimming or Native AOT (see [Chapter 30](../30-reflection-and-attributes/README.md)). The solution is a `partial` class that derives from `JsonSerializerContext` and registers the types to convert with `[JsonSerializable(typeof(Drink))]`; the compiler then generates the code needed (for how source generators work, see [Chapter 55](../../08-roslyn-sdk/55-roslyn-sdk/README.md)).
 
 - Pass `ShopJsonContext.Default.Drink` in the call, or set `TypeInfoResolver = ShopJsonContext.Default` in the options, which lets you combine it with your own `Encoder` and other settings.
 - **Types that aren't registered can't be converted**, and the exception only comes at run time. Types used by properties are included automatically, so you only register the outermost type.
@@ -360,7 +360,7 @@ In section 6 the derived class's own properties come before those of the base cl
 - [Microsoft Learn: Reflection versus source generation](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/reflection-vs-source-generation), [Use source generation](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/source-generation)
 - [Microsoft Learn: Migrate from Newtonsoft.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/migrate-from-newtonsoft) (the full table of differences)
 
-All links were opened and checked on 2026-12-31. The comparison with Newtonsoft.Json, the union types, converter precedence, the build warnings in a `PublishAot` project and the exception with reflection turned off were all run in scratch projects outside the repository (.NET 11, Newtonsoft.Json 13); for the results of really publishing with Native AOT, see [Chapter 52](../52-publishing-and-deployment/README.md). The cost of preparing options and the effect of source generation on startup come from the official documentation and weren't measured, so this chapter has no benchmark project.
+All links were opened and checked on 2026-12-31. The comparison with Newtonsoft.Json, the union types, converter precedence, the build warnings in a `PublishAot` project and the exception with reflection turned off were all run in scratch projects outside the repository (.NET 11, Newtonsoft.Json 13); for the results of really publishing with Native AOT, see [Chapter 54](../54-publishing-and-deployment/README.md). The cost of preparing options and the effect of source generation on startup come from the official documentation and weren't measured, so this chapter has no benchmark project.
 
 ### Run the example
 

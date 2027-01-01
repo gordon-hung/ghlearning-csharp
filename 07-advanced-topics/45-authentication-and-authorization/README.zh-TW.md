@@ -100,7 +100,7 @@ JWT（JSON Web Token）有三段，用 `.` 隔開：標頭、內容、簽章。�
 
 #### 套件的已知弱點
 
-安全也包括你用的套件，以及**套件自己依賴的套件**。`dotnet restore` 會檢查並警告（NU1901–NU1904），也可以執行 `dotnet list package --vulnerable --include-transitive`。這一章就遇到一個：`JwtBearer` 11.0.1 間接用到的 `Microsoft.Bcl.Cryptography` 10.0.2 有高風險的阻斷服務弱點（CVE-2026-128145）。解法是在專案檔直接參考修正過的 11.0.1，警告就消失了。不要用 `NoWarn` 關掉這類警告。
+安全也包括你用的套件，以及**套件自己依賴的套件**。`dotnet restore` 會檢查並警告（NU1901–NU1904），也可以執行 `dotnet list package --vulnerable --include-transitive`。這一章就遇到一個：`JwtBearer` 11.0.1 間接用到的 `Microsoft.Bcl.Cryptography` 10.0.2 有高風險的阻斷服務弱點（CVE-2026-128145）。解法是在專案檔直接參考修正過的 11.0.1，警告就消失了。不要用 `NoWarn` 關掉這類警告。怎麼找出是誰帶進來的、還有哪些修法，見[第 53 章](../53-nuget-and-dependencies/README.zh-TW.md)。
 
 ### 範例程式
 

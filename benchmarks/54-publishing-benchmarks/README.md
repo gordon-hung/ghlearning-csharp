@@ -1,12 +1,12 @@
-# Benchmarks for Chapter 52: Publishing and deployment
+# Benchmarks for Chapter 54: Publishing and deployment
 
 English ｜ [繁體中文](README.zh-TW.md)
 
-[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the sizes and startup times in [Chapter 52: Publishing and deployment](../../07-advanced-topics/52-publishing-and-deployment/README.md). The benchmark code is in [`Program.cs`](Program.cs).
+[BenchmarkDotNet](https://benchmarkdotnet.org/) measurements for the sizes and startup times in [Chapter 54: Publishing and deployment](../../07-advanced-topics/54-publishing-and-deployment/README.md). The benchmark code is in [`Program.cs`](Program.cs).
 
 ### What is measured
 
-The program first publishes the Chapter 52 example in six modes and then measures startup time:
+The program first publishes the Chapter 54 example in six modes and then measures startup time:
 
 - `1 framework-dep.`: the default, framework-dependent
 - `2 self-contained`: carries the runtime
@@ -26,10 +26,10 @@ How to read them: `Mean` is the average time. Starting a process is affected by 
 
 ### Run the benchmarks
 
-Benchmarks must run in the Release configuration; everything takes about 2 minutes. Native AOT needs the C++ linker tools (see Chapter 52):
+Benchmarks must run in the Release configuration; everything takes about 2 minutes. Native AOT needs the C++ linker tools (see Chapter 54):
 
 ```
-cd benchmarks/52-publishing-benchmarks
+cd benchmarks/54-publishing-benchmarks
 dotnet run -c Release
 ```
 
@@ -37,4 +37,4 @@ The published files go to the system's temporary folder and are deleted at the e
 
 ---
 
-[Chapter 52](../../07-advanced-topics/52-publishing-and-deployment/README.md) ｜ [Contents](../../README.md)
+[Chapter 54](../../07-advanced-topics/54-publishing-and-deployment/README.md) ｜ [Contents](../../README.md)

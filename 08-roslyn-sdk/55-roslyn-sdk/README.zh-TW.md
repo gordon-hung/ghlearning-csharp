@@ -1,4 +1,4 @@
-# 第 53 章：Roslyn SDK（語法樹、語意模型、分析器與原始碼產生器）
+# 第 55 章：Roslyn SDK（語法樹、語意模型、分析器與原始碼產生器）
 
 [English](README.md) ｜ 繁體中文
 
@@ -282,10 +282,10 @@ sealed class ClassListGenerator : IIncrementalGenerator
 這個資料夾就是一個可執行的主控台專案，範例程式放在 [`Program.cs`](Program.cs)。和其他範例不同，專案檔多了 `Microsoft.CodeAnalysis.CSharp` 套件的參考，第一次執行時 `dotnet` 會先下載套件。
 
 ```
-cd 08-roslyn-sdk/53-roslyn-sdk
+cd 08-roslyn-sdk/55-roslyn-sdk
 dotnet run
 ```
 
 ---
 
-[← 上一章](../../07-advanced-topics/52-publishing-and-deployment/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)
+[← 上一章](../../07-advanced-topics/54-publishing-and-deployment/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md)

@@ -446,4 +446,4 @@ dotnet test tests/51-integration-testing-tests --filter "FullyQualifiedName~Sqli
 
 ---
 
-[← Previous](../50-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../52-publishing-and-deployment/README.md)
+[← Previous](../50-unit-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../52-msbuild/README.md)

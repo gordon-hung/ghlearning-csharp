@@ -14,6 +14,6 @@ WORKDIR /app
 COPY --from=build /app .
 USER $APP_UID
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./52-publishing-and-deployment", "healthcheck"]
-ENTRYPOINT ["./52-publishing-and-deployment"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./54-publishing-and-deployment", "healthcheck"]
+ENTRYPOINT ["./54-publishing-and-deployment"]
 CMD ["serve"]

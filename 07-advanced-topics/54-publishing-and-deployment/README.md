@@ -1,10 +1,10 @@
-# Chapter 52: Publishing and deployment (publish modes, Native AOT and containers)
+# Chapter 54: Publishing and deployment (publish modes, Native AOT and containers)
 
 English ｜ [繁體中文](README.zh-TW.md)
 
 A program that runs on your own computer is only half finished. It also has to run on another machine with that machine's settings, show when something is wrong, and be updated without interrupting anyone. This chapter takes one small website through the publish modes, Native AOT and container images, and compares size and startup time.
 
-Background: [Chapter 43 The Generic Host](../43-generic-host/README.md) (configuration sources and their order), [Chapter 44 ASP.NET Core web APIs](../44-aspnet-core-web-api/README.md), [Chapter 42 System.Text.Json](../42-system-text-json/README.md) (the source generator).
+Background: [Chapter 43 The Generic Host](../43-generic-host/README.md) (configuration sources and their order), [Chapter 44 ASP.NET Core web APIs](../44-aspnet-core-web-api/README.md), [Chapter 42 System.Text.Json](../42-system-text-json/README.md) (the source generator), [Chapter 52 MSBuild](../52-msbuild/README.md) (properties in the project file and `-p:`).
 
 ### At a glance
 
@@ -49,7 +49,7 @@ The table publishes the same example six times. Startup time runs from starting 
 | Single file + trimmed + ReadyToRun | 5 | 40.9 MB | 185 ms |
 | Native AOT | 3 | 13.1 MB | 63 ms |
 
-Measured on an Intel Core i7-12700, Windows 11 and .NET 11.0.1; see the [benchmark project](../../benchmarks/52-publishing-benchmarks/README.md) for the full reports. Numbers differ between machines, so look at the relative differences.
+Measured on an Intel Core i7-12700, Windows 11 and .NET 11.0.1; see the [benchmark project](../../benchmarks/54-publishing-benchmarks/README.md) for the full reports. Numbers differ between machines, so look at the relative differences.
 
 - **Trimming alone is the slowest.** The libraries built into .NET come with precompiled machine code. Trimming rewrites those assemblies and the machine code is lost, so everything has to be JIT-compiled again at startup. Adding ReadyToRun compiles it again: startup gets faster and the files get larger.
 - **ReadyToRun on the example's own code alone made almost no difference** (this isn't in the benchmark project), because there is so little of it. The official documentation says the same.
@@ -100,8 +100,8 @@ WORKDIR /app
 COPY --from=build /app .
 USER $APP_UID
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./52-publishing-and-deployment", "healthcheck"]
-ENTRYPOINT ["./52-publishing-and-deployment"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["./54-publishing-and-deployment", "healthcheck"]
+ENTRYPOINT ["./54-publishing-and-deployment"]
 CMD ["serve"]
 ```
 
@@ -110,7 +110,7 @@ CMD ["serve"]
 - **Write `ENTRYPOINT` as an array**, so the program receives the stop signal directly.
 - **`.dockerignore`** leaves out `bin/` and `obj/`, so build output from Windows doesn't get in.
 
-Without AOT, use `sdk:11.0` and a plain `dotnet publish` in the first stage, `aspnet:11.0-resolute-chiseled` in the second, and `["dotnet", "52-publishing-and-deployment.dll"]` as the entry point.
+Without AOT, use `sdk:11.0` and a plain `dotnet publish` in the first stage, `aspnet:11.0-resolute-chiseled` in the second, and `["dotnet", "54-publishing-and-deployment.dll"]` as the entry point.
 
 | Image | Base image | Download size | Disk usage | Has a shell |
 | --- | --- | --- | --- | --- |
@@ -439,7 +439,7 @@ All links were opened and checked on 2026-12-31. The six publish modes and four 
 This folder is a web project; the example code is in [`Program.cs`](Program.cs). The demonstration only listens on `127.0.0.1`, on a port chosen by the system, ends by itself and doesn't need Docker.
 
 ```
-cd 07-advanced-topics/52-publishing-and-deployment
+cd 07-advanced-topics/54-publishing-and-deployment
 dotnet run
 ```
 
@@ -447,7 +447,7 @@ Publish as Native AOT and run it (Windows; needs the C++ tools, and downloads th
 
 ```
 dotnet publish -c Release -r win-x64 -p:PublishAot=true
-bin/Release/net11.0/win-x64/publish/52-publishing-and-deployment.exe
+bin/Release/net11.0/win-x64/publish/54-publishing-and-deployment.exe
 ```
 
 Build and run the container. `-p 127.0.0.1::8080` lets Docker choose a free port, which `docker port` shows:
@@ -470,4 +470,4 @@ Comments, prompts and output in the example code are in Traditional Chinese.
 
 ---
 
-[← Previous](../51-integration-testing/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/53-roslyn-sdk/README.md)
+[← Previous](../53-nuget-and-dependencies/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../../08-roslyn-sdk/55-roslyn-sdk/README.md)

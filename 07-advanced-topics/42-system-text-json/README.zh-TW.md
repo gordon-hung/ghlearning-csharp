@@ -102,7 +102,7 @@ C# 15 的聯集型別（`union`，見[第 9 章](../../02-fundamentals/09-inheri
 
 #### 原始碼產生器
 
-預設的做法是執行時用反射查出型別有哪些屬性。發佈時開啟修剪或原生 AOT，這種做法就不可靠了（見[第 30 章](../30-reflection-and-attributes/README.zh-TW.md)）。解法是寫一個繼承 `JsonSerializerContext` 的 `partial` 類別，用 `[JsonSerializable(typeof(Drink))]` 登記要轉換的型別，編譯器就會產生需要的程式碼（原始碼產生器的原理見[第 53 章](../../08-roslyn-sdk/53-roslyn-sdk/README.zh-TW.md)）。
+預設的做法是執行時用反射查出型別有哪些屬性。發佈時開啟修剪或原生 AOT，這種做法就不可靠了（見[第 30 章](../30-reflection-and-attributes/README.zh-TW.md)）。解法是寫一個繼承 `JsonSerializerContext` 的 `partial` 類別，用 `[JsonSerializable(typeof(Drink))]` 登記要轉換的型別，編譯器就會產生需要的程式碼（原始碼產生器的原理見[第 55 章](../../08-roslyn-sdk/55-roslyn-sdk/README.zh-TW.md)）。
 
 - 呼叫時傳入 `ShopJsonContext.Default.Drink`，或在選項設定 `TypeInfoResolver = ShopJsonContext.Default`，後者可以同時使用自己的 `Encoder` 等設定。
 - **沒有登記的型別不能轉換**，執行時才丟例外。屬性用到的型別會自動包含，只要登記最外層的型別。
@@ -349,7 +349,7 @@ partial class ShopJsonContext : JsonSerializerContext;
 - [Microsoft Learn：反射與原始碼產生的比較](https://learn.microsoft.com/zh-tw/dotnet/standard/serialization/system-text-json/reflection-vs-source-generation)、[使用原始碼產生](https://learn.microsoft.com/zh-tw/dotnet/standard/serialization/system-text-json/source-generation)
 - [Microsoft Learn：從 Newtonsoft.Json 移轉](https://learn.microsoft.com/zh-tw/dotnet/standard/serialization/system-text-json/migrate-from-newtonsoft)（完整的差異表）
 
-以上連結皆於 2026-12-31 實際開啟確認。和 Newtonsoft.Json 的比較、聯集型別、轉換器的優先順序、`PublishAot` 專案的建置警告與關閉反射後的例外，都在 repo 外的暫存專案（.NET 11、Newtonsoft.Json 13）實際執行過；實際發佈成原生 AOT 的結果見[第 52 章](../52-publishing-and-deployment/README.zh-TW.md)。選項的準備成本、原始碼產生器對啟動時間的影響都依官方文件，沒有另外量測，所以沒有量測專案。
+以上連結皆於 2026-12-31 實際開啟確認。和 Newtonsoft.Json 的比較、聯集型別、轉換器的優先順序、`PublishAot` 專案的建置警告與關閉反射後的例外，都在 repo 外的暫存專案（.NET 11、Newtonsoft.Json 13）實際執行過；實際發佈成原生 AOT 的結果見[第 54 章](../54-publishing-and-deployment/README.zh-TW.md)。選項的準備成本、原始碼產生器對啟動時間的影響都依官方文件，沒有另外量測，所以沒有量測專案。
 
 ### 執行範例
 

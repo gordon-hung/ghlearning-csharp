@@ -7,7 +7,7 @@ using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Running;
 
 // 用 Release 組態執行：dotnet run -c Release
-// 先用每一種模式發佈第 52 章的範例（原生 AOT 需要 C++ 連結工具），再量啟動時間；發佈的檔案放在暫存資料夾，跑完刪除
+// 先用每一種模式發佈第 54 章的範例（原生 AOT 需要 C++ 連結工具），再量啟動時間；發佈的檔案放在暫存資料夾，跑完刪除
 try
 {
     PublishModes.PublishAll();
@@ -40,8 +40,8 @@ public class StartupBenchmarks
 
 public static class PublishModes
 {
-    private const string App = "52-publishing-and-deployment";
-    public static readonly string Root = Path.Combine(Path.GetTempPath(), "learn-csharp-52-publish");
+    private const string App = "54-publishing-and-deployment";
+    public static readonly string Root = Path.Combine(Path.GetTempPath(), "learn-csharp-54-publish");
     private static readonly string Rid = RuntimeInformation.RuntimeIdentifier;
 
     public static readonly (string Name, string Options)[] All =
