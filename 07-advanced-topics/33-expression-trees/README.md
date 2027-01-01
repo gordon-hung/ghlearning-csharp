@@ -142,7 +142,7 @@ The output, in order:
 - **Calling `Compile()` every time you run it**: compiling is far slower than running; see the measurements above. Compile once and keep the delegate.
 - **Writing a statement body in an expression tree**: `x => { return x; }` can't be converted to an expression tree (CS0834); only a single expression is allowed.
 - **Using `?.` or assignment in an expression tree**: `s => s?.Length` doesn't compile (CS8072), and neither does `x => n = x` (CS0832).
-- **Expecting an `IQueryable<T>` query to translate anything**: a query provider only understands the nodes it supports. Calling your own method inside an EF Core query may not translate to SQL and fails only at run time (see [Chapter 45](../45-ef-core/README.md) for an example).
+- **Expecting an `IQueryable<T>` query to translate anything**: a query provider only understands the nodes it supports. Calling your own method inside an EF Core query may not translate to SQL and fails only at run time (see [Chapter 46](../46-ef-core/README.md) for an example).
 - **Turning an `IQueryable<T>` into an `IEnumerable<T>` too early**: for example, `ToList()` followed by `Where` filters in memory, so the database has to send the whole table first. Just declaring the variable as `IEnumerable<T>` has the same effect; see [Chapter 25](../../04-linq/25-linq-in-depth/README.md).
 
 ### Sources and further reading

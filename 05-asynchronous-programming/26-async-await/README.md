@@ -147,16 +147,16 @@ See the full example in [Chapter 22](../../03-whats-new/22-csharp-versions-7-to-
 ### Common mistakes
 
 - **Forgetting `await`**: calling `BoilWaterAsync();` without waiting may let the program end before the water boils, and the compiler only gives a warning. Treat yellow warnings like red errors.
-- **Trying to `await` inside a `lock`**: the compiler rejects it (CS1996). When code that awaits needs to run one caller at a time, use `SemaphoreSlim`; see [Chapter 39: Locking in .NET](../../07-advanced-topics/39-locking-in-dotnet/README.md).
-- **Passing data across `await` in a `ThreadLocal<T>` or `[ThreadStatic]` field**: code after `await` may continue on another thread and then reads that thread's value. To make data follow the async flow, use `AsyncLocal<T>`; see [Chapter 40: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](../../07-advanced-topics/40-lazy-and-thread-local/README.md).
+- **Trying to `await` inside a `lock`**: the compiler rejects it (CS1996). When code that awaits needs to run one caller at a time, use `SemaphoreSlim`; see [Chapter 40: Locking in .NET](../../07-advanced-topics/40-locking-in-dotnet/README.md).
+- **Passing data across `await` in a `ThreadLocal<T>` or `[ThreadStatic]` field**: code after `await` may continue on another thread and then reads that thread's value. To make data follow the async flow, use `AsyncLocal<T>`; see [Chapter 41: `Lazy<T>` vs `LazyInitializer` vs `ThreadLocal<T>`](../../07-advanced-topics/41-lazy-and-thread-local/README.md).
 - **Using `Thread.Sleep` instead of `Task.Delay`**: `Thread.Sleep` really blocks the whole thread; that's "standing at the stove doing nothing".
 - **Thinking `async` means "start a new thread"**: there's no need to dig into threads at this stage. Get the idea "don't hold up the program while waiting" solid first.
 - **`Stopwatch` not found**: add `using System.Diagnostics;` as the first line. `using` means "tell the compiler which toolbox to look in".
 - **Why write it this way?** Back-end programs spend most of their time waiting on the network and the database; serving other users during that wait lets the same server handle more people.
 - **Writing `async void` methods**: the caller can't `await` them and can't catch the exceptions they throw. Use `async void` only for event handlers (see [Chapter 29](../../06-csharp-concepts/29-delegates-and-events/README.md) for how); everywhere else return `Task` or `Task<T>`.
 - **Waiting with `.Result` or `.Wait()`**: it blocks the thread, and exceptions get wrapped in an `AggregateException`; in a UI program it can even deadlock (see [Chapter 27](../27-advanced-async/README.md) for why). Use `await`.
-- **Receiving a `CancellationToken` but not passing it on**: cancellation is only a request. The method has to pass the token to APIs such as `Task.Delay` or `HttpClient`, or check it itself; otherwise calling stop does nothing. For how to create an `HttpClient` and set timeouts, see [Chapter 46](../../07-advanced-topics/46-ihttpclientfactory/README.md).
-- **Using a thread-blocking queue in `async` code**: `BlockingCollection<T>`'s `Take` holds a thread while it waits for data. When both producer and consumer are `async`, use `Channel<T>` instead; see [Chapter 38](../../07-advanced-topics/38-producer-consumer-queues/README.md).
+- **Receiving a `CancellationToken` but not passing it on**: cancellation is only a request. The method has to pass the token to APIs such as `Task.Delay` or `HttpClient`, or check it itself; otherwise calling stop does nothing. For how to create an `HttpClient` and set timeouts, see [Chapter 47](../../07-advanced-topics/47-ihttpclientfactory/README.md).
+- **Using a thread-blocking queue in `async` code**: `BlockingCollection<T>`'s `Take` holds a thread while it waits for data. When both producer and consumer are `async`, use `Channel<T>` instead; see [Chapter 39](../../07-advanced-topics/39-producer-consumer-queues/README.md).
 
 ### Sources and further reading
 

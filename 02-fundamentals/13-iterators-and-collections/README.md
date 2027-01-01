@@ -48,7 +48,7 @@ If a `List` changes during iteration, the next `MoveNext()` throws `InvalidOpera
 | always sorted | `SortedSet<T>`, `SortedDictionary<TKey, TValue>` |
 | first in first out, last in first out | `Queue<T>`, `Stack<T>` |
 | take out by priority | `PriorityQueue<TElement, TPriority>` (equal priorities aren't guaranteed to come out in order) |
-| several threads changing it together | `ConcurrentDictionary` and others (see [Chapter 37](../../07-advanced-topics/37-dictionary-vs-concurrent-dictionary/README.md)) |
+| several threads changing it together | `ConcurrentDictionary` and others (see [Chapter 38](../../07-advanced-topics/38-dictionary-vs-concurrent-dictionary/README.md)) |
 
 `HashSet` and `Dictionary` use a hash code to jump straight to the place instead of searching one by one. To ignore case in strings, pass a comparer when creating the collection rather than calling `ToLower()` before every lookup.
 
@@ -89,7 +89,7 @@ All with 1,000 elements, from the [benchmark project](../../benchmarks/13-collec
 | wrapped in `yield return` | 2.8 μs (4.70×) |
 
 - **Lookup**: `List.Contains` searches from the start, so the gap grows with the data.
-- **`FrozenSet`** takes more than 5 times as long to create, and with these strings lookups are only 9% faster, so it pays off only after many rounds. How much faster depends on the keys (in [Chapter 37](../../07-advanced-topics/37-dictionary-vs-concurrent-dictionary/README.md), with integer keys, lookups take a third of the time), so measure with your own data.
+- **`FrozenSet`** takes more than 5 times as long to create, and with these strings lookups are only 9% faster, so it pays off only after many rounds. How much faster depends on the keys (in [Chapter 38](../../07-advanced-topics/38-dictionary-vs-concurrent-dictionary/README.md), with integer keys, lookups take a third of the time), so measure with your own data.
 - **Don't `Add` to an immutable collection one by one**: each call makes a new one. Use a `Builder`, or create it at once with `[.. source]`.
 - **`ImmutableList`** is a tree inside, so iterating and indexing are slower. For data you only read, prefer `ImmutableArray`.
 

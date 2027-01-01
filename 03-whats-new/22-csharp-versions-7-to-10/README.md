@@ -72,11 +72,11 @@ Three themes: remove unnecessary boilerplate, separate data from algorithms, and
 
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
-| Record structs | `record struct Money(decimal Amount, string Currency);` | [Chapter 10](../../02-fundamentals/10-records-and-structs/README.md), [Chapter 41](../../07-advanced-topics/41-system-text-json/README.md) |
+| Record structs | `record struct Money(decimal Amount, string Currency);` | [Chapter 10](../../02-fundamentals/10-records-and-structs/README.md), [Chapter 42](../../07-advanced-topics/42-system-text-json/README.md) |
 | `global using` | a `using` shared by the whole project; `ImplicitUsings` relies on it | [Chapter 1](../../01-get-started/01-environment/README.md) |
 | File-scoped namespaces | `namespace Ledger.Models;` saves one level of braces | |
 | Extended property patterns | `{ Address.City: "台中" }` | [Chapter 4](../../01-get-started/04-conditionals/README.md) |
-| Lambda improvements | natural types (assignable to `var`), explicit return types, attributes on lambdas | [Chapter 29](../../06-csharp-concepts/29-delegates-and-events/README.md), [Chapter 43](../../07-advanced-topics/43-aspnet-core-web-api/README.md) |
+| Lambda improvements | natural types (assignable to `var`), explicit return types, attributes on lambdas | [Chapter 29](../../06-csharp-concepts/29-delegates-and-events/README.md), [Chapter 44](../../07-advanced-topics/44-aspnet-core-web-api/README.md) |
 | Constant interpolated strings | `const` can use `$"..."` when every part is constant | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | Others | struct improvements, interpolated string handlers, `CallerArgumentExpression`, assignment and declaration in the same deconstruction | |
 

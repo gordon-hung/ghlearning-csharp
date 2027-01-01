@@ -48,7 +48,7 @@
 | 一直保持排序 | `SortedSet<T>`、`SortedDictionary<TKey, TValue>` |
 | 先進先出、後進先出 | `Queue<T>`、`Stack<T>` |
 | 依優先順序取出 | `PriorityQueue<TElement, TPriority>`（同樣優先時，不保證先放的先出來） |
-| 多個執行緒一起改 | `ConcurrentDictionary` 等（見[第 37 章](../../07-advanced-topics/37-dictionary-vs-concurrent-dictionary/README.zh-TW.md)） |
+| 多個執行緒一起改 | `ConcurrentDictionary` 等（見[第 38 章](../../07-advanced-topics/38-dictionary-vs-concurrent-dictionary/README.zh-TW.md)） |
 
 `HashSet` 和 `Dictionary` 靠雜湊碼直接跳到位置，不用一個一個找。字串要忽略大小寫，在建立時傳入比較子，不要每次查詢前都 `ToLower()`。
 
@@ -89,7 +89,7 @@
 | 包一層 `yield return` | 2.8 μs（4.70 倍） |
 
 - **查詢**：`List.Contains` 要從頭找，資料越多差距越大。
-- **`FrozenSet`** 建立慢了 5 倍多，這組字串的查詢只快 9%，要查很多輪才划算。快多少和鍵的內容有關（[第 37 章](../../07-advanced-topics/37-dictionary-vs-concurrent-dictionary/README.zh-TW.md)用整數當鍵，查詢時間只要三分之一），用自己的資料量過再決定。
+- **`FrozenSet`** 建立慢了 5 倍多，這組字串的查詢只快 9%，要查很多輪才划算。快多少和鍵的內容有關（[第 38 章](../../07-advanced-topics/38-dictionary-vs-concurrent-dictionary/README.zh-TW.md)用整數當鍵，查詢時間只要三分之一），用自己的資料量過再決定。
 - **不可變集合不要一個一個 `Add`**，每次都產生新的一份。先用 `Builder`，或用 `[.. 來源]` 一次建立。
 - **`ImmutableList`** 內部是樹，走訪和索引都比較慢。只讀的資料優先用 `ImmutableArray`。
 

@@ -55,8 +55,8 @@ In the example, each feature is a static class containing:
 
 Slices try not to call each other, but some things are always shared:
 
-- **Data access**: the example's `AppDb` stands in for an EF Core `DbContext`. Slices use it directly, without wrapping it in a generic repository. For EF Core itself, see [Chapter 45](../../07-advanced-topics/45-ef-core/README.md).
-- **Cross-cutting concerns**: things every feature needs, such as logging, timing, transactions and authorization, go in a pipeline (`Pipeline.Run` in the example; in a real project, ASP.NET Core middleware, endpoint filters (see [Chapter 43](../../07-advanced-topics/43-aspnet-core-web-api/README.md)), or pipeline behaviors from a library such as MediatR). The slices don't need to know about them.
+- **Data access**: the example's `AppDb` stands in for an EF Core `DbContext`. Slices use it directly, without wrapping it in a generic repository. For EF Core itself, see [Chapter 46](../../07-advanced-topics/46-ef-core/README.md).
+- **Cross-cutting concerns**: things every feature needs, such as logging, timing, transactions and authorization, go in a pipeline (`Pipeline.Run` in the example; in a real project, ASP.NET Core middleware, endpoint filters (see [Chapter 44](../../07-advanced-topics/44-aspnet-core-web-api/README.md)), or pipeline behaviors from a library such as MediatR). The slices don't need to know about them.
 - **Business rules**: rules that are genuinely complex and that several slices must follow go into a domain model ([Chapter 17](../17-ddd-domain-model/README.md)). Don't build a catch-all `OrderService` just to "share" things; it becomes the new coupling point.
 
 #### How it relates to Clean Architecture and DDD

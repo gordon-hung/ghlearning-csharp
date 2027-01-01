@@ -145,11 +145,11 @@ var passedMethod = scores.Where(s => s >= 60).OrderByDescending(s => s);
 - **查不存在的鍵**：`stock["西瓜"]` 會丟出 `KeyNotFoundException`。不確定有沒有時，用 `TryGetValue` 或先 `ContainsKey`。
 - **重複 `Add` 同一個鍵**：`stock.Add("蘋果", 1)` 在蘋果已存在時會出錯；用 `stock["蘋果"] = 1` 則是覆蓋。
 - **忘了 LINQ 結果不是 List**：直接 `Console.WriteLine(passed)` 會印出一串型別名稱。用 `string.Join` 或 `.ToList()`。
-- **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[第 37 章：Dictionary 與 ConcurrentDictionary](../../07-advanced-topics/37-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
+- **多條執行緒共用同一個 Dictionary**：`Dictionary` 只在大家都只讀時安全。有多條執行緒要寫入時，見[第 38 章：Dictionary 與 ConcurrentDictionary](../../07-advanced-topics/38-dictionary-vs-concurrent-dictionary/README.zh-TW.md)。
 - **補充：** 入門先掌握上表五種，再加上 `GroupBy` 就夠用了。執行時機、`Single`、`SelectMany` 與自己寫運算子見[第 25 章](../25-linq-in-depth/README.zh-TW.md)。
 - **以為查詢寫好就算完了**：延遲執行的查詢每走訪一次就重算一次，來源改了結果也跟著變。需要固定的結果，或同一個查詢要用很多次時，先 `ToList()`。實際讀了幾次見[第 25 章](../25-linq-in-depth/README.zh-TW.md)。
 - **以為 `join` 會保留所有資料**：`join` 只留下兩邊都對得上的資料（內部聯結），範例裡的阿傑沒有會員資料，就不會出現在結果裡。要保留就用 `LeftJoin`，見[第 25 章](../25-linq-in-depth/README.zh-TW.md)。
-- **以為查資料庫的 LINQ 和查 `List` 的 LINQ 一樣**：查資料庫（例如 EF Core）時，Lambda 會變成表達式樹，再被翻譯成 SQL，不是每個方法都翻譯得了。見[第 33 章：表達式樹](../../07-advanced-topics/33-expression-trees/README.zh-TW.md)與[第 45 章](../../07-advanced-topics/45-ef-core/README.zh-TW.md)。
+- **以為查資料庫的 LINQ 和查 `List` 的 LINQ 一樣**：查資料庫（例如 EF Core）時，Lambda 會變成表達式樹，再被翻譯成 SQL，不是每個方法都翻譯得了。見[第 33 章：表達式樹](../../07-advanced-topics/33-expression-trees/README.zh-TW.md)與[第 46 章](../../07-advanced-topics/46-ef-core/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 

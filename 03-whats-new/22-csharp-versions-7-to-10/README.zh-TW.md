@@ -72,11 +72,11 @@ C# 7 起開始有小版本更新（7.1、7.2、7.3），C# 8 以後每年 11 月
 
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
-| record struct | `record struct Money(decimal Amount, string Currency);` | [第 10 章](../../02-fundamentals/10-records-and-structs/README.zh-TW.md)、[第 41 章](../../07-advanced-topics/41-system-text-json/README.zh-TW.md) |
+| record struct | `record struct Money(decimal Amount, string Currency);` | [第 10 章](../../02-fundamentals/10-records-and-structs/README.zh-TW.md)、[第 42 章](../../07-advanced-topics/42-system-text-json/README.zh-TW.md) |
 | `global using` | 整個專案共用的 `using`，`ImplicitUsings` 就是靠它 | [第 1 章](../../01-get-started/01-environment/README.zh-TW.md) |
 | 檔案範圍命名空間 | `namespace Ledger.Models;` 少一層大括號 | |
 | 擴充屬性模式 | `{ Address.City: "台中" }` | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md) |
-| Lambda 改進 | 自然型別（可以用 `var` 接）、明確傳回型別、可加屬性標記 | [第 29 章](../../06-csharp-concepts/29-delegates-and-events/README.zh-TW.md)、[第 43 章](../../07-advanced-topics/43-aspnet-core-web-api/README.zh-TW.md) |
+| Lambda 改進 | 自然型別（可以用 `var` 接）、明確傳回型別、可加屬性標記 | [第 29 章](../../06-csharp-concepts/29-delegates-and-events/README.zh-TW.md)、[第 44 章](../../07-advanced-topics/44-aspnet-core-web-api/README.zh-TW.md) |
 | 常數插值字串 | 內容都是常數時，`const` 也能用 `$"..."` | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | 其他 | 結構型別改進、插值字串處理常式、`CallerArgumentExpression`、同一個解構裡同時指派與宣告 | |
 

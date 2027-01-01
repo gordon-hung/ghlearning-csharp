@@ -67,7 +67,7 @@ if (name is not null)
 
 - **新陣列的元素**：`new string[2]` 裡全部是 null。
 - **`struct` 的 `default`**：見[第 10 章](../10-records-and-structs/README.zh-TW.md)。
-- **外面來的資料**：JSON 寫了 `"Name": null`，`required string Name` 照樣收到 null。`System.Text.Json` 要開啟 `RespectNullableAnnotations` 才會拒絕（見[第 41 章](../../07-advanced-topics/41-system-text-json/README.zh-TW.md)）。
+- **外面來的資料**：JSON 寫了 `"Name": null`，`required string Name` 照樣收到 null。`System.Text.Json` 要開啟 `RespectNullableAnnotations` 才會拒絕（見[第 42 章](../../07-advanced-topics/42-system-text-json/README.zh-TW.md)）。
 - **沒有開啟這個功能的程式碼**傳進來的值。
 
 所以給別人用的公開方法，仍然要用 `ArgumentNullException.ThrowIfNull` 檢查。越早發現，錯誤訊息越清楚。

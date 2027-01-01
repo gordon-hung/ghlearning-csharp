@@ -65,7 +65,7 @@
 
 #### Span<T> 與 Memory<T>
 
-`Span<T>` 是 `ref struct`，所以不能存進類別的欄位，也不能跨 `await`。這時改用 `Memory<T>`：它是一般的結構，可以存起來，需要讀寫時再用 `.Span` 取得 Span。官方的使用準則第一條就是：同步 API 的參數用 `Span<T>`，不要用 `Memory<T>`。
+`Span<T>` 是 `ref struct`，所以不能存進類別的欄位，也不能跨 `await`。這時改用 `Memory<T>`：它是一般的結構，可以存起來，需要讀寫時再用 `.Span` 取得 Span（`MemoryPool<T>` 與歸還的責任見[第 37 章](../37-performance-and-memory/README.zh-TW.md)）。官方的使用準則第一條就是：同步 API 的參數用 `Span<T>`，不要用 `Memory<T>`。
 
 #### 用 BenchmarkDotNet 量測的結果
 
@@ -220,7 +220,7 @@ ref struct FieldReader
 - **想把 `Span<T>` 存進類別欄位或跨 `await` 使用**：編譯器會擋下（CS8345、CS4007）。改用 `Memory<T>` 或一般陣列。
 - **以為 `ArrayPool.Rent(n)` 回傳的陣列長度剛好是 n**：可能更長；用 `rented.Length` 當資料長度會讀到多餘或殘留的資料。
 - **`Return` 之後還繼續用租來的陣列**：那個陣列可能已經被別的程式碼租走，資料會互相覆蓋。
-- **到處改寫成 Span 卻沒有量測**：程式變得難讀，卻不一定變快。先用 BenchmarkDotNet 或效能分析工具找到真正的瓶頸。
+- **到處改寫成 Span 卻沒有量測**：程式變得難讀，卻不一定變快。先用 BenchmarkDotNet 或效能分析工具找到真正的瓶頸，步驟見[第 37 章](../37-performance-and-memory/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
@@ -250,4 +250,4 @@ dotnet run
 
 ---
 
-[← 上一章](../35-native-interop/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../37-dictionary-vs-concurrent-dictionary/README.zh-TW.md)
+[← 上一章](../35-native-interop/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../37-performance-and-memory/README.zh-TW.md)

@@ -80,7 +80,7 @@
 
 #### 修剪與原生 AOT
 
-發佈時開啟修剪（trimming）或原生 AOT，建置工具會刪掉「看起來沒用到」的程式碼。反射是在執行時才用字串找成員，建置工具不一定看得出來，可能把要用的成員刪掉。官方文件把「大量使用反射的序列化程式」列為和修剪不相容的模式，建議改用原始碼產生器（source generator），例如 `System.Text.Json` 的原始碼產生模式（見[第 41 章](../41-system-text-json/README.zh-TW.md)）。原生 AOT 也不支援執行時產生程式碼（`System.Reflection.Emit`）和動態載入組件。實際發佈一次的過程與結果見[第 51 章](../51-publishing-and-deployment/README.zh-TW.md)。
+發佈時開啟修剪（trimming）或原生 AOT，建置工具會刪掉「看起來沒用到」的程式碼。反射是在執行時才用字串找成員，建置工具不一定看得出來，可能把要用的成員刪掉。官方文件把「大量使用反射的序列化程式」列為和修剪不相容的模式，建議改用原始碼產生器（source generator），例如 `System.Text.Json` 的原始碼產生模式（見[第 42 章](../42-system-text-json/README.zh-TW.md)）。原生 AOT 也不支援執行時產生程式碼（`System.Reflection.Emit`）和動態載入組件。實際發佈一次的過程與結果見[第 52 章](../52-publishing-and-deployment/README.zh-TW.md)。
 
 #### 什麼時候用
 

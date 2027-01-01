@@ -26,7 +26,7 @@
 | `struct` | 複製 | 沒有 `==`，要自己寫；`Equals` 比內容 | 需要完全自己控制的小型值 |
 | `readonly record struct` | 複製 | 內容 | 小而不會變的值，例如座標、金額 |
 
-沒有特別理由就用 `class` 或 `record`。官方文件建議 `struct` 大約在 16 bytes 以內、代表單一的值、不需要繼承；範例的 `Money` 是 24 bytes，稍微超過，仍然可以接受。EF Core 靠「是不是同一個物件」追蹤實體，所以實體用 `class`，不要用 `record`（見[第 45 章](../../07-advanced-topics/45-ef-core/README.zh-TW.md)）。
+沒有特別理由就用 `class` 或 `record`。官方文件建議 `struct` 大約在 16 bytes 以內、代表單一的值、不需要繼承；範例的 `Money` 是 24 bytes，稍微超過，仍然可以接受。EF Core 靠「是不是同一個物件」追蹤實體，所以實體用 `class`，不要用 `record`（見[第 46 章](../../07-advanced-topics/46-ef-core/README.zh-TW.md)）。
 
 #### record 的相等
 

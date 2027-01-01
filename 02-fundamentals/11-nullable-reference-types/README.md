@@ -67,7 +67,7 @@ None of the code in section 5 gives a warning, yet the result is null:
 
 - **Elements of a new array**: everything in `new string[2]` is null.
 - **The `default` of a `struct`**: see [Chapter 10](../10-records-and-structs/README.md).
-- **Data from outside**: if the JSON says `"Name": null`, `required string Name` still receives null. `System.Text.Json` only rejects it with `RespectNullableAnnotations` (see [Chapter 41](../../07-advanced-topics/41-system-text-json/README.md)).
+- **Data from outside**: if the JSON says `"Name": null`, `required string Name` still receives null. `System.Text.Json` only rejects it with `RespectNullableAnnotations` (see [Chapter 42](../../07-advanced-topics/42-system-text-json/README.md)).
 - **Values from code that hasn't turned the feature on.**
 
 So public methods that others use should still check with `ArgumentNullException.ThrowIfNull`. The earlier it's found, the clearer the error.

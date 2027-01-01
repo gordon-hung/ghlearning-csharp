@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 原始字串常值 | `"""` 包住的文字，雙引號、換行都不用跳脫 | [第 2 章](../../01-get-started/02-variables-and-types/README.zh-TW.md) |
 | 清單模式 | `[1, ..]` 比對「以 1 開頭」的陣列 | [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)、[第 12 章](../../02-fundamentals/12-pattern-matching/README.zh-TW.md) |
-| `required` 成員 | 建立物件時一定要給值，否則編譯錯誤 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md)、[第 41 章](../../07-advanced-topics/41-system-text-json/README.zh-TW.md) |
+| `required` 成員 | 建立物件時一定要給值，否則編譯錯誤 | [第 8 章](../../02-fundamentals/08-encapsulation/README.zh-TW.md)、[第 42 章](../../07-advanced-topics/42-system-text-json/README.zh-TW.md) |
 | 泛型數學 | 一份 `Sum<T>` 同時適用 `int`、`decimal` 等所有數字型別 | [第 31 章](../../07-advanced-topics/31-generics-in-depth/README.zh-TW.md)、[第 32 章](../../07-advanced-topics/32-interfaces-and-variance/README.zh-TW.md) |
 | UTF-8 字串常值 | `"C#"u8` 直接得到 UTF-8 位元組 | |
 | `file` 型別 | 只在宣告它的檔案裡看得到 | |
@@ -43,7 +43,7 @@
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | `params` 集合 | `params` 可以搭配 `List<int>`、`Span<T>` 等，不限陣列 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md) |
-| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 39 章](../../07-advanced-topics/39-locking-in-dotnet/README.zh-TW.md) |
+| 新的 `lock` 型別 | `lock` 的對象是 `System.Threading.Lock` 時，使用更有效率的鎖定方式 | [第 40 章](../../07-advanced-topics/40-locking-in-dotnet/README.zh-TW.md) |
 | `\e` 跳脫字元 | 代表 ESC 字元（U+001B） | |
 | 物件初始設定式裡的 `^` | `Slots = { [^1] = 1 }` 從尾端算位置 | |
 | 其他 | 部分屬性與索引子、`ref struct` 可以實作介面、`allows ref struct` 約束、多載解析優先順序 | [第 36 章](../../07-advanced-topics/36-span-and-stackalloc/README.zh-TW.md)（`ref struct`）、[第 31 章](../../07-advanced-topics/31-generics-in-depth/README.zh-TW.md)（約束） |
@@ -85,7 +85,7 @@ static class CollectionExtensions
 | 功能 | 一句話說明 | 相關章節 |
 | --- | --- | --- |
 | 集合運算式引數 | 在 `[...]` 第一個位置用 `with(...)` 傳入容量、比較子 | [第 6 章](../../01-get-started/06-arrays-and-lists/README.zh-TW.md)、[第 13 章](../../02-fundamentals/13-iterators-and-collections/README.zh-TW.md) |
-| 聯集型別 | `union Pet(Cat, Dog, Bird);`：值只會是這幾種之一 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 41 章](../../07-advanced-topics/41-system-text-json/README.zh-TW.md) |
+| 聯集型別 | `union Pet(Cat, Dog, Bird);`：值只會是這幾種之一 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 42 章](../../07-advanced-topics/42-system-text-json/README.zh-TW.md) |
 | 封閉階層 | `closed` 類別只能在同一個組件裡被繼承，`switch` 能檢查是否列完 | [第 9 章](../../02-fundamentals/09-inheritance-and-interfaces/README.zh-TW.md)、[第 12 章](../../02-fundamentals/12-pattern-matching/README.zh-TW.md) |
 | 擴充索引器 | 在 `extension` 區塊裡宣告索引子 | [第 24 章](../../04-linq/24-dictionary-and-linq/README.zh-TW.md) |
 | 標籤 `break`／`continue` | 直接跳出或繼續外層迴圈 | [第 5 章](../../01-get-started/05-loops/README.zh-TW.md) |

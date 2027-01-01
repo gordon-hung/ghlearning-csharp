@@ -22,7 +22,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | --- | --- | --- |
 | Raw string literals | text wrapped in `"""`: no escaping for quotes or new lines | [Chapter 2](../../01-get-started/02-variables-and-types/README.md) |
 | List patterns | `[1, ..]` matches an array that "starts with 1" | [Chapter 4](../../01-get-started/04-conditionals/README.md), [Chapter 12](../../02-fundamentals/12-pattern-matching/README.md) |
-| `required` members | must be given a value when creating the object, or it won't compile | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md), [Chapter 41](../../07-advanced-topics/41-system-text-json/README.md) |
+| `required` members | must be given a value when creating the object, or it won't compile | [Chapter 8](../../02-fundamentals/08-encapsulation/README.md), [Chapter 42](../../07-advanced-topics/42-system-text-json/README.md) |
 | Generic math | one `Sum<T>` works for `int`, `decimal` and every other numeric type | [Chapter 31](../../07-advanced-topics/31-generics-in-depth/README.md), [Chapter 32](../../07-advanced-topics/32-interfaces-and-variance/README.md) |
 | UTF-8 string literals | `"C#"u8` gives the UTF-8 bytes directly | |
 | `file` types | visible only in the file that declares them | |
@@ -43,7 +43,7 @@ The last stretch: C# 11 to C# 15 (.NET 7 to .NET 11). The focus in these years i
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | `params` collections | `params` works with `List<int>`, `Span<T>` and more, not just arrays | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md) |
-| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Chapter 39](../../07-advanced-topics/39-locking-in-dotnet/README.md) |
+| New `lock` type | when `lock` targets `System.Threading.Lock`, a more efficient locking path is used | [Chapter 40](../../07-advanced-topics/40-locking-in-dotnet/README.md) |
 | The `\e` escape | stands for the ESC character (U+001B) | |
 | `^` in object initializers | `Slots = { [^1] = 1 }` counts from the end | |
 | Others | partial properties and indexers, `ref struct` types can implement interfaces, the `allows ref struct` constraint, overload resolution priority | [Chapter 36](../../07-advanced-topics/36-span-and-stackalloc/README.md) (`ref struct`), [Chapter 31](../../07-advanced-topics/31-generics-in-depth/README.md) (constraint) |
@@ -85,7 +85,7 @@ The example projects in these notes all use .NET 11, so C# 15 is the default.
 | Feature | In one sentence | Related chapters |
 | --- | --- | --- |
 | Collection expression arguments | `with(...)` as the first element of `[...]` passes a capacity or comparer | [Chapter 6](../../01-get-started/06-arrays-and-lists/README.md), [Chapter 13](../../02-fundamentals/13-iterators-and-collections/README.md) |
-| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 41](../../07-advanced-topics/41-system-text-json/README.md) |
+| Union types | `union Pet(Cat, Dog, Bird);`: the value is always one of these | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 42](../../07-advanced-topics/42-system-text-json/README.md) |
 | Closed hierarchies | a `closed` class can only be derived in the same assembly, so `switch` can check that every case is covered | [Chapter 9](../../02-fundamentals/09-inheritance-and-interfaces/README.md), [Chapter 12](../../02-fundamentals/12-pattern-matching/README.md) |
 | Extension indexers | declare indexers inside an `extension` block | [Chapter 24](../../04-linq/24-dictionary-and-linq/README.md) |
 | Labeled `break`/`continue` | jump out of, or continue, an outer loop directly | [Chapter 5](../../01-get-started/05-loops/README.md) |

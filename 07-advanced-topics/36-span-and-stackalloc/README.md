@@ -65,7 +65,7 @@ When the space you need is too large for `stackalloc`, or it has to be stored in
 
 #### Span<T> vs Memory<T>
 
-`Span<T>` is a `ref struct`, so it can't be stored in a class field or cross an `await`. Use `Memory<T>` for those cases: it's an ordinary struct that can be stored, and you get a Span from `.Span` when you need to read or write. Rule #1 of the official usage guidelines is: for a synchronous API, use `Span<T>` instead of `Memory<T>` as the parameter.
+`Span<T>` is a `ref struct`, so it can't be stored in a class field or cross an `await`. Use `Memory<T>` for those cases: it's an ordinary struct that can be stored, and you get a Span from `.Span` when you need to read or write (for `MemoryPool<T>` and who must return the memory, see [Chapter 37](../37-performance-and-memory/README.md)). Rule #1 of the official usage guidelines is: for a synchronous API, use `Span<T>` instead of `Memory<T>` as the parameter.
 
 #### Results measured with BenchmarkDotNet
 
@@ -220,7 +220,7 @@ The output, in order:
 - **Storing a `Span<T>` in a class field or using it across `await`**: the compiler rejects both (CS8345, CS4007). Use `Memory<T>` or an ordinary array instead.
 - **Assuming `ArrayPool.Rent(n)` returns exactly n elements**: it may be longer; using `rented.Length` as the data length reads extra or leftover data.
 - **Using a rented array after `Return`**: another piece of code may have rented it already, and the two will overwrite each other's data.
-- **Rewriting everything with Span without measuring**: the code gets harder to read and isn't necessarily faster. Find the real bottleneck first with BenchmarkDotNet or a profiler.
+- **Rewriting everything with Span without measuring**: the code gets harder to read and isn't necessarily faster. Find the real bottleneck first with BenchmarkDotNet or a profiler; [Chapter 37](../37-performance-and-memory/README.md) shows the steps.
 
 ### Sources and further reading
 
@@ -250,4 +250,4 @@ dotnet run
 
 ---
 
-[← Previous](../35-native-interop/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-dictionary-vs-concurrent-dictionary/README.md)
+[← Previous](../35-native-interop/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../37-performance-and-memory/README.md)

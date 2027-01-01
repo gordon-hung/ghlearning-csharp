@@ -26,7 +26,7 @@ C# has `class`, `struct`, `record` and `record struct` for putting a few pieces 
 | `struct` | copied | no `==` unless you write it; `Equals` compares contents | small values you want to control completely |
 | `readonly record struct` | copied | contents | small values that don't change, such as coordinates and amounts |
 
-Without a particular reason, use `class` or `record`. The official documentation suggests a `struct` for roughly 16 bytes or less that represents a single value and needs no inheritance; `Money` in the example is 24 bytes, slightly over but still acceptable. EF Core tracks entities by object identity, so make entities a `class`, not a `record` (see [Chapter 45](../../07-advanced-topics/45-ef-core/README.md)).
+Without a particular reason, use `class` or `record`. The official documentation suggests a `struct` for roughly 16 bytes or less that represents a single value and needs no inheritance; `Money` in the example is 24 bytes, slightly over but still acceptable. EF Core tracks entities by object identity, so make entities a `class`, not a `record` (see [Chapter 46](../../07-advanced-topics/46-ef-core/README.md)).
 
 #### Equality of records
 
