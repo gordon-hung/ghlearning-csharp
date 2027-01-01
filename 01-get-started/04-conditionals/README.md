@@ -139,7 +139,7 @@ string Temperature(int degrees) => degrees switch
 };
 ```
 
-More pattern-matching examples are in [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md); list patterns are in [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md).
+[Chapter 12](../../02-fundamentals/12-pattern-matching/README.md) covers combining all the patterns and checking for missing cases. More examples are in [Chapter 22](../../03-whats-new/22-csharp-versions-7-to-10/README.md); list patterns are in [Chapter 23](../../03-whats-new/23-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 

@@ -31,7 +31,7 @@
 
 **抽象類別的比喻：** `abstract class Vehicle` 像一份只寫了大綱的表格，不能直接拿來用，要由子類別把空格填完。它是「只能被繼承、不能直接 `new`」的類別，適合放共通的程式碼（`Describe()`），同時規定子類別一定要實作某些成員（`abstract int Wheels`）。它介於一般類別和介面之間：可以有程式碼，也可以只有規定。`sealed` 則相反，表示「到此為止，不能再被繼承」。
 
-**宣告的型別與實際的型別：** `Animal pet = new Dog("小黑");` 宣告的型別（編譯時期型別）是 `Animal`，實際的物件（執行時期型別）是 `Dog`。呼叫 `virtual` 方法時看的是實際的型別，所以 `pet.Speak()` 叫的是「汪汪」；但編譯器只認宣告的型別，所以 `pet.Fetch()` 會編譯失敗。要使用 `Dog` 才有的成員，先用 `pet is Dog dog` 確認（模式比對見 [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)）。
+**宣告的型別與實際的型別：** `Animal pet = new Dog("小黑");` 宣告的型別（編譯時期型別）是 `Animal`，實際的物件（執行時期型別）是 `Dog`。呼叫 `virtual` 方法時看的是實際的型別，所以 `pet.Speak()` 叫的是「汪汪」；但編譯器只認宣告的型別，所以 `pet.Fetch()` 會編譯失敗。要使用 `Dog` 才有的成員，先用 `pet is Dog dog` 確認（模式比對見 [第 4 章](../../01-get-started/04-conditionals/README.zh-TW.md)與[第 12 章](../12-pattern-matching/README.zh-TW.md)）。
 
 ### 範例程式
 
@@ -154,9 +154,9 @@ sealed class Car : Vehicle
 - **繼承、`virtual`／`override`、`abstract`、`sealed`、介面（C# 1.0）**：最早就有。
 - **預設介面成員（C# 8）**：介面裡可以直接寫方法的預設做法，實作的類別不寫就用預設。
 - **record 與 `with`（C# 9）**：適合只裝資料的型別，`a with { Age = 21 }` 複製一份並改掉一個值。
-- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。兩者都可以在[第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落實際執行。
+- **聯集型別、封閉階層（C# 15）**：用 `union` 宣告「這個值只會是這幾種之一」，或用 `closed` 讓子類別只能在同一個組件裡定義。`switch` 列完所有情況後就不需要 `_`，編譯器會幫你檢查有沒有漏。兩者都可以在[第 23 章](../../03-whats-new/23-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落實際執行。
 
-預設介面成員與 record 見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，聯集型別與封閉階層見 [第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)。
+record 見[第 10 章](../10-records-and-structs/README.zh-TW.md)，預設介面成員見 [第 22 章](../../03-whats-new/22-csharp-versions-7-to-10/README.zh-TW.md)，聯集型別與封閉階層見 [第 23 章](../../03-whats-new/23-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
@@ -164,12 +164,12 @@ sealed class Car : Vehicle
 - **忘了 `: base(name)`**：父類別只有帶參數的建構函式時，子類別一定要把參數往上傳，否則編譯失敗。
 - **介面方法沒寫 `public`**：實作介面的方法必須是 `public`。
 - **為了繼承而繼承**：學會繼承後容易到處用。判斷句：「A 是一種 B」說得通才用繼承，否則用介面或直接把物件放進來。
-- **子類別改變了父類別的行為**：「正方形是一種長方形」說得通，但正方形改寬也會改高，拿它代替長方形就算錯面積。判斷句要再加一句「任何用父類別的地方換成子類別，都還正確嗎？」，見[第 10 章](../10-solid-principles/README.zh-TW.md)的里氏替換原則；介面太大、逼類別實作用不到的方法，則見同一章的介面隔離原則。
+- **子類別改變了父類別的行為**：「正方形是一種長方形」說得通，但正方形改寬也會改高，拿它代替長方形就算錯面積。判斷句要再加一句「任何用父類別的地方換成子類別，都還正確嗎？」，見[第 14 章](../14-solid-principles/README.zh-TW.md)的里氏替換原則；介面太大、逼類別實作用不到的方法，則見同一章的介面隔離原則。
 - **`new` 一個抽象類別**：`new Vehicle()` 會編譯失敗（CS0144），要 `new` 它的子類別。
 - **繼承 `sealed` 類別**：`class Tandem : Bike` 會編譯失敗（CS0509）。
 - **用父類別型別的變數呼叫子類別才有的方法**：`pet.Fetch()` 會編譯失敗（CS1061）。先用 `is` 確認並取得子類別型別的變數。
-- **兩個介面有同名的方法，不知道怎麼分別實作**：用明確介面實作。介面的進階寫法（明確實作、預設介面方法、靜態抽象成員、共變數與反變數）見[第 28 章](../../07-advanced-topics/28-interfaces-and-variance/README.zh-TW.md)。
-- **補充：** `Vehicle.Describe()` 用的 `GetType().Name` 是反射：在執行時查出物件實際的型別。反射與屬性標記見[第 26 章](../../07-advanced-topics/26-reflection-and-attributes/README.zh-TW.md)。
+- **兩個介面有同名的方法，不知道怎麼分別實作**：用明確介面實作。介面的進階寫法（明確實作、預設介面方法、靜態抽象成員、共變數與反變數）見[第 32 章](../../07-advanced-topics/32-interfaces-and-variance/README.zh-TW.md)。
+- **補充：** `Vehicle.Describe()` 用的 `GetType().Name` 是反射：在執行時查出物件實際的型別。反射與屬性標記見[第 30 章](../../07-advanced-topics/30-reflection-and-attributes/README.zh-TW.md)。
 
 ### 資料來源與延伸閱讀
 
@@ -193,4 +193,4 @@ dotnet run
 
 ---
 
-[← 上一章](../08-encapsulation/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../10-solid-principles/README.zh-TW.md)
+[← 上一章](../08-encapsulation/README.zh-TW.md) ｜ [目錄](../../README.zh-TW.md) ｜ [下一章 →](../10-records-and-structs/README.zh-TW.md)

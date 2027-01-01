@@ -31,7 +31,7 @@ The `=> Side * Side` in the example is the "single-line shorthand", the same as 
 
 **Abstract classes, as an analogy:** `abstract class Vehicle` is like a form with only the outline filled in: you can't use it as is, and subclasses fill in the blanks. It is a class that can only be inherited, never created with `new`. It holds shared code (`Describe()`) and requires subclasses to implement certain members (`abstract int Wheels`). It sits between an ordinary class and an interface: it can contain code, or only requirements. `sealed` is the opposite: "this is the end of the line, no further inheritance".
 
-**Declared type vs actual type:** in `Animal pet = new Dog("小黑");` the declared type (the compile-time type) is `Animal` and the actual object (the run-time type) is a `Dog`. Calls to `virtual` methods go by the actual type, so `pet.Speak()` barks; but the compiler only knows the declared type, so `pet.Fetch()` doesn't compile. To use members only `Dog` has, check first with `pet is Dog dog` (pattern matching is in [Chapter 4](../../01-get-started/04-conditionals/README.md)).
+**Declared type vs actual type:** in `Animal pet = new Dog("小黑");` the declared type (the compile-time type) is `Animal` and the actual object (the run-time type) is a `Dog`. Calls to `virtual` methods go by the actual type, so `pet.Speak()` barks; but the compiler only knows the declared type, so `pet.Fetch()` doesn't compile. To use members only `Dog` has, check first with `pet is Dog dog` (pattern matching is in [Chapter 4](../../01-get-started/04-conditionals/README.md) and [Chapter 12](../12-pattern-matching/README.md)).
 
 ### Example code
 
@@ -154,9 +154,9 @@ The payoff of polymorphism: if you later add a `Bird` class and put one in the l
 - **Inheritance, `virtual`/`override`, `abstract`, `sealed`, interfaces (C# 1.0)**: there from the start.
 - **Default interface members (C# 8)**: an interface can include a default implementation of a method; implementing classes that don't write one get the default.
 - **Records and `with` (C# 9)**: good for types that only hold data; `a with { Age = 21 }` copies an object and changes one value.
-- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md) example.
+- **Union types and closed hierarchies (C# 15)**: declare "this value is always one of these few kinds" with `union`, or use `closed` so subclasses can only be defined in the same assembly. Once a `switch` lists every case it no longer needs `_`, and the compiler checks that nothing is missing. Both run in the C# 15 part of the [Chapter 23](../../03-whats-new/23-csharp-versions-11-to-15/README.md) example.
 
-Default interface members and records are in [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md).
+Records are in [Chapter 10](../10-records-and-structs/README.md); default interface members are in [Chapter 22](../../03-whats-new/22-csharp-versions-7-to-10/README.md); union types and closed hierarchies are in [Chapter 23](../../03-whats-new/23-csharp-versions-11-to-15/README.md).
 
 ### Common mistakes
 
@@ -164,12 +164,12 @@ Default interface members and records are in [Chapter 18](../../03-whats-new/18-
 - **Forgetting `: base(name)`**: when the parent only has a constructor with parameters, the subclass must pass the arguments up, or it won't compile.
 - **Interface methods without `public`**: methods that implement an interface must be `public`.
 - **Inheriting for the sake of it**: once you learn inheritance it's tempting to use it everywhere. A simple test: use inheritance only if "A is a kind of B" makes sense; otherwise use an interface or simply hold the object as a member.
-- **A subclass that changes its base class's behavior**: "a square is a kind of rectangle" makes sense, but a square changes its height when you change its width, so using it in place of a rectangle gives the wrong area. Add a second test: "is everything that uses the base class still correct with the subclass?" See the Liskov substitution principle in [Chapter 10](../10-solid-principles/README.md); for interfaces so large that classes must implement methods they can't use, see interface segregation in the same chapter.
+- **A subclass that changes its base class's behavior**: "a square is a kind of rectangle" makes sense, but a square changes its height when you change its width, so using it in place of a rectangle gives the wrong area. Add a second test: "is everything that uses the base class still correct with the subclass?" See the Liskov substitution principle in [Chapter 14](../14-solid-principles/README.md); for interfaces so large that classes must implement methods they can't use, see interface segregation in the same chapter.
 - **Creating an abstract class with `new`**: `new Vehicle()` doesn't compile (CS0144); create one of its subclasses instead.
 - **Inheriting from a `sealed` class**: `class Tandem : Bike` doesn't compile (CS0509).
 - **Calling a subclass-only method through a base-class variable**: `pet.Fetch()` doesn't compile (CS1061). Check with `is` first to get a variable of the subclass type.
-- **Two interfaces with a method of the same name, and no idea how to implement each**: use explicit interface implementation. Advanced interface techniques (explicit implementation, default interface methods, static abstract members, covariance and contravariance) are in [Chapter 28](../../07-advanced-topics/28-interfaces-and-variance/README.md).
-- **Note:** the `GetType().Name` used in `Vehicle.Describe()` is reflection: it finds the object's actual type at run time. Reflection and attributes are in [Chapter 26](../../07-advanced-topics/26-reflection-and-attributes/README.md).
+- **Two interfaces with a method of the same name, and no idea how to implement each**: use explicit interface implementation. Advanced interface techniques (explicit implementation, default interface methods, static abstract members, covariance and contravariance) are in [Chapter 32](../../07-advanced-topics/32-interfaces-and-variance/README.md).
+- **Note:** the `GetType().Name` used in `Vehicle.Describe()` is reflection: it finds the object's actual type at run time. Reflection and attributes are in [Chapter 30](../../07-advanced-topics/30-reflection-and-attributes/README.md).
 
 ### Sources and further reading
 
@@ -195,4 +195,4 @@ Comments, prompts and output in the example code are in Traditional Chinese.
 
 ---
 
-[← Previous](../08-encapsulation/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../10-solid-principles/README.md)
+[← Previous](../08-encapsulation/README.md) ｜ [Contents](../../README.md) ｜ [Next →](../10-records-and-structs/README.md)

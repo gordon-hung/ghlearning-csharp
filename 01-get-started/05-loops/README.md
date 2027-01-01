@@ -22,7 +22,7 @@ Read `for (int i = 1; i <= 10; i++)` in three parts: the start (`i` begins at 1)
 
 **Iterators:** sometimes you want to make your own series of values for `foreach` to take one by one (`foreach` is covered in detail in [Chapter 6](../06-arrays-and-lists/README.md); for now, it "takes the values out of a sequence one at a time"). Declare the return type as `IEnumerable<int>` and hand out values with `yield return`; a method like this is called an iterator.
 
-An iterator doesn't compute the whole series up front: when `foreach` asks for the next value, the method runs on to the next `yield return`, hands the value over, and pauses there. Analogy: a ticket machine that prints one ticket each time someone presses the button, instead of printing a whole stack in advance. That's why "（算出 3）" (computed 3) and "拿到 3" (got 3) alternate in the example. To end the sequence early, write `yield break`. [Chapter 21](../../04-linq/21-linq-in-depth/README.md) uses iterators to write LINQ operators.
+An iterator doesn't compute the whole series up front: when `foreach` asks for the next value, the method runs on to the next `yield return`, hands the value over, and pauses there. Analogy: a ticket machine that prints one ticket each time someone presses the button, instead of printing a whole stack in advance. That's why "（算出 3）" (computed 3) and "拿到 3" (got 3) alternate in the example. To end the sequence early, write `yield break`. [Chapter 13](../../02-fundamentals/13-iterators-and-collections/README.md) explains how iterators work, and [Chapter 25](../../04-linq/25-linq-in-depth/README.md) uses iterators to write LINQ operators.
 
 ### Example code
 
@@ -75,8 +75,8 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
 ### C# version notes
 
 - **`for`, `while`, `foreach` (C# 1.0)**: there from the start.
-- **Iterators with `yield return` (C# 2.0)**: write your own sequence that `foreach` can walk through, one value at a time; the last part of the example is one. For more examples, see [Chapter 17](../../03-whats-new/17-csharp-versions-1-to-6/README.md).
-- **`await foreach` (C# 8)**: walk through an asynchronous stream where each value takes a moment to arrive. See [Chapter 18](../../03-whats-new/18-csharp-versions-7-to-10/README.md).
+- **Iterators with `yield return` (C# 2.0)**: write your own sequence that `foreach` can walk through, one value at a time; the last part of the example is one. For more examples, see [Chapter 21](../../03-whats-new/21-csharp-versions-1-to-6/README.md).
+- **`await foreach` (C# 8)**: walk through an asynchronous stream where each value takes a moment to arrive. See [Chapter 22](../../03-whats-new/22-csharp-versions-7-to-10/README.md).
 - **Labeled `break`/`continue` (C# 15)**: inside nested loops, `break` only leaves the innermost loop. From C# 15 on you can name an outer loop and jump straight out of it:
 
   ```csharp
@@ -93,7 +93,7 @@ The output is "1 加到 10 = 55" (1 to 10 adds up to 55), "撐了 4 天" (lasted
   }
   ```
 
-  This needs C# 15 (the .NET 11 SDK), which the example projects in these notes use. The same code runs in the C# 15 part of the [Chapter 19](../../03-whats-new/19-csharp-versions-11-to-15/README.md) example.
+  This needs C# 15 (the .NET 11 SDK), which the example projects in these notes use. The same code runs in the C# 15 part of the [Chapter 23](../../03-whats-new/23-csharp-versions-11-to-15/README.md) example.
 
 ### Common mistakes
 

@@ -22,7 +22,7 @@
 
 **迭代器：** 有時候想自己做一串值給 `foreach` 一個一個拿（`foreach` 會在 [第 6 章](../06-arrays-and-lists/README.zh-TW.md) 詳細介紹，這裡先知道它是「把序列裡的值一個一個拿出來」）。回傳型別寫 `IEnumerable<int>`，在方法裡用 `yield return` 交出值，這種方法就叫迭代器。
 
-迭代器不會一次把整串算好：`foreach` 要下一個值時，方法才往下跑到下一個 `yield return`，交出值後就暫停在那裡。比喻：發號碼牌的機器，有人按一下才吐出一張，不會先把一整疊印好。範例裡「（算出 3）」「拿到 3」交錯出現，就是這個原因。想提早結束序列，可以寫 `yield break`。用迭代器自己寫 LINQ 運算子見[第 21 章](../../04-linq/21-linq-in-depth/README.zh-TW.md)。
+迭代器不會一次把整串算好：`foreach` 要下一個值時，方法才往下跑到下一個 `yield return`，交出值後就暫停在那裡。比喻：發號碼牌的機器，有人按一下才吐出一張，不會先把一整疊印好。範例裡「（算出 3）」「拿到 3」交錯出現，就是這個原因。想提早結束序列，可以寫 `yield break`。迭代器怎麼運作見[第 13 章](../../02-fundamentals/13-iterators-and-collections/README.zh-TW.md)，用它自己寫 LINQ 運算子見[第 25 章](../../04-linq/25-linq-in-depth/README.zh-TW.md)。
 
 ### 範例程式
 
@@ -75,8 +75,8 @@ IEnumerable<int> Countdown(int from)
 ### C# 版本小知識
 
 - **`for`、`while`、`foreach`（C# 1.0）**：最早就有。
-- **迭代器 `yield return`（C# 2.0）**：自己寫一個能被 `foreach` 走訪的序列，一次給一個值，範例最後一段就是。更多例子見 [第 17 章](../../03-whats-new/17-csharp-versions-1-to-6/README.zh-TW.md)。
-- **`await foreach`（C# 8）**：走訪「每個值都要等一下才拿得到」的非同步串流。見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)。
+- **迭代器 `yield return`（C# 2.0）**：自己寫一個能被 `foreach` 走訪的序列，一次給一個值，範例最後一段就是。更多例子見 [第 21 章](../../03-whats-new/21-csharp-versions-1-to-6/README.zh-TW.md)。
+- **`await foreach`（C# 8）**：走訪「每個值都要等一下才拿得到」的非同步串流。見 [第 22 章](../../03-whats-new/22-csharp-versions-7-to-10/README.zh-TW.md)。
 - **標籤 `break`／`continue`（C# 15）**：巢狀迴圈裡，`break` 只會離開最內層。C# 15 起可以替外層迴圈取名字，直接跳出外層：
 
   ```csharp
@@ -93,7 +93,7 @@ IEnumerable<int> Countdown(int from)
   }
   ```
 
-  這段需要 C# 15（.NET 11 SDK），這份筆記的範例專案就是用它。同樣的程式碼在[第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落可以實際執行。
+  這段需要 C# 15（.NET 11 SDK），這份筆記的範例專案就是用它。同樣的程式碼在[第 23 章](../../03-whats-new/23-csharp-versions-11-to-15/README.zh-TW.md)範例的 C# 15 段落可以實際執行。
 
 ### 常見錯誤
 

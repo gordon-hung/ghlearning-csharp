@@ -139,7 +139,7 @@ string Temperature(int degrees) => degrees switch
 };
 ```
 
-更多模式比對的例子見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，清單模式見 [第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)。
+所有模式的組合與完整性檢查見[第 12 章](../../02-fundamentals/12-pattern-matching/README.zh-TW.md)；更多例子見 [第 22 章](../../03-whats-new/22-csharp-versions-7-to-10/README.zh-TW.md)，清單模式見 [第 23 章](../../03-whats-new/23-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 

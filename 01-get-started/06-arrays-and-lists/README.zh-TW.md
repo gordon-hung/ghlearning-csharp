@@ -24,7 +24,7 @@
 
 這份筆記使用 C# 12 起的「集合運算式」寫法 `[85, 92, 78]`。網路上也會看到舊寫法 `new int[] { 85, 92, 78 }` 或 `new List<string> { ... }`，兩者效果相同。
 
-**泛型：** `List<int>`、`List<string>` 裡的 `<...>` 是型別參數。同一個 `List<T>` 類別，放進什麼型別就成為那種型別的清單，而且型別安全：`List<int>` 放不進字串。自己也能寫泛型方法，例如範例裡的 `LastOf<T>`：方法名稱後面加 `<T>`，參數和回傳值都用 `T`，呼叫時編譯器會從引數推斷 `T` 是 `int` 還是 `string`。需要限制 `T` 一定要具備某些能力時，可以加上 `where T : ...` 條件約束，見[第 27 章](../../07-advanced-topics/27-generics-in-depth/README.zh-TW.md)。
+**泛型：** `List<int>`、`List<string>` 裡的 `<...>` 是型別參數。同一個 `List<T>` 類別，放進什麼型別就成為那種型別的清單，而且型別安全：`List<int>` 放不進字串。自己也能寫泛型方法，例如範例裡的 `LastOf<T>`：方法名稱後面加 `<T>`，參數和回傳值都用 `T`，呼叫時編譯器會從引數推斷 `T` 是 `int` 還是 `string`。需要限制 `T` 一定要具備某些能力時，可以加上 `where T : ...` 條件約束，見[第 31 章](../../07-advanced-topics/31-generics-in-depth/README.zh-TW.md)。
 
 ### 範例程式
 
@@ -78,7 +78,7 @@ int[] second = [3, 4];
 List<int> all = [.. first, .. second, 5];
 ```
 
-索引與範圍見 [第 18 章](../../03-whats-new/18-csharp-versions-7-to-10/README.zh-TW.md)，集合運算式、`params` 集合與 C# 15 的集合運算式引數見 [第 19 章](../../03-whats-new/19-csharp-versions-11-to-15/README.zh-TW.md)。
+索引與範圍見 [第 22 章](../../03-whats-new/22-csharp-versions-7-to-10/README.zh-TW.md)，集合運算式、`params` 集合與 C# 15 的集合運算式引數見 [第 23 章](../../03-whats-new/23-csharp-versions-11-to-15/README.zh-TW.md)。
 
 ### 常見錯誤
 
